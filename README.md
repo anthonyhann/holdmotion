@@ -12,6 +12,8 @@
 
 一镜用 `space-onelongtake`：相机连续，不切。它不是硬切课的默认，也不要和硬切放进同一个合成。
 
+宣传节奏用 `promo-sequence`：功能点依次出场，或发布节拍依次推进。它是二维，不讲某一个品牌的故事，也不要和一镜放进同一个合成。
+
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
 工作流可以叫 vibe motion。仓库、npm 包名和技能 id 用 `holdmotion`，中文名「持镜」。不要用光杆的 `vibe-motion` 当作安装名。
@@ -45,7 +47,14 @@
 | --- | --- |
 | `space-onelongtake` | 一镜。相机连续，固定的门，标题和相机共用衔接函数 |
 
-还没做，不要当成已经能用：`promo-sequence`（v1.1）。能力面对照在 `docs/capability-map.md`。设计计划在 `docs/taste-week3.md`。
+## v1.1 有什么
+
+| id | 是什么 |
+| --- | --- |
+| `StaggerList` | 一组条目按节拍锁进预留位置。不单独成片 |
+| `promo-sequence` | 宣传节奏。`features` 是功能点依次出场，`release` 是发布节拍 |
+
+能力面对照在 `docs/capability-map.md`。设计计划在 `docs/taste-v1.1.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -80,7 +89,14 @@ npm run cut
 npm run demo:onelongtake
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。
+v1.1 的宣传节奏：
+
+```bash
+npm run demo:promo
+npm run demo:promo:release
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。第 1 到第 3 周的命令仍可跑。
 
 单帧：
 
@@ -117,7 +133,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过第 3 周加入之后的 `npm run still` 和 `npm run accept`。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。三种宿主的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过 v1.1 加入之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:promo`、`npm run demo:promo:release`。第 1 到第 3 周的演示命令也跑过。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。三种宿主的出片仍是未实测。
 
 ## 色和字
 
@@ -135,7 +151,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. `promo-sequence` is still not included.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

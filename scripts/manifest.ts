@@ -1,4 +1,11 @@
-export const jobs: {id: string; frame: number; name: string}[] = [
+export type StillJob = {
+  id: string;
+  frame: number;
+  name: string;
+  propsFile?: string;
+};
+
+export const jobs: StillJob[] = [
   {id: "SafeFrame", frame: 0, name: "SafeFrame-f0"},
   {id: "SafeFrame", frame: 30, name: "SafeFrame-f30"},
   {id: "TypeLockup", frame: 0, name: "TypeLockup-f0"},
@@ -39,6 +46,41 @@ export const jobs: {id: string; frame: number; name: string}[] = [
   {id: "oral-timeline", frame: 90, name: "oral-timeline-f90"},
   {id: "oral-timeline", frame: 135, name: "oral-timeline-f135"},
   {id: "oral-timeline", frame: 200, name: "oral-timeline-f200"},
+  {id: "promo-sequence", frame: 0, name: "promo-sequence-f0"},
+  {id: "promo-sequence", frame: 30, name: "promo-sequence-f30"},
+  {id: "promo-sequence", frame: 60, name: "promo-sequence-f60"},
+  {id: "promo-sequence", frame: 90, name: "promo-sequence-f90"},
+  {id: "promo-sequence", frame: 150, name: "promo-sequence-f150"},
+  {
+    id: "promo-sequence",
+    frame: 0,
+    name: "promo-sequence-release-f0",
+    propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
+  },
+  {
+    id: "promo-sequence",
+    frame: 30,
+    name: "promo-sequence-release-f30",
+    propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
+  },
+  {
+    id: "promo-sequence",
+    frame: 60,
+    name: "promo-sequence-release-f60",
+    propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
+  },
+  {
+    id: "promo-sequence",
+    frame: 90,
+    name: "promo-sequence-release-f90",
+    propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
+  },
+  {
+    id: "promo-sequence",
+    frame: 150,
+    name: "promo-sequence-release-f150",
+    propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
+  },
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -71,10 +113,20 @@ export const relations: [string, string, "same" | "different"][] = [
   ["oral-timeline-f89", "oral-timeline-f90", "different"],
   ["oral-timeline-f90", "oral-timeline-f135", "different"],
   ["oral-timeline-f135", "oral-timeline-f200", "same"],
+  ["promo-sequence-f0", "promo-sequence-f30", "different"],
+  ["promo-sequence-f30", "promo-sequence-f60", "different"],
+  ["promo-sequence-f60", "promo-sequence-f90", "different"],
+  ["promo-sequence-f90", "promo-sequence-f150", "same"],
+  ["promo-sequence-release-f0", "promo-sequence-release-f30", "different"],
+  ["promo-sequence-release-f30", "promo-sequence-release-f60", "different"],
+  ["promo-sequence-release-f60", "promo-sequence-release-f90", "different"],
+  ["promo-sequence-release-f90", "promo-sequence-release-f150", "same"],
+  ["promo-sequence-f0", "promo-sequence-release-f0", "different"],
+  ["promo-sequence-f90", "promo-sequence-release-f90", "different"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */
-export const pixelJobs: {id: string; frame: number; name: string}[] = [
+export const pixelJobs: StillJob[] = [
   {id: "space-onelongtake", frame: 0, name: "space-onelongtake-f0"},
   {id: "space-onelongtake", frame: 10, name: "space-onelongtake-f10"},
   {id: "space-onelongtake", frame: 11, name: "space-onelongtake-f11"},

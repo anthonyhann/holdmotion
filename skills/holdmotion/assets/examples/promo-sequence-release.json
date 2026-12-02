@@ -1,0 +1,9 @@
+{
+  "eyebrow": "RELEASE",
+  "index": "04",
+  "title": "节拍推进",
+  "emphasis": "推进",
+  "gloss": "只留这一次发布的三拍",
+  "rhythm": "release",
+  "points": ["这一拍先定下来", "下一拍接上前一拍", "停在还能读完的一拍"]
+}

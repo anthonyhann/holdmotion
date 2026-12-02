@@ -11,6 +11,8 @@ import {
   methodCardsDefaults,
   oralTimelineDefaults,
   portraitExplainDefaults,
+  promoSequenceDefaults,
+  promoSequenceReleaseDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -23,6 +25,7 @@ import {
   methodCardsSchema,
   oralCutSchema,
   portraitExplainSchema,
+  promoSequenceSchema,
   spaceOnelongtakeSchema,
   timelineSchema,
   titleLockSchema,
@@ -131,6 +134,16 @@ assertEqual(
   spaceOnelongtakeDefaults,
   "space-onelongtake.json",
 );
+assertEqual(
+  readJson(path.join(examples, "promo-sequence.json")),
+  promoSequenceDefaults,
+  "promo-sequence.json",
+);
+assertEqual(
+  readJson(path.join(examples, "promo-sequence-release.json")),
+  promoSequenceReleaseDefaults,
+  "promo-sequence-release.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -158,6 +171,14 @@ assertPass(oralCutSchema.safeParse(oralTimelineDefaults), "oral timeline default
 assertPass(
   spaceOnelongtakeSchema.safeParse(spaceOnelongtakeDefaults),
   "space onelongtake defaults",
+);
+assertPass(
+  promoSequenceSchema.safeParse(promoSequenceDefaults),
+  "promo sequence defaults",
+);
+assertPass(
+  promoSequenceSchema.safeParse(promoSequenceReleaseDefaults),
+  "promo sequence release defaults",
 );
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
@@ -219,6 +240,10 @@ assertFail(
 assertFail(
   captionLayerSchema.safeParse(readJson(path.join(fixtures, "caption-empty.json"))),
   "caption-empty",
+);
+assertFail(
+  promoSequenceSchema.safeParse(readJson(path.join(fixtures, "promo-too-many.json"))),
+  "promo-too-many",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

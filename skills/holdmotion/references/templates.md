@@ -16,9 +16,13 @@
 | `CaptionLayer` | 通过 | `docs/gates/CaptionLayer.md` | `src/components/CaptionLayer.tsx`。一行字，下缘 144 像素 |
 | `oral-timeline` | 通过 | `docs/gates/oral-timeline.md` | `src/templates/oral-timeline/OralTimeline.tsx`。命令 `npm run cut` |
 | `space-onelongtake` | 通过 | `docs/gates/space-onelongtake.md` | `src/templates/space-onelongtake/SpaceOnelongtake.tsx`。命令 `npm run demo:onelongtake`。一镜，不进硬切时间线 |
+| `StaggerList` | 通过 | `docs/gates/StaggerList.md` | 组件 `src/components/StaggerList.tsx`。一组条目按节拍入场。不单独成片 |
+| `promo-sequence` | 通过 | `docs/gates/promo-sequence.md` | `src/templates/promo-sequence/PromoSequence.tsx`。命令 `npm run demo:promo` 与 `npm run demo:promo:release`。二维，不进一镜，也不进硬切时间线 |
 
-还没做，不要选：`promo-sequence`（v1.1）。
+没有登记在这张表里的 id，不能选。
 
 `oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。
 
 `space-onelongtake` 的示例是 `assets/examples/space-onelongtake.json`。它不是 `oral-timeline` 的一张卡片。硬切合成里不要调用它。
+
+`promo-sequence` 的示例是 `assets/examples/promo-sequence.json` 和 `assets/examples/promo-sequence-release.json`。它不是硬切上的卡片，也不要和一镜放进同一个合成。

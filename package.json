@@ -1,0 +1,40 @@
+{
+  "name": "holdmotion",
+  "version": "0.0.1",
+  "private": true,
+  "description": "持镜 Holdmotion: original Remotion templates and one skill for a motion video or an oral motion video.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anthonyhann/holdmotion.git"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "still": "node --experimental-strip-types scripts/render-stills.ts docs/gates/frames docs/gates/hashes.json",
+    "demo": "remotion render src/index.ts title-lock out/title-lock.mp4 --gl=angle",
+    "demo:lesson": "remotion render src/index.ts landscape-lesson out/landscape-lesson.mp4 --gl=angle",
+    "validate": "node --experimental-strip-types scripts/validate-examples.ts",
+    "accept": "node --experimental-strip-types scripts/accept.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "5.3.1",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

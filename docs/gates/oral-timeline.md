@@ -19,7 +19,7 @@
 
 空时间线 `oral-timeline.empty.json` 仍然合法，它表示还没有素材。可跑示例是 `oral-timeline.json`。`npm run cut` 用这份 JSON 做 props。
 
-夹具：`oral-long-take.json`、`oral-picture.json`、`oral-gap.json` 不能通过口播成片 schema。前两份以及有空隙的卡片仍能通过更宽的时间线契约，长镜头模版还没有。
+夹具：`oral-long-take.json`、`oral-picture.json`、`oral-gap.json` 不能通过口播成片 schema。前两份以及有空隙的卡片仍能通过更宽的时间线契约。`long-take` 留给 `space-onelongtake`，不进这条硬切。
 
 ## 4. 审美
 

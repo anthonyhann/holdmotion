@@ -26,3 +26,6 @@ export const CAPTION_LAYER_FRAMES = 60;
 export const ORAL_CARD_A_FRAMES = 90;
 export const ORAL_CARD_B_FRAMES = 150;
 export const ORAL_TIMELINE_FRAMES = ORAL_CARD_A_FRAMES + ORAL_CARD_B_FRAMES;
+
+/** One continuous camera. It holds from frame 180 through frame 240. */
+export const SPACE_ONELONGTAKE_FRAMES = 240;

@@ -12,9 +12,10 @@ export const TypeLockup = ({
   gloss,
   titleSize = tokens.type.hero,
   motion = true,
-}: TitleLockProps & {titleSize?: number; motion?: boolean}) => {
-  const {x: shift} = useLockShift();
-  const x = motion ? shift : 0;
+  shift,
+}: TitleLockProps & {titleSize?: number; motion?: boolean; shift?: number}) => {
+  const {x: lockShift} = useLockShift();
+  const x = shift !== undefined ? shift : motion ? lockShift : 0;
   const parts = splitEmphasis(title, emphasis);
   return (
     <div>

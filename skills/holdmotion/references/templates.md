@@ -15,7 +15,10 @@
 | `HookQuestionLockup` | 通过 | `docs/gates/HookQuestionLockup.md` | `src/components/HookQuestionLockup.tsx`，合成 `HookQuestionLockup` |
 | `CaptionLayer` | 通过 | `docs/gates/CaptionLayer.md` | `src/components/CaptionLayer.tsx`。一行字，下缘 144 像素 |
 | `oral-timeline` | 通过 | `docs/gates/oral-timeline.md` | `src/templates/oral-timeline/OralTimeline.tsx`。命令 `npm run cut` |
+| `space-onelongtake` | 通过 | `docs/gates/space-onelongtake.md` | `src/templates/space-onelongtake/SpaceOnelongtake.tsx`。命令 `npm run demo:onelongtake`。一镜，不进硬切时间线 |
 
-还没做，不要选：`space-onelongtake`（第 3–5 周）、`promo-sequence`（v1.1）。
+还没做，不要选：`promo-sequence`（v1.1）。
 
 `oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。
+
+`space-onelongtake` 的示例是 `assets/examples/space-onelongtake.json`。它不是 `oral-timeline` 的一张卡片。硬切合成里不要调用它。

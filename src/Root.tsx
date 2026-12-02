@@ -10,6 +10,7 @@ import {
   methodCardsDefaults,
   oralTimelineDefaults,
   portraitExplainDefaults,
+  spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
 } from "./content/defaults";
@@ -22,6 +23,7 @@ import {
   methodCardsSchema,
   oralCutSchema,
   portraitExplainSchema,
+  spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
 } from "./content/schemas";
@@ -39,6 +41,7 @@ import {
   PORTRAIT_HEIGHT,
   PORTRAIT_WIDTH,
   SAFE_FRAME_FRAMES,
+  SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
   TYPE_LOCKUP_FRAMES,
   WIDTH,
@@ -54,6 +57,7 @@ import {
   OralTimeline,
 } from "./templates/oral-timeline/OralTimeline";
 import {PortraitExplain} from "./templates/portrait-explain/PortraitExplain";
+import {SpaceOnelongtake} from "./templates/space-onelongtake/SpaceOnelongtake";
 import {TitleLock} from "./templates/title-lock/TitleLock";
 
 const frame = {
@@ -160,6 +164,14 @@ export const RemotionRoot = () => {
         defaultProps={oralTimelineDefaults}
         calculateMetadata={calculateOralMetadata}
         durationInFrames={ORAL_TIMELINE_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="space-onelongtake"
+        component={SpaceOnelongtake}
+        schema={spaceOnelongtakeSchema}
+        defaultProps={spaceOnelongtakeDefaults}
+        durationInFrames={SPACE_ONELONGTAKE_FRAMES}
         {...frame}
       />
     </>

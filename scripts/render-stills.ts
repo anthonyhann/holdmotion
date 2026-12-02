@@ -1,9 +1,9 @@
 import {createHash} from "node:crypto";
-import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
+import {existsSync, mkdirSync, readFileSync} from "node:fs";
 import path from "node:path";
 import {bundle} from "@remotion/bundler";
 import {openBrowser, renderStill, selectComposition} from "@remotion/renderer";
-import {jobs} from "./manifest.ts";
+import {jobs, pixelJobs} from "./manifest.ts";
 
 const outDir = path.resolve(process.argv[2] ?? "docs/gates/frames");
 const hashPath = process.argv[3] ? path.resolve(process.argv[3]) : null;
@@ -19,7 +19,12 @@ const pngSize = (file: string) => {
 const sha256 = (file: string) =>
   createHash("sha256").update(readFileSync(file)).digest("hex");
 
-const chromiumOptions = {gl: "angle" as const};
+const chromiumOptions = {
+  gl: "angle" as const,
+  // Chrome Headless Shell 158 leaves WebGL disabled on a GPU-less Linux
+  // runner unless this flag is set. gl stays "angle"; this is not swangle.
+  flags: {"enable-unsafe-swiftshader": true},
+};
 
 const main = async () => {
   mkdirSync(outDir, {recursive: true});
@@ -27,9 +32,10 @@ const main = async () => {
     entryPoint: path.resolve("src/index.ts"),
   });
   const browser = await openBrowser("chrome", {chromiumOptions});
+  const hashNames = new Set(jobs.map((job) => job.name));
   const hashes: Record<string, string> = {};
   try {
-    for (const job of jobs) {
+    for (const job of [...jobs, ...pixelJobs]) {
       const composition = await selectComposition({
         serveUrl,
         id: job.id,
@@ -52,20 +58,36 @@ const main = async () => {
           `${job.name} is ${size.width}x${size.height}, expected ${composition.width}x${composition.height}`,
         );
       }
-      hashes[job.name] = sha256(output);
-      console.log(`${job.name} ${hashes[job.name]}`);
+      if (hashNames.has(job.name)) {
+        hashes[job.name] = sha256(output);
+        console.log(`${job.name} ${hashes[job.name]}`);
+      } else {
+        console.log(`${job.name} pixel frame`);
+      }
     }
   } finally {
     await browser.close({silent: true});
   }
   if (hashPath) {
-    const ordered = Object.fromEntries(
-      Object.keys(hashes)
-        .sort()
-        .map((key) => [key, hashes[key]]),
-    );
-    writeFileSync(hashPath, `${JSON.stringify(ordered, null, 2)}\n`);
-    console.log(`wrote ${hashPath}`);
+    if (!existsSync(hashPath)) {
+      throw new Error(`missing ${hashPath}`);
+    }
+    const previous = JSON.parse(readFileSync(hashPath, "utf8")) as Record<
+      string,
+      string
+    >;
+    for (const [key, value] of Object.entries(previous)) {
+      if (hashes[key] !== value) {
+        throw new Error(
+          `${key} hash changed.\n expected ${value}\n actual   ${hashes[key] ?? "missing"}`,
+        );
+      }
+    }
+    const extras = Object.keys(hashes).filter((key) => !(key in previous));
+    if (extras.length > 0) {
+      throw new Error(`refusing to add hash keys: ${extras.join(", ")}`);
+    }
+    console.log(`hashes unchanged ${hashPath}`);
   }
 };
 

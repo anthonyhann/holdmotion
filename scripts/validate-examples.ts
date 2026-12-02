@@ -11,6 +11,7 @@ import {
   methodCardsDefaults,
   oralTimelineDefaults,
   portraitExplainDefaults,
+  spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
 } from "../src/content/defaults.ts";
@@ -22,6 +23,7 @@ import {
   methodCardsSchema,
   oralCutSchema,
   portraitExplainSchema,
+  spaceOnelongtakeSchema,
   timelineSchema,
   titleLockSchema,
 } from "../src/content/schemas.ts";
@@ -124,6 +126,11 @@ assertEqual(
   oralTimelineDefaults,
   "oral-timeline.json",
 );
+assertEqual(
+  readJson(path.join(examples, "space-onelongtake.json")),
+  spaceOnelongtakeDefaults,
+  "space-onelongtake.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -148,6 +155,10 @@ assertPass(
   "caption layer defaults",
 );
 assertPass(oralCutSchema.safeParse(oralTimelineDefaults), "oral timeline defaults");
+assertPass(
+  spaceOnelongtakeSchema.safeParse(spaceOnelongtakeDefaults),
+  "space onelongtake defaults",
+);
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
 if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {

@@ -7,6 +7,7 @@ import type {
   MethodCardsProps,
   OralCut,
   PortraitExplainProps,
+  SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
 } from "./schemas";
@@ -98,6 +99,16 @@ export const hookQuestionDefaults = {
 export const captionLayerDefaults = {
   text: "这行落在下缘字幕带",
 } satisfies CaptionLayerProps;
+
+export const spaceOnelongtakeDefaults = {
+  eyebrow: "LONG TAKE",
+  index: "03",
+  title: "一镜穿过",
+  emphasis: "穿过",
+  gloss: "只留这一镜要守的三条",
+  points: ["相机中途不切", "几何事先固定", "停稳之后再读"],
+  caption: "这一镜没有硬切",
+} satisfies SpaceOnelongtakeProps;
 
 export const oralTimelineDefaults = {
   version: 1 as const,

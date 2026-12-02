@@ -1,6 +1,12 @@
 import type {
+  CaptionLayerProps,
   ChapterBumperProps,
+  DataCompareProps,
+  HookQuestionProps,
   LandscapeLessonProps,
+  MethodCardsProps,
+  OralCut,
+  PortraitExplainProps,
   Timeline,
   TitleLockProps,
 } from "./schemas";
@@ -39,6 +45,121 @@ export const landscapeLessonDefaults = {
     points: ["标题留在上安全区", "正文停在字幕带之上", "角标让开主标题"],
   },
 } satisfies LandscapeLessonProps;
+
+export const portraitExplainDefaults = {
+  bumper: {
+    eyebrow: "PORTRAIT",
+    index: "02",
+    title: "竖屏开场",
+    emphasis: "竖屏",
+    gloss: "先把一件事说完",
+  },
+  lesson: {
+    eyebrow: "EXPLAIN",
+    index: "02",
+    title: "一幕一事",
+    emphasis: "一事",
+    gloss: "只留竖屏要守的三条",
+    points: ["标题留在上安全区", "正文停在底带之外", "问句不另起一色"],
+  },
+} satisfies PortraitExplainProps;
+
+export const methodCardsDefaults = {
+  eyebrow: "METHOD",
+  index: "02",
+  title: "只留三法",
+  emphasis: "三法",
+  gloss: "只留能改时间的三条",
+  points: ["先写设计计划", "再选已过门禁的模版", "停稳之后才硬切"],
+} satisfies MethodCardsProps;
+
+export const dataCompareDefaults = {
+  eyebrow: "COMPARE",
+  index: "02",
+  title: "字号对照",
+  emphasis: "对照",
+  gloss: "只比本库三档字号",
+  source: "出处：src/tokens.ts 的 type",
+  rows: [
+    {label: "眉题", value: 15},
+    {label: "题解", value: 26},
+    {label: "标题", value: 120},
+  ],
+} satisfies DataCompareProps;
+
+export const hookQuestionDefaults = {
+  eyebrow: "HOOK",
+  index: "02",
+  title: "先问哪句？",
+  emphasis: "哪句",
+  gloss: "问句只留一个缺口",
+} satisfies HookQuestionProps;
+
+export const captionLayerDefaults = {
+  text: "这行落在下缘字幕带",
+} satisfies CaptionLayerProps;
+
+export const oralTimelineDefaults = {
+  version: 1 as const,
+  fps: 30,
+  width: 1920,
+  height: 1080,
+  mode: "hard-cut" as const,
+  tracks: {
+    voice: [],
+    picture: [],
+    cards: [
+      {
+        src: "template:title-lock",
+        from: 0,
+        durationInFrames: 90,
+        trimBefore: 0,
+        playbackRate: 1,
+        track: "cards" as const,
+        templateId: "title-lock",
+        props: {
+          eyebrow: "ORAL CUT",
+          index: "02",
+          title: "先切后读",
+          emphasis: "先切",
+          gloss: "这一条还没有人声",
+        },
+      },
+      {
+        src: "template:method-cards",
+        from: 90,
+        durationInFrames: 150,
+        trimBefore: 0,
+        playbackRate: 1,
+        track: "cards" as const,
+        templateId: "method-cards",
+        props: {
+          eyebrow: "METHOD",
+          index: "02",
+          title: "三步成片",
+          emphasis: "成片",
+          gloss: "只留硬切能做的三步",
+          points: ["画面先停稳", "字幕只占底带", "人声留到有文件"],
+        },
+      },
+    ],
+    captions: [
+      {
+        src: "inline:caption",
+        from: 90,
+        durationInFrames: 150,
+        trimBefore: 0,
+        playbackRate: 1,
+        track: "captions" as const,
+        templateId: "CaptionLayer",
+        props: {
+          text: "人声未挂，这行只占底带",
+        },
+      },
+    ],
+    music: [],
+  },
+} satisfies OralCut;
 
 export const emptyTimeline = {
   version: 1,

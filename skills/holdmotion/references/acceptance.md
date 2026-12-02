@@ -30,6 +30,25 @@ npm run accept
 | `landscape-lesson` | 74 与 75 | 不同。切点相邻两帧 |
 | `landscape-lesson` | 75 与 120 | 不同。正文标题在锁 |
 | `landscape-lesson` | 120 与 210 | 相同。正文已停住 |
+| `portrait-explain` | 0 与 45 | 不同。过门在锁 |
+| `portrait-explain` | 45 与 74 | 相同。过门已停 |
+| `portrait-explain` | 74 与 75 | 不同。切点相邻两帧 |
+| `portrait-explain` | 75 与 120 | 不同。正文标题在锁 |
+| `portrait-explain` | 120 与 210 | 相同。正文已停住 |
+| `method-cards` | 0 与 45 | 不同 |
+| `method-cards` | 45 与 120 | 相同 |
+| `data-compare` | 0 与 45 | 不同 |
+| `data-compare` | 45 与 120 | 相同 |
+| `HookQuestionLockup` | 0 与 45 | 不同 |
+| `HookQuestionLockup` | 45 与 100 | 相同 |
+| `CaptionLayer` | 0 与 30 | 相同。字幕层不动 |
+| `oral-timeline` | 0 与 45 | 不同。第一幕在锁 |
+| `oral-timeline` | 45 与 89 | 相同。第一幕已停 |
+| `oral-timeline` | 89 与 90 | 不同。硬切 |
+| `oral-timeline` | 90 与 135 | 不同。第二幕标题在锁 |
+| `oral-timeline` | 135 与 200 | 相同。第二幕已停 |
+
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。
 
 单帧也可以：
 

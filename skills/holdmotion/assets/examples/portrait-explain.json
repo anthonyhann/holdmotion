@@ -1,0 +1,21 @@
+{
+  "bumper": {
+    "eyebrow": "PORTRAIT",
+    "index": "02",
+    "title": "竖屏开场",
+    "emphasis": "竖屏",
+    "gloss": "先把一件事说完"
+  },
+  "lesson": {
+    "eyebrow": "EXPLAIN",
+    "index": "02",
+    "title": "一幕一事",
+    "emphasis": "一事",
+    "gloss": "只留竖屏要守的三条",
+    "points": [
+      "标题留在上安全区",
+      "正文停在底带之外",
+      "问句不另起一色"
+    ]
+  }
+}

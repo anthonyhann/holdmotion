@@ -9,7 +9,13 @@
 | `ChapterBumper` | 通过 | `docs/gates/ChapterBumper.md` | 组件 `src/components/ChapterBumper.tsx`，合成 `ChapterBumper`。序号安静，标题英雄级 |
 | `title-lock` | 通过 | `docs/gates/title-lock.md` | `src/templates/title-lock/TitleLock.tsx` |
 | `landscape-lesson` | 通过 | `docs/gates/landscape-lesson.md` | `src/templates/landscape-lesson/LandscapeLesson.tsx` |
+| `portrait-explain` | 通过 | `docs/gates/portrait-explain.md` | `src/templates/portrait-explain/PortraitExplain.tsx`。1080×1920 |
+| `method-cards` | 通过 | `docs/gates/method-cards.md` | `src/templates/method-cards/MethodCards.tsx` |
+| `data-compare` | 通过 | `docs/gates/data-compare.md` | `src/templates/data-compare/DataCompare.tsx` |
+| `HookQuestionLockup` | 通过 | `docs/gates/HookQuestionLockup.md` | `src/components/HookQuestionLockup.tsx`，合成 `HookQuestionLockup` |
+| `CaptionLayer` | 通过 | `docs/gates/CaptionLayer.md` | `src/components/CaptionLayer.tsx`。一行字，下缘 144 像素 |
+| `oral-timeline` | 通过 | `docs/gates/oral-timeline.md` | `src/templates/oral-timeline/OralTimeline.tsx`。命令 `npm run cut` |
 
-第 1 周没有这些 id，不要选，也不要开始做：`portrait-explain`、`method-cards`、`data-compare`、`HookQuestionLockup`、`CaptionLayer`、`oral-timeline`、`space-onelongtake`。
+还没做，不要选：`space-onelongtake`（第 3–5 周）、`promo-sequence`（v1.1）。
 
-`oral-timeline` 的字段说明和空示例已经在，合成和 `cut` 命令还没有。
+`oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。

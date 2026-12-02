@@ -1,36 +1,37 @@
 ---
 name: holdmotion
-description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效从 title-lock 进入，口播与横屏课从 landscape-lesson 进入。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播时间线已定义，人声和字幕还没做。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo 和 npx remotion studio。验收失败就停。
+description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效可从 title-lock、method-cards、data-compare、HookQuestionLockup 进入。口播可从 landscape-lesson、portrait-explain 或 oral-timeline 进入。两种产出满足一种即可。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播可以硬切，字幕可以放进底带；人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo、npm run cut 和 npx remotion studio。验收失败就停。
 license: MIT
 ---
 
 # 持镜
 
-库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。第 1 周两条路径都已开工：动效用 `title-lock`，口播画面用 `landscape-lesson`。带人声、把字幕锁进人声的成片还没有闭合，不要把它说成已经完成。
+库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。动效可以从 `title-lock` 进入，也可以选 `method-cards`、`data-compare` 或 `HookQuestionLockup`。口播画面可以从 `landscape-lesson` 或 `portrait-explain` 进入。要把多幕硬切成一条，用 `oral-timeline`。字幕可以放进底带。人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。
 
 这个技能不替代官方 Remotion 技能包，也不是 Vibe Motion 组织的产品。官方技能可以另外安装，不是前提。
 
 ## 何时使用
 
 - 要做一段可编辑的 Remotion 动效，标题先锁住再停稳。
-- 要做横屏课或口播画面：一幕一事，底带留给以后的字幕。
+- 要做横屏课、竖屏讲解，或一条硬切的口播画面。
 - 已有 holdmotion 仓库，需要改文案、改时间线、截帧验收。
 
 ## 何时不要使用
 
 - 宿主不能跑 Node，却被要求直接交 MP4。此时只写时间线 JSON 和工程改动，并说明渲染要到能跑 CLI 的机器上。
 - 用户要复刻某位作者的栏头、皮肤、吉祥物或品牌包装。
-- 用户要地图、公式动画引擎、剪映或专业剪辑工程导出、角色骨骼。这些不在第 1 周，也不要临时新造。
+- 用户要地图、公式动画引擎、剪映或专业剪辑工程导出、角色骨骼。这些不在库里，也不要临时新造。
+- `space-onelongtake` 和 `promo-sequence`。一个是第 3–5 周，一个是 v1.1。
 - `references/templates.md` 里没有的 id。没有门禁记录的模版不能选。
 
 ## 步骤
 
-1. 判断这条片子是动效还是口播。动效选 `title-lock`。口播或横屏课选 `landscape-lesson`，时间线按 `references/timeline.md` 写。第 1 周的时间线示例是空的，不要塞进不存在的音频然后声称已经出口播成片。
-2. 写设计计划，再动颜色和运动。计划里要有题材、观众、主任务，以及 4 到 6 个命名色。一条影片最多选用一种命名风格，词表在 `references/styles.md`。没有点名就走极简取向，色板仍是夜门，不要改成白纸。没有计划，不准改 `src/tokens.ts`，也不准加第二种主运动。
-3. 只从 `references/templates.md` 里选状态为「通过」的 id。组件是 `SafeFrame`、`TypeLockup`、`ChapterBumper`。层级是眉题、序号、中文主标题、一行题解，列表最多三句。
+1. 判断这条片子是动效还是口播。动效选 `title-lock`、`method-cards`、`data-compare` 或 `HookQuestionLockup`。口播或横屏课选 `landscape-lesson`，竖屏讲解选 `portrait-explain`。多幕硬切按 `references/timeline.md` 写成 `oral-timeline`。空时间线仍然合法。不要往 `voice` 里塞一个不存在的音频，然后声称已经出口播成片。
+2. 写设计计划，再动颜色和运动。计划里要有题材、观众、主任务，以及 4 到 6 个命名色。一条影片最多选用一种命名风格，词表在 `references/styles.md`。没有点名就走极简取向，色板仍是夜门，不要改成白纸。钩子问句也先走极简，不要因为是钩子就换成极繁。没有计划，不准改 `src/tokens.ts`，也不准加第二种主运动。
+3. 只从 `references/templates.md` 里选状态为「通过」的 id。层级是眉题、序号、中文主标题、一行题解，列表最多三句。字幕如果要出现，用 `CaptionLayer`，放在安全区下缘 144 像素里。
 4. 改文案。用这支片子自己的句子。对照 `references/constitution.md`。标题里的 `emphasis` 必须是标题中的一个词，而且只出现一次，整句不能都变成锁色。
 5. 运动只用一次主运动：`lock-settle`，然后停住阅读。规则见 `references/motion.md`。不要给每一行都做上移淡入。
-6. 硬切模版在信息停稳之后再切。`landscape-lesson` 是硬切。不要在同一条成片里混进连续长镜头。
+6. 硬切模版在信息停稳之后再切。`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 是硬切。不要在同一条成片里混进连续长镜头。
 7. 渲染和验收。在仓库根目录运行 `npm run still`，或按 `references/acceptance.md` 截单帧。失败就停，留下 props 和帧。不要换一个模版假装成功。
 
 ## 失败条件
@@ -47,6 +48,9 @@ license: MIT
 - 画面上出现二维码、联系方式、外站引导、他人标志，或「由模型生成」这类声明。
 - 一条影片用了两种以上的命名风格，或没写设计计划就离开极简。
 - 使用了纸色暖底配陶土强调。默认色以 `references/tokens.md` 为准。
+- 锁黄用在序号、对照数字或第二条强调上。
+- 字幕画出安全区下缘 144 像素，或盖住主标题。
+- 人声没有挂上，却把成片说成字幕已经锁进人声。
 - 验收命令非 0。此时保留命令输出和截帧，不要重选模版蒙混。
 
 故意写错的例子在 `assets/examples/fixtures/`。它们必须不能通过 schema。
@@ -61,7 +65,20 @@ license: MIT
 | `title-lock` | 动效成片 | `assets/examples/title-lock.json` |
 | `landscape-lesson` | 横屏课 / 口播画面。先过门，硬切到一课 | `assets/examples/landscape-lesson.json` |
 
-口播时间线的空示例：`assets/examples/oral-timeline.empty.json`。字段说明在 `references/timeline.md`。
+## 第 2 周模版
+
+| id | 做什么 | 示例 |
+| --- | --- | --- |
+| `portrait-explain` | 竖屏讲解。先过门，再硬切到一课 | `assets/examples/portrait-explain.json` |
+| `method-cards` | 方法卡。最多三项，标准写在题解上 | `assets/examples/method-cards.json` |
+| `data-compare` | 有出处的字号对照 | `assets/examples/data-compare.json` |
+| `HookQuestionLockup` | 钩子问句。仍是极简 | `assets/examples/hook-question.json` |
+| `CaptionLayer` | 一行字幕，落在下缘 144 像素 | `assets/examples/caption-layer.json` |
+| `oral-timeline` | 口播硬切。人声轨可以留空 | `assets/examples/oral-timeline.json` |
+
+口播时间线的空示例仍是 `assets/examples/oral-timeline.empty.json`。它表示还没有素材。字段说明在 `references/timeline.md`。
+
+还没做，不要选：`space-onelongtake`、`promo-sequence`。
 
 ## 命令
 
@@ -73,16 +90,26 @@ npm run validate
 npm run still
 npm run demo
 npm run demo:lesson
+npm run demo:portrait
+npm run demo:cards
+npm run demo:compare
+npm run demo:hook
+npm run demo:caption
+npm run cut
 npm run accept
 npx remotion studio
 ```
 
-`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。`npm run still` 把约定帧写到 `docs/gates/frames/`。
+`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。两条都还要能跑。第 2 周另有竖屏、方法卡、对照、问句、字幕预览，以及 `npm run cut`。`cut` 读取 `assets/examples/oral-timeline.json`，不附带人声。`npm run still` 把约定帧写到 `docs/gates/frames/`。
+
+检查通过只需要其中一种成片：动效用 `npm run demo`，口播硬切用 `npm run cut`。
 
 若只复制了本技能目录、旁边没有仓库：
 
 ```bash
 node skills/holdmotion/scripts/still.mjs
+node skills/holdmotion/scripts/demo.mjs
+node skills/holdmotion/scripts/cut.mjs
 ```
 
 会直接失败并说明原因。只有一篇说明，渲不出画面。

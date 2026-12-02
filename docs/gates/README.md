@@ -13,3 +13,7 @@
 任一步失败，就不放进 `src/`。记录在 `docs/gates/<id>.md`。登记表只列出写明「通过」的 id。
 
 第 1 周的 id：`SafeFrame`、`TypeLockup`、`ChapterBumper`、`title-lock`、`landscape-lesson`。
+
+第 2 周的 id：`portrait-explain`、`method-cards`、`data-compare`、`HookQuestionLockup`、`CaptionLayer`、`oral-timeline`。
+
+第 3–5 周的 `space-onelongtake` 和 v1.1 的 `promo-sequence` 不在这一周。

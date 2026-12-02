@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "mode": "hard-cut",
+  "tracks": {
+    "voice": [],
+    "picture": [
+      {
+        "src": "footage.mp4",
+        "from": 0,
+        "durationInFrames": 30,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "picture"
+      }
+    ],
+    "cards": [],
+    "captions": [],
+    "music": []
+  }
+}

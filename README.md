@@ -2,12 +2,13 @@
 
 这是一套开源的 Remotion 出片库，不是官方 Remotion 技能包的替代品，也不是 Vibe Motion 组织的产品。
 
-只安装这一个 `holdmotion` 技能，就可以在本仓库里剪辑出 **Remotion 动效视频**，或者 **口播动效视频**。两种都算合格产出，不要求一次交出两段成片。第 1 周两条路径都已开工：
+只安装这一个 `holdmotion` 技能，就可以在本仓库里剪辑出 **Remotion 动效视频**，或者 **口播动效视频**。两种都算合格产出，不要求一次交出两段成片。
 
-- 动效：`title-lock`（标题锁）
-- 口播 / 横屏课：`landscape-lesson`（先章节过门，再硬切到一课；底带留给字幕）
+- 动效：`title-lock`，以及第 2 周的 `method-cards`、`data-compare`、`HookQuestionLockup`
+- 口播画面：`landscape-lesson`，或竖屏的 `portrait-explain`
+- 口播硬切：`oral-timeline`（`npm run cut`）。字幕用 `CaptionLayer` 放在下缘 144 像素
 
-带人声、把字幕锁进人声的那一步还没做。空的时间线字段已经定义，见 `docs/timeline.md`。
+人声文件不是本库附带的。字幕可以出现在底带里，但还没有锁进人声。见 `docs/timeline.md`。
 
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
@@ -25,7 +26,18 @@
 
 每个进 `src/` 的 id 都有门禁记录：`docs/gates/<id>.md`。
 
-还没做，不要当成已经能用：`portrait-explain`、`method-cards`、`data-compare`、`HookQuestionLockup`、`CaptionLayer`、`oral-timeline` 的成片命令、`space-onelongtake`。能力面对照在 `docs/capability-map.md`。
+## 第 2 周有什么
+
+| id | 是什么 |
+| --- | --- |
+| `portrait-explain` | 竖屏讲解。1080×1920，先过门再硬切 |
+| `method-cards` | 方法卡。最多三项 |
+| `data-compare` | 有出处的字号对照 |
+| `HookQuestionLockup` | 钩子问句。仍是极简 |
+| `CaptionLayer` | 一行字幕，落在下缘 144 像素 |
+| `oral-timeline` | 口播硬切。人声轨可以留空 |
+
+还没做，不要当成已经能用：`space-onelongtake`（第 3–5 周）、`promo-sequence`（v1.1）。能力面对照在 `docs/capability-map.md`。
 
 ## 环境
 
@@ -39,14 +51,22 @@ Node `^20.19.0`、`^22.13.0` 或 `>=24`。Remotion 钉在 **4.0.548**。
 npm install
 npm run still
 npm run demo
+npm run demo:lesson
 npx remotion studio
 ```
 
-`npm run still` 把五件东西的约定帧渲到 `docs/gates/frames/`。`npm run demo` 写出 `out/title-lock.mp4`。横屏课：
+`npm run still` 把约定帧渲到 `docs/gates/frames/`。`npm run demo` 写出 `out/title-lock.mp4`。横屏课仍是 `npm run demo:lesson`。第 2 周：
 
 ```bash
-npm run demo:lesson
+npm run demo:portrait
+npm run demo:cards
+npm run demo:compare
+npm run demo:hook
+npm run demo:caption
+npm run cut
 ```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。
 
 单帧：
 
@@ -83,7 +103,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过编辑层级调整后的 `npm run still` 和 `npm run accept`。第二次渲染的哈希与 `docs/gates/hashes.json` 一致。默认色仍是夜门。三种宿主的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过第 2 周加入之后的 `npm run still` 和 `npm run accept`。第二次渲染的哈希与 `docs/gates/hashes.json` 一致。第 1 周已有截帧的哈希没有变化。默认色仍是夜门。三种宿主的出片仍是未实测。
 
 ## 色和字
 
@@ -101,7 +121,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video (`title-lock`) or an oral / landscape lesson (`landscape-lesson`). Week 1 starts both paths. A voiced cut with burned-in captions is not done yet; the timeline fields and an empty example are.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 2 adds a portrait lesson, method cards, a sourced comparison, a hook question, a caption line, and a hard-cut oral timeline. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

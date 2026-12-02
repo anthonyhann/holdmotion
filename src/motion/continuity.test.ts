@@ -109,8 +109,13 @@ const walk = (dir: string): string[] => {
   return found;
 };
 
-test("library source does not call the fiber frame hook or pull in drei", () => {
-  const banned = ["useFrame", "@react-three/drei", "react-three-drei"];
+test("library source does not drive motion with the fiber frame hook or drei controls", () => {
+  const banned = [
+    "useFrame",
+    "OrbitControls",
+    "CameraControls",
+    "MotionPathControls",
+  ];
   for (const file of walk(path.join(root, "src"))) {
     const source = readFileSync(file, "utf8");
     for (const phrase of banned) {

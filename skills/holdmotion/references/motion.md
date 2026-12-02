@@ -35,7 +35,7 @@
 - `follow`：跟随者读领导量若干帧之前的值。标题晚 8 帧，视线的 yaw 晚 6 帧。
 - `sharedVelocity`：衔接点两侧共用两段割线速度的平均。每条关键帧通道的切线用它。
 
-关键帧表在 `src/templates/space-onelongtake/keys.ts`。段内的 0 到 1 用 Remotion 的 `interpolate`。官方相机轨迹 API：未读到，不要当成已经有。
+关键帧表在 `src/templates/space-onelongtake/keys.ts`。段内的 0 到 1 用 Remotion 的 `interpolate`。`@remotion/three` 没有单独的 CameraPath。官方路径就是 `ThreeCanvas` 的 `camera` prop，加上 `useCurrentFrame()` 和 `interpolate()`，见 https://www.remotion.dev/docs/three-canvas 与 https://www.remotion.dev/docs/interpolate 。活动相机是 `@react-three/drei` 的 `PerspectiveCamera`，朝向由同一帧算成四元数再传入。`Environment` 只烘焙一帧，不自己做动画。不要用 `OrbitControls`、`CameraControls`、`MotionPathControls`。
 
 第 180 帧起到片尾，相机和标题停在终值。停稳长于 45 帧。
 

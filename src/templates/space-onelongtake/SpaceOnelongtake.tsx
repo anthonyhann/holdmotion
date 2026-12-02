@@ -1,4 +1,6 @@
+import {Environment, PerspectiveCamera} from "@react-three/drei";
 import {ThreeCanvas} from "@remotion/three";
+import {BackSide} from "three";
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from "remotion";
 import {CaptionLayer} from "../../components/CaptionLayer";
 import {TypeLockup} from "../../components/TypeLockup";
@@ -6,26 +8,48 @@ import type {SpaceOnelongtakeProps} from "../../content/schemas";
 import {useHoldFont} from "../../fonts";
 import {text} from "../../text";
 import {tokens} from "../../tokens";
-import {FIXED_CAMERA, rigAt, titleShiftAt} from "./path.ts";
+import {
+  CAMERA_FOV,
+  cameraPositionAt,
+  lookQuaternion,
+  lookTargetAt,
+  titleShiftAt,
+} from "./path.ts";
 
 const Gate = () => {
   return (
     <group position={[1.55, 0, 0]}>
       <mesh position={[-1.55, -0.04, -1]}>
         <boxGeometry args={[16, 0.08, 22]} />
-        <meshBasicMaterial color={tokens.color.line} />
+        <meshStandardMaterial
+          color={tokens.color.line}
+          roughness={1}
+          metalness={0}
+        />
       </mesh>
       <mesh position={[-0.82, 0.72, 0]}>
         <boxGeometry args={[0.16, 1.44, 0.16]} />
-        <meshBasicMaterial color={tokens.color.mist} />
+        <meshStandardMaterial
+          color={tokens.color.mist}
+          roughness={1}
+          metalness={0}
+        />
       </mesh>
       <mesh position={[0.82, 0.72, 0]}>
         <boxGeometry args={[0.16, 1.44, 0.16]} />
-        <meshBasicMaterial color={tokens.color.mist} />
+        <meshStandardMaterial
+          color={tokens.color.mist}
+          roughness={1}
+          metalness={0}
+        />
       </mesh>
       <mesh position={[0, 1.52, 0]}>
         <boxGeometry args={[1.8, 0.16, 0.16]} />
-        <meshBasicMaterial color={tokens.color.mist} />
+        <meshStandardMaterial
+          color={tokens.color.mist}
+          roughness={1}
+          metalness={0}
+        />
       </mesh>
     </group>
   );
@@ -44,7 +68,9 @@ export const SpaceOnelongtake = ({
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   useHoldFont();
-  const rig = rigAt(frame);
+  const position = cameraPositionAt(frame);
+  const lookTarget = lookTargetAt(frame);
+  const quaternion = lookQuaternion(position, lookTarget);
   return (
     <AbsoluteFill
       style={{
@@ -57,17 +83,31 @@ export const SpaceOnelongtake = ({
         width={width}
         height={height}
         camera={{
-          fov: FIXED_CAMERA.fov,
-          position: [...FIXED_CAMERA.position],
+          fov: CAMERA_FOV,
+          position: [position.x, position.y, position.z],
         }}
         style={{
           position: "absolute",
           backgroundColor: tokens.color.field,
         }}
       >
-        <group position={rig.position} rotation={rig.rotation}>
-          <Gate />
-        </group>
+        <PerspectiveCamera
+          makeDefault
+          fov={CAMERA_FOV}
+          position={[position.x, position.y, position.z]}
+          quaternion={quaternion}
+        />
+        <Environment frames={1} background={false} environmentIntensity={1.35}>
+          <mesh scale={16}>
+            <sphereGeometry args={[1, 12, 12]} />
+            <meshBasicMaterial color={tokens.color.quiet} side={BackSide} />
+          </mesh>
+          <mesh position={[1.2, 4.5, 2]}>
+            <boxGeometry args={[8, 3, 0.2]} />
+            <meshBasicMaterial color={tokens.color.glint} />
+          </mesh>
+        </Environment>
+        <Gate />
       </ThreeCanvas>
       <div
         style={{

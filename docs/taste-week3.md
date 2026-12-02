@@ -33,3 +33,5 @@
 ## 运动
 
 一镜一次连续走位，名字就叫这一镜的衔接：预示、过冲、跟随、共享速度。第 180 帧起到第 240 帧停住。不叠 `lock-settle`，也不硬切。
+
+`@remotion/three` 没有单独的相机轨迹包。官方做法是 `ThreeCanvas` 的 `camera`，再用 `useCurrentFrame()` 和 `interpolate()` 驱动，文档在 https://www.remotion.dev/docs/three-canvas 与 https://www.remotion.dev/docs/interpolate 。本库的关键帧表走的就是这条。活动相机用 drei 的 `PerspectiveCamera`。`Environment` 只用夜门里已有的静字和银字烘焙一次，不换色板，也不逐帧重绘。依据是 https://www.remotion.dev/blog/2-5 和 https://www.remotion.dev/docs/three 。

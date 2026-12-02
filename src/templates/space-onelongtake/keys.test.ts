@@ -22,7 +22,14 @@ import {
   TITLE_TO,
   yawKeys,
 } from "./keys.ts";
-import {cameraPositionAt, channelAt, titleShiftAt, yawAt} from "./path.ts";
+import {
+  cameraPositionAt,
+  channelAt,
+  lookQuaternion,
+  lookTargetAt,
+  titleShiftAt,
+  yawAt,
+} from "./path.ts";
 
 test("camera and title keys are built from anticipate and overshoot", () => {
   assert.equal(
@@ -85,6 +92,22 @@ test("the shot pulls back, passes the mark, then holds", () => {
   assert.equal(yawAt(200), 0);
 });
 
+test("the gaze is a looked-at quaternion and holds with the camera", () => {
+  const straight = lookQuaternion({x: 0, y: 1, z: 5}, {x: 0, y: 1, z: 0});
+  assert.ok(Math.abs(straight[0]) < 1e-6);
+  assert.ok(Math.abs(straight[1]) < 1e-6);
+  assert.ok(Math.abs(straight[2]) < 1e-6);
+  assert.ok(Math.abs(straight[3] - 1) < 1e-6);
+  const start = cameraPositionAt(0);
+  const aim = lookTargetAt(0);
+  assert.ok(aim.z < start.z);
+  const held = lookQuaternion(cameraPositionAt(200), lookTargetAt(200));
+  const later = lookQuaternion(cameraPositionAt(230), lookTargetAt(230));
+  for (let index = 0; index < 4; index += 1) {
+    assert.ok(Math.abs(held[index] - later[index]) < 1e-9);
+  }
+});
+
 test("the title follows the leader and is still after the hold", () => {
   const leader = (frame: number) => sampleShared(frame, titleLeaderKeys);
   assert.ok(leader(12) < TITLE_FROM);
@@ -107,6 +130,9 @@ test("this shot does not hard-cut, and hard-cut templates stay hard-cut", () => 
   assert.equal(shot.includes("<Sequence"), false);
   assert.equal(shot.includes("ThreeCanvas"), true);
   assert.equal(shot.includes("useCurrentFrame"), true);
+  assert.equal(shot.includes("PerspectiveCamera"), true);
+  assert.equal(shot.includes("Environment"), true);
+  assert.equal(shot.includes("frames={1}"), true);
   for (const file of [
     "src/templates/landscape-lesson/LandscapeLesson.tsx",
     "src/templates/portrait-explain/PortraitExplain.tsx",

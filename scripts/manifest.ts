@@ -85,14 +85,15 @@ export const pixelJobs: {id: string; frame: number; name: string}[] = [
 
 /**
  * Mean absolute difference per RGB channel, on a 0–255 scale.
- * Calibrated in docs/gates/space-onelongtake.md. Same-frame re-render was 0.
- * The smallest intentional pose change was 3.2416. Adjacent frames were 0.0383.
+ * Calibrated in docs/gates/space-onelongtake.md after the PerspectiveCamera
+ * and Environment change. Same-frame re-render was 0. The smallest intentional
+ * pose change was 2.095. Adjacent frames were 0.0681.
  */
 export const pixelLimits = {
   referenceMax: 1.5,
   sameMax: 0.2,
   continuousMax: 1,
-  movedMin: 2,
+  movedMin: 1.5,
 } as const;
 
 export const pixelRelations: [string, string, "same" | "continuous" | "moved"][] =

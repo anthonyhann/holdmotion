@@ -6,6 +6,7 @@
 | `@remotion/three` 4.0.548 | `<ThreeCanvas>`。版本与 Remotion 同号 | 该包自己的 package.json 写着 MIT。Remotion 本身仍不是 MIT |
 | `three` 0.178.0 | 三维几何。版本跟 Remotion 4.0.548 仓库 catalog | MIT |
 | `@react-three/fiber` 9.2.0 | Three.js 的 React 渲染器。版本跟同一份 catalog | MIT |
+| `@react-three/drei` 10.0.7 | `PerspectiveCamera` 与 `Environment`。peer 是 fiber `^9`、three `>=0.159`、react `^19`，与本仓库一致。版本与 Remotion 4.0.548 示例仓库里写的相同 | MIT |
 | `@types/three` 0.170.0 | 类型。版本跟同一份 catalog | MIT |
 | React 19.3.1、react-dom | UI 运行时 | MIT |
 | Zod 4.6.7 | props 与时间线 schema | MIT |

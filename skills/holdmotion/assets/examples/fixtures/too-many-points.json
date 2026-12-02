@@ -1,0 +1,17 @@
+{
+  "bumper": {
+    "eyebrow": "CHAPTER",
+    "index": "01",
+    "title": "先留白",
+    "emphasis": "留白",
+    "gloss": "底带留给以后的字幕"
+  },
+  "lesson": {
+    "eyebrow": "LESSON",
+    "index": "01",
+    "title": "字不贴边",
+    "emphasis": "贴边",
+    "gloss": "只留会挡住字幕的三条",
+    "points": ["标题留在上安全区", "正文停在字幕带之上", "角标让开主标题", "再加一条就超了"]
+  }
+}

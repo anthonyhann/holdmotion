@@ -1,0 +1,7 @@
+持镜 holdmotion 仓库里的代码、技能正文、示例文案和验收脚本按 MIT 许可分发。版权所有 (c) 2026 anthonyhann。
+
+Remotion（npm 包 `remotion` 与 `@remotion/*`）不是 MIT。使用这些包须遵守 Remotion License。见 LICENSE 中的说明，以及 https://www.remotion.dev/docs/license 。
+
+画面字体 Noto Sans SC 由依赖 `@fontsource-variable/noto-sans-sc` 提供，字体软件版权归 Google Inc.，许可为 SIL Open Font License 1.1。完整文本随该依赖分发。用这些字体排出的画面不受 OFL 转成其他许可的限制。
+
+本仓库不转载官方 Remotion 技能正文，也不包含第三方模版工程。

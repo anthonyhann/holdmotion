@@ -18,6 +18,7 @@
 | `space-onelongtake` | 通过 | `docs/gates/space-onelongtake.md` | `src/templates/space-onelongtake/SpaceOnelongtake.tsx`。命令 `npm run demo:onelongtake`。一镜，不进硬切时间线 |
 | `StaggerList` | 通过 | `docs/gates/StaggerList.md` | 组件 `src/components/StaggerList.tsx`。一组条目按节拍入场。不单独成片 |
 | `promo-sequence` | 通过 | `docs/gates/promo-sequence.md` | `src/templates/promo-sequence/PromoSequence.tsx`。命令 `npm run demo:promo` 与 `npm run demo:promo:release`。二维，不进一镜，也不进硬切时间线 |
+| `intro-open` | 通过 | `docs/gates/intro-open.md` | `src/templates/intro-open/IntroOpen.tsx`。命令 `npm run demo:intro` 与 `npm run demo:intro:ident`。二维片头，不是 `ChapterBumper`。不进一镜，也不进硬切时间线 |
 
 没有登记在这张表里的 id，不能选。
 
@@ -26,3 +27,5 @@
 `space-onelongtake` 的示例是 `assets/examples/space-onelongtake.json`。它不是 `oral-timeline` 的一张卡片。硬切合成里不要调用它。
 
 `promo-sequence` 的示例是 `assets/examples/promo-sequence.json` 和 `assets/examples/promo-sequence-release.json`。它不是硬切上的卡片，也不要和一镜放进同一个合成。
+
+`intro-open` 的示例是 `assets/examples/intro-open.json` 和 `assets/examples/intro-open-ident.json`。`open` 为 `cold` 或 `ident`。它不是 `ChapterBumper`，没有章节序号，也不要和一镜或硬切放进同一个合成。片头是另选路径，不是过关必须交出的成片。

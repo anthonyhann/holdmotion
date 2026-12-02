@@ -152,6 +152,26 @@ export const promoSequenceSchema = z
 
 export type PromoSequenceProps = z.infer<typeof promoSequenceSchema>;
 
+export const introOpenKindSchema = z.enum(["cold", "ident"]);
+
+export type IntroOpenKind = z.infer<typeof introOpenKindSchema>;
+
+export const introOpenSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow,
+    title: editorialFields.title,
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss,
+    open: introOpenKindSchema,
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type IntroOpenProps = z.infer<typeof introOpenSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

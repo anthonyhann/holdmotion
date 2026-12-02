@@ -2,6 +2,7 @@
 
 - 日期：2026-12-02（Asia/Shanghai）
 - 结果：通过
+- 同日编辑层级复验：补上安静序号。色板仍是夜门。
 
 ## 1. 选类型
 
@@ -9,7 +10,7 @@
 
 ## 2. 去识别
 
-示例来自 `skills/holdmotion/assets/examples/title-lock.json`。右上角的 `01` 是静字序号，不是另一套标志。
+示例来自 `skills/holdmotion/assets/examples/title-lock.json`。`01` 跟在眉题左侧，是静字索引，不是角标。
 
 ## 3. 自撰实现
 
@@ -17,7 +18,7 @@
 
 ## 4. 审美
 
-锁黄仍只有「锁死」。`01` 不使用锁黄，避免第二处强调。看过 `docs/gates/frames/title-lock-f60.png`：眉题在左，序号在右，标题与副文在安全区内，字幕带空着。
+锁黄仍只有「锁死」。看过 `docs/gates/frames/title-lock-f60.png`：`01` 与 `TITLE LOCK` 在上，标题其次，题解再次，字幕带空着。
 
 ## 5. 运动
 
@@ -27,9 +28,9 @@
 
 | 帧 | 文件 | sha256 | 关系 |
 | --- | --- | --- | --- |
-| 0 | `docs/gates/frames/title-lock-f0.png` | `dfcff64f811228f7e3f1f6e1295f45007ee52ab55887f1a9adcd7bad741f231d` | 与第 60 帧不同 |
-| 60 | `docs/gates/frames/title-lock-f60.png` | `82d5667957b826a4442cb030df61774c6d6ce89e63e11fb3cc3fc8891f649a37` | 停稳 |
-| 130 | `docs/gates/frames/title-lock-f130.png` | `82d5667957b826a4442cb030df61774c6d6ce89e63e11fb3cc3fc8891f649a37` | 与第 60 帧相同 |
+| 0 | `docs/gates/frames/title-lock-f0.png` | `67276e2c409b0ba6053968ea0e27ba7444b533b833bed6d5d7ee06c9a32b22f1` | 与第 60 帧不同 |
+| 60 | `docs/gates/frames/title-lock-f60.png` | `63c419ff56a8b404553ac0c67918623ac5efab776f3cc87430af9cda7e4f78f2` | 停稳 |
+| 130 | `docs/gates/frames/title-lock-f130.png` | `63c419ff56a8b404553ac0c67918623ac5efab776f3cc87430af9cda7e4f78f2` | 与第 60 帧相同 |
 
 ## 7. 入库
 

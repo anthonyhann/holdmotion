@@ -9,19 +9,28 @@ export type SafeFrameProps = {
   showGuides?: boolean;
 };
 
-const guideOutset = 12;
-
 const SafeGuides = () => {
+  const columnX = tokens.safe.x + tokens.measure;
   return (
     <AbsoluteFill style={{pointerEvents: "none"}}>
       <div
         style={{
           position: "absolute",
-          left: tokens.safe.x - guideOutset,
-          right: tokens.safe.x - guideOutset,
-          top: tokens.safe.top - guideOutset,
-          bottom: tokens.safe.bottom - guideOutset,
-          border: `1px solid ${tokens.color.line}`,
+          left: tokens.safe.x,
+          right: tokens.safe.x,
+          top: tokens.safe.top,
+          bottom: tokens.safe.bottom,
+          border: `${tokens.hairline}px solid ${tokens.color.line}`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: columnX,
+          top: tokens.safe.top - 18,
+          width: tokens.hairline,
+          height: 18,
+          backgroundColor: tokens.color.line,
         }}
       />
       <div
@@ -32,7 +41,7 @@ const SafeGuides = () => {
           height: tokens.safe.top,
           display: "flex",
           alignItems: "center",
-          ...text(18, 450, tokens.color.quiet),
+          ...text(tokens.type.eyebrow, 450, tokens.color.quiet),
         }}
       >
         安全区
@@ -46,7 +55,8 @@ const SafeGuides = () => {
           height: tokens.safe.bottom,
           display: "flex",
           alignItems: "center",
-          ...text(18, 450, tokens.color.quiet),
+          borderTop: `${tokens.hairline}px solid ${tokens.color.line}`,
+          ...text(tokens.type.eyebrow, 450, tokens.color.quiet),
         }}
       >
         字幕带

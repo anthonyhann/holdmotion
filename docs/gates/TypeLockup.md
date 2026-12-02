@@ -2,6 +2,7 @@
 
 - 日期：2026-12-02（Asia/Shanghai）
 - 结果：通过
+- 同日编辑层级复验：眉题、主标题、一行题解。序号不是这张组件预览的必填项。色板仍是夜门。
 
 ## 1. 选类型
 
@@ -17,21 +18,21 @@
 
 ## 4. 审美
 
-锁黄只在「锁死」。眉题「持镜」是雾字，副文是雾字，刻线不是锁黄。字号不因句子缩短。看过停稳帧 `docs/gates/frames/TypeLockup-f45.png`：标题、刻线和副文共用左缘，下方留白，没有居中海报框。
+锁黄只在「锁死」。眉题 `TITLE LOCK` 是拉开字距的拉丁小标签，题解「主标题只承担一件事」比标题小。没有装饰短线。看过停稳帧 `docs/gates/frames/TypeLockup-f45.png`：三级共用左缘，下方留白。
 
 ## 5. 运动
 
-主运动 `lock-settle`：标题从左侧 72 像素滑入，约第 6 到 8 帧过冲数像素，约第 18 帧位移夹成 0。之后是 `hold-read`。合成 120 帧，停稳后长于 45 帧。没有淡入，也没有第二处运动。
+主运动 `lock-settle` 只落在中文标题上。眉题和题解不动。约第 18 帧位移夹成 0，之后 `hold-read`。合成 120 帧，停稳后长于 45 帧。
 
 ## 6. 截帧
 
 | 帧 | 文件 | sha256 | 关系 |
 | --- | --- | --- | --- |
-| 0 | `docs/gates/frames/TypeLockup-f0.png` | `66041641c2d5d3a595fadec1887a9cf3b271e552fa82d6ae5969e4fd8bf7e7ee` | 与第 45 帧不同 |
-| 45 | `docs/gates/frames/TypeLockup-f45.png` | `cc293bae08f6affea1f9e989a5a0677dc126c4c685f1581b4bae12900e34ff65` | 停稳 |
-| 100 | `docs/gates/frames/TypeLockup-f100.png` | `cc293bae08f6affea1f9e989a5a0677dc126c4c685f1581b4bae12900e34ff65` | 与第 45 帧相同 |
+| 0 | `docs/gates/frames/TypeLockup-f0.png` | `0492e22f5517643205a420c6a0c39f78fdcd60e83059cc41b25d7c49eb2d8b1e` | 与第 45 帧不同 |
+| 45 | `docs/gates/frames/TypeLockup-f45.png` | `983844c17238198e465d615f0b7c2981ea08545e85cc3083948e2af5020bc7cc` | 停稳 |
+| 100 | `docs/gates/frames/TypeLockup-f100.png` | `983844c17238198e465d615f0b7c2981ea08545e85cc3083948e2af5020bc7cc` | 与第 45 帧相同 |
 
-第 0 帧标题偏左，刻线和副文仍在轴上。第 45 帧标题回到轴上。
+第 0 帧标题偏左，眉题和题解仍在轴上。第 45 帧标题回到轴上。
 
 ## 7. 入库
 

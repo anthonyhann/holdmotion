@@ -2,6 +2,7 @@
 
 - 日期：2026-12-02（Asia/Shanghai）
 - 结果：通过
+- 同日编辑层级复验：过门和正文都改成眉题、安静序号、英雄标题、一行题解。列表仍是三条，没有逐条入场。色板仍是夜门。
 
 ## 1. 选类型
 
@@ -19,7 +20,7 @@
 
 ## 4. 审美
 
-过门的锁黄只在「01」。正文的锁黄只在「贴边」。清单是三条带刻线的句子，不是三张卡片。看过过门停稳帧 `landscape-lesson-f45.png` 和正文停稳帧 `landscape-lesson-f120.png`：字在安全区内，字幕带空着，标准句能读到。
+过门的锁黄只在「留白」。正文的锁黄只在「贴边」。题解「只留会挡住字幕的三条」就是这三条的挑选标准。清单是三条发丝线分隔的句子，不是三张卡片，也没有图标。看过 `landscape-lesson-f45.png` 和 `landscape-lesson-f120.png`：字在安全区内，字幕带空着。
 
 ## 5. 运动
 
@@ -35,12 +36,12 @@
 
 | 帧 | 文件 | sha256 | 关系 |
 | --- | --- | --- | --- |
-| 0 | `docs/gates/frames/landscape-lesson-f0.png` | `3a1c87f8953f368daf4d128b7f079061041fc29c9c82d25857d7f25e61bbf0d7` | 与第 45 帧不同 |
-| 45 | `docs/gates/frames/landscape-lesson-f45.png` | `205247b650f9f33664a6892bf73e550bc2d9f1fc35417896cd7298bbcabaa39d` | 过门已停 |
-| 74 | `docs/gates/frames/landscape-lesson-f74.png` | `205247b650f9f33664a6892bf73e550bc2d9f1fc35417896cd7298bbcabaa39d` | 切点前，与第 45 帧相同 |
-| 75 | `docs/gates/frames/landscape-lesson-f75.png` | `a42a92665b8e855746e3a56f2239d458f78440fc8da90f32135cd0258f78f761` | 正文开始，标题仍在滑动 |
-| 120 | `docs/gates/frames/landscape-lesson-f120.png` | `c49ae2bfd9184136e39bd17a8e5290c35b50ae1d51cff01e5f4c8dabc589b7bd` | 正文已停 |
-| 210 | `docs/gates/frames/landscape-lesson-f210.png` | `c49ae2bfd9184136e39bd17a8e5290c35b50ae1d51cff01e5f4c8dabc589b7bd` | 与第 120 帧相同 |
+| 0 | `docs/gates/frames/landscape-lesson-f0.png` | `f6ceec3320459d7c8142675f7adf595058be331aa964c1e9ed970cf1b138e59e` | 与第 45 帧不同 |
+| 45 | `docs/gates/frames/landscape-lesson-f45.png` | `e75009f75bfd77cf9c94435b33e96031dbf6635f48f0508f158df36466117157` | 过门已停 |
+| 74 | `docs/gates/frames/landscape-lesson-f74.png` | `e75009f75bfd77cf9c94435b33e96031dbf6635f48f0508f158df36466117157` | 切点前，与第 45 帧相同 |
+| 75 | `docs/gates/frames/landscape-lesson-f75.png` | `cacb79bffaab53c7e7d79a60eb54653219b77a3c8087206615973a1e1b727e6b` | 正文开始，标题仍在滑动 |
+| 120 | `docs/gates/frames/landscape-lesson-f120.png` | `16dd4301489f799af865105bc3d648810402e02ae867394ed2b644df545c811c` | 正文已停 |
+| 210 | `docs/gates/frames/landscape-lesson-f210.png` | `16dd4301489f799af865105bc3d648810402e02ae867394ed2b644df545c811c` | 与第 120 帧相同 |
 
 这一周没有人声，也没有烧录字幕。口播路径开了画面和底带，时间线字段在 `docs/timeline.md`，还不是一条有声成片。
 

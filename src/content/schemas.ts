@@ -7,14 +7,16 @@ const emphasisOnce = (title: string, emphasis: string) => {
   return title.split(emphasis).length === 2;
 };
 
+const editorialFields = {
+  eyebrow: z.string().min(1).max(24),
+  index: z.string().min(1).max(4).optional(),
+  title: z.string().min(2).max(8),
+  emphasis: z.string().min(1).max(4),
+  gloss: z.string().min(1).max(22),
+};
+
 export const titleLockSchema = z
-  .object({
-    kicker: z.string().min(1).max(8),
-    aside: z.string().min(1).max(4).optional(),
-    title: z.string().min(2).max(8),
-    emphasis: z.string().min(1).max(4),
-    deck: z.string().min(1).max(32),
-  })
+  .object(editorialFields)
   .refine((value) => emphasisOnce(value.title, value.emphasis), {
     message: "emphasis must appear once and must be shorter than the title",
     path: ["emphasis"],
@@ -22,11 +24,15 @@ export const titleLockSchema = z
 
 export type TitleLockProps = z.infer<typeof titleLockSchema>;
 
-export const chapterBumperSchema = z.object({
-  label: z.string().min(1).max(8),
-  index: z.string().min(1).max(4),
-  title: z.string().min(1).max(8),
-});
+export const chapterBumperSchema = z
+  .object({
+    ...editorialFields,
+    index: z.string().min(1).max(4),
+  })
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
 
 export type ChapterBumperProps = z.infer<typeof chapterBumperSchema>;
 
@@ -34,12 +40,11 @@ export const landscapeLessonSchema = z
   .object({
     bumper: chapterBumperSchema,
     lesson: z.object({
-      label: z.string().min(1).max(8),
+      eyebrow: z.string().min(1).max(24),
       index: z.string().min(1).max(4),
       title: z.string().min(2).max(8),
       emphasis: z.string().min(1).max(4),
-      criterionLabel: z.string().min(1).max(8),
-      criterion: z.string().min(1).max(24),
+      gloss: z.string().min(1).max(22),
       points: z.array(z.string().min(1).max(18)).min(1).max(3),
     }),
   })

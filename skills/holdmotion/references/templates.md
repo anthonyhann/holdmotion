@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `SafeFrame` | 通过 | `docs/gates/SafeFrame.md` | 组件 `src/components/SafeFrame.tsx`，预览合成 `SafeFrame` |
 | `TypeLockup` | 通过 | `docs/gates/TypeLockup.md` | 组件 `src/components/TypeLockup.tsx`，合成 `TypeLockup` |
-| `ChapterBumper` | 通过 | `docs/gates/ChapterBumper.md` | 组件 `src/components/ChapterBumper.tsx`，合成 `ChapterBumper` |
+| `ChapterBumper` | 通过 | `docs/gates/ChapterBumper.md` | 组件 `src/components/ChapterBumper.tsx`，合成 `ChapterBumper`。序号安静，标题英雄级 |
 | `title-lock` | 通过 | `docs/gates/title-lock.md` | `src/templates/title-lock/TitleLock.tsx` |
 | `landscape-lesson` | 通过 | `docs/gates/landscape-lesson.md` | `src/templates/landscape-lesson/LandscapeLesson.tsx` |
 

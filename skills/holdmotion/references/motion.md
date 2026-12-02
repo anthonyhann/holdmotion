@@ -11,9 +11,9 @@
 
 用法：
 
-- `TypeLockup` 和 `title-lock`：只移动标题那一行。眉题、短线和副文不动。
-- `ChapterBumper`：只移动章节序号。章节名不动。
-- `landscape-lesson`：过门幕移动序号；正文幕移动课标题。三条清单从这一幕开始就在，不再逐条入场。
+- `TypeLockup` 和 `title-lock`：只移动中文主标题。眉题、序号和题解不动。
+- `ChapterBumper`：序号静止，只移动英雄级标题。过门停稳之后才能硬切。
+- `landscape-lesson`：过门和正文各自只移动那一幕的主标题。三条清单从正文这一幕开始就在，不再逐条入场。
 
 禁止：
 

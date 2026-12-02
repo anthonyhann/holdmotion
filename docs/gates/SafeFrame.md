@@ -2,6 +2,7 @@
 
 - 日期：2026-12-02（Asia/Shanghai）
 - 结果：通过
+- 同日编辑层级复验：网格改到安全区的真实边缘，字幕带单独成条。色板仍是夜门。
 
 ## 1. 选类型
 
@@ -9,7 +10,7 @@
 
 ## 2. 去识别
 
-没有源站提示词、预览图、品牌或栏头。预览文案是自撰的「先留白」。引导线只在 `showGuides` 时出现，成片模版默认关闭。
+没有源站提示词、预览图、品牌或栏头。预览文案是自撰的「先锁边界」。引导线只在 `showGuides` 时出现，成片模版默认关闭。
 
 ## 3. 自撰实现
 
@@ -17,7 +18,7 @@
 
 ## 4. 审美
 
-设计计划见 `docs/taste.md`。夜场底，锁黄只落在「留白」两个字上。引导框用刻线，旁注用静字。没有卡片、渐变或第二处强调。看过 `docs/gates/frames/SafeFrame-f30.png`：字在框内，字幕带在框下，两者不叠。
+设计计划见 `docs/taste.md`。夜场底，锁黄只落在「边界」。眉题是拉开字距的 `SAFE AREA`，序号 `01` 是静字。引导框贴着安全区边缘，正文栏在上缘有一记刻度，字幕带在框下。看过 `docs/gates/frames/SafeFrame-f30.png`：字在框内，字幕带不和主信息叠。
 
 ## 5. 运动
 
@@ -29,8 +30,8 @@ Linux，Remotion 4.0.548 自带 Chrome Headless Shell 158.0.8127.2，`gl=angle`�
 
 | 帧 | 文件 | sha256 |
 | --- | --- | --- |
-| 0 | `docs/gates/frames/SafeFrame-f0.png` | `31f18a81d9d17e9fb796e82bb75475d9449a337f418b58ac181b434a999c510f` |
-| 30 | `docs/gates/frames/SafeFrame-f30.png` | `31f18a81d9d17e9fb796e82bb75475d9449a337f418b58ac181b434a999c510f` |
+| 0 | `docs/gates/frames/SafeFrame-f0.png` | `e11be730f11ccfe666c66e8db7300f99cb503e3c4f6efba6971e6bdcd898a29a` |
+| 30 | `docs/gates/frames/SafeFrame-f30.png` | `e11be730f11ccfe666c66e8db7300f99cb503e3c4f6efba6971e6bdcd898a29a` |
 
 两帧相同。画面 1920×1080。
 

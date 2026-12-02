@@ -6,32 +6,36 @@ import type {
 } from "./schemas";
 
 export const typeLockupDefaults = {
-  kicker: "持镜",
+  eyebrow: "TITLE LOCK",
   title: "一句锁死",
   emphasis: "锁死",
-  deck: "主标题只承担一件事，停够再交给下一幕。",
+  gloss: "主标题只承担一件事",
 } satisfies TitleLockProps;
 
 export const titleLockDefaults = {
-  ...typeLockupDefaults,
-  aside: "01",
+  eyebrow: "TITLE LOCK",
+  index: "01",
+  title: "一句锁死",
+  emphasis: "锁死",
+  gloss: "主标题只承担一件事",
 } satisfies TitleLockProps;
 
 export const chapterBumperDefaults = {
-  label: "章节",
+  eyebrow: "CHAPTER",
   index: "01",
-  title: "安全区",
+  title: "先留白",
+  emphasis: "留白",
+  gloss: "底带留给以后的字幕",
 } satisfies ChapterBumperProps;
 
 export const landscapeLessonDefaults = {
   bumper: chapterBumperDefaults,
   lesson: {
-    label: "章节",
+    eyebrow: "LESSON",
     index: "01",
     title: "字不贴边",
     emphasis: "贴边",
-    criterionLabel: "挑选标准",
-    criterion: "只留会挡住字幕的三条",
+    gloss: "只留会挡住字幕的三条",
     points: ["标题留在上安全区", "正文停在字幕带之上", "角标让开主标题"],
   },
 } satisfies LandscapeLessonProps;

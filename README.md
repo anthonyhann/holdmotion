@@ -83,7 +83,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过 `npm run still` 和 `npm run accept`。第二次渲染的哈希与 `docs/gates/hashes.json` 一致。`npm run demo` 写出 5 秒的 `out/title-lock.mp4`。`npm run demo:lesson` 写出 8 秒的 `out/landscape-lesson.mp4`（还没有人声）。两段成片都不提交。三种宿主的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过编辑层级调整后的 `npm run still` 和 `npm run accept`。第二次渲染的哈希与 `docs/gates/hashes.json` 一致。默认色仍是夜门。三种宿主的出片仍是未实测。
 
 ## 色和字
 

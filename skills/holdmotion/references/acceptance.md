@@ -12,7 +12,7 @@ npm run accept
 
 `still` 用 Remotion 4.0.548 把约定帧渲成 PNG，写到 `docs/gates/frames/`，并把 sha256 写到 `docs/gates/hashes.json`。浏览器 OpenGL 用 `angle`。
 
-`accept` 再渲一遍到 `out/accept/`，和已提交的哈希对比，并检查运动关系：该停的帧必须相同，该动或该切的帧必须不同。
+`accept` 再渲一遍到 `out/accept/`。二维帧和已提交的哈希对比，并检查运动关系：该停的帧必须相同，该动或该切的帧必须不同。`space-onelongtake` 不进哈希文件。它用 RGB 平均绝对差，阈值在 `docs/gates/space-onelongtake.md`。同帧再渲对上已提交的 PNG 时，差必须不超过 `referenceMax` 1.5。停稳帧彼此不超过 `sameMax` 0.2。相邻帧不超过 `continuousMax` 1。拉开的帧不低于 `movedMin` 2。单位是每个 RGB 通道 0 到 255。
 
 约定帧：
 
@@ -49,6 +49,16 @@ npm run accept
 | `oral-timeline` | 135 与 200 | 相同。第二幕已停 |
 
 `portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。
+
+`space-onelongtake` 另截这些帧，都是 1920×1080：
+
+| 帧 | 期望 |
+| --- | --- |
+| 0 与 10 | 不同。预示已经让开 |
+| 10 与 11 | 连续。差必须低于 `continuousMax`，不能像硬切 |
+| 0 与 100 | 不同。已经走近 |
+| 100 与 200 | 不同。已经穿过 |
+| 200 与 230 | 相同，落在 `sameMax` 里。已经停稳 |
 
 单帧也可以：
 

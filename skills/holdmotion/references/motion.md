@@ -24,7 +24,20 @@
 - `CaptionLayer`：静止。
 - `oral-timeline`：硬切。前一幕停稳后才切。字幕层本身不动。
 
-`space-onelongtake` 仍没有。不要在这些成片里加连续运镜。
+这些硬切成片里不要加连续运镜。
+
+## 一镜
+
+`space-onelongtake` 不用 `lock-settle`，也不硬切。相机连续，一镜一事。衔接是四个函数，见 `src/motion/continuity.ts`：
+
+- `anticipate`：开拍前先往行程的反方向让一截。挂在相机的 x、z 和标题上。
+- `overshoot`：越过目标再回到目标。挂在同一组通道上。
+- `follow`：跟随者读领导量若干帧之前的值。标题晚 8 帧，视线的 yaw 晚 6 帧。
+- `sharedVelocity`：衔接点两侧共用两段割线速度的平均。每条关键帧通道的切线用它。
+
+关键帧表在 `src/templates/space-onelongtake/keys.ts`。段内的 0 到 1 用 Remotion 的 `interpolate`。官方相机轨迹 API：未读到，不要当成已经有。
+
+第 180 帧起到片尾，相机和标题停在终值。停稳长于 45 帧。
 
 禁止：
 

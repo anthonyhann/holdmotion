@@ -72,3 +72,34 @@ export const relations: [string, string, "same" | "different"][] = [
   ["oral-timeline-f90", "oral-timeline-f135", "different"],
   ["oral-timeline-f135", "oral-timeline-f200", "same"],
 ];
+
+/** 3D frames. Compared by pixel difference, not by sha256. */
+export const pixelJobs: {id: string; frame: number; name: string}[] = [
+  {id: "space-onelongtake", frame: 0, name: "space-onelongtake-f0"},
+  {id: "space-onelongtake", frame: 10, name: "space-onelongtake-f10"},
+  {id: "space-onelongtake", frame: 11, name: "space-onelongtake-f11"},
+  {id: "space-onelongtake", frame: 100, name: "space-onelongtake-f100"},
+  {id: "space-onelongtake", frame: 200, name: "space-onelongtake-f200"},
+  {id: "space-onelongtake", frame: 230, name: "space-onelongtake-f230"},
+];
+
+/**
+ * Mean absolute difference per RGB channel, on a 0–255 scale.
+ * Calibrated in docs/gates/space-onelongtake.md. Same-frame re-render was 0.
+ * The smallest intentional pose change was 3.2416. Adjacent frames were 0.0383.
+ */
+export const pixelLimits = {
+  referenceMax: 1.5,
+  sameMax: 0.2,
+  continuousMax: 1,
+  movedMin: 2,
+} as const;
+
+export const pixelRelations: [string, string, "same" | "continuous" | "moved"][] =
+  [
+    ["space-onelongtake-f200", "space-onelongtake-f230", "same"],
+    ["space-onelongtake-f10", "space-onelongtake-f11", "continuous"],
+    ["space-onelongtake-f0", "space-onelongtake-f10", "moved"],
+    ["space-onelongtake-f0", "space-onelongtake-f100", "moved"],
+    ["space-onelongtake-f100", "space-onelongtake-f200", "moved"],
+  ];

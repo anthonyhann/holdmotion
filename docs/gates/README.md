@@ -16,4 +16,6 @@
 
 第 2 周的 id：`portrait-explain`、`method-cards`、`data-compare`、`HookQuestionLockup`、`CaptionLayer`、`oral-timeline`。
 
-第 3–5 周的 `space-onelongtake` 和 v1.1 的 `promo-sequence` 不在这一周。
+第 3–5 周的 id：`space-onelongtake`。三维帧用像素差，不进 `hashes.json`。
+
+v1.1 的 `promo-sequence` 不在这一周。

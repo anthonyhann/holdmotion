@@ -2,11 +2,27 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
-import {relations} from "./manifest.ts";
+import {pixelJobs, pixelLimits, pixelRelations, relations} from "./manifest.ts";
+import {decodePng, meanAbsRgb} from "./png.ts";
 
 const root = process.cwd();
 const expectedPath = path.join(root, "docs/gates/hashes.json");
+const referenceDir = path.join(root, "docs/gates/frames");
 const outDir = path.join(root, "out/accept");
+
+const unit = spawnSync(
+  process.execPath,
+  [
+    "--experimental-strip-types",
+    "--test",
+    "src/motion/continuity.test.ts",
+    "src/templates/space-onelongtake/keys.test.ts",
+  ],
+  {cwd: root, stdio: "inherit"},
+);
+if (unit.status !== 0) {
+  process.exit(unit.status ?? 1);
+}
 
 const validate = spawnSync(
   process.execPath,
@@ -55,6 +71,39 @@ for (const [left, right, relation] of relations) {
   }
   if (relation === "different" && same) {
     throw new Error(`${left} and ${right} should differ (${relation})`);
+  }
+}
+
+const loadPng = (dir: string, name: string) =>
+  decodePng(readFileSync(path.join(dir, `${name}.png`)));
+
+for (const job of pixelJobs) {
+  const diff = meanAbsRgb(loadPng(outDir, job.name), loadPng(referenceDir, job.name));
+  console.log(`${job.name} rgb mae ${diff.toFixed(4)}`);
+  if (diff > pixelLimits.referenceMax) {
+    throw new Error(
+      `${job.name} rgb mae ${diff.toFixed(4)} exceeds referenceMax ${pixelLimits.referenceMax}`,
+    );
+  }
+}
+
+for (const [left, right, relation] of pixelRelations) {
+  const diff = meanAbsRgb(loadPng(outDir, left), loadPng(outDir, right));
+  console.log(`${left} vs ${right} ${relation} rgb mae ${diff.toFixed(4)}`);
+  if (relation === "same" && diff > pixelLimits.sameMax) {
+    throw new Error(
+      `${left} and ${right} rgb mae ${diff.toFixed(4)} exceeds sameMax ${pixelLimits.sameMax}`,
+    );
+  }
+  if (relation === "continuous" && diff > pixelLimits.continuousMax) {
+    throw new Error(
+      `${left} and ${right} rgb mae ${diff.toFixed(4)} exceeds continuousMax ${pixelLimits.continuousMax}`,
+    );
+  }
+  if (relation === "moved" && diff < pixelLimits.movedMin) {
+    throw new Error(
+      `${left} and ${right} rgb mae ${diff.toFixed(4)} is below movedMin ${pixelLimits.movedMin}`,
+    );
   }
 }
 

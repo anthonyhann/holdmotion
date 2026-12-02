@@ -10,6 +10,8 @@
 
 人声文件不是本库附带的。字幕可以出现在底带里，但还没有锁进人声。见 `docs/timeline.md`。
 
+一镜用 `space-onelongtake`：相机连续，不切。它不是硬切课的默认，也不要和硬切放进同一个合成。
+
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
 工作流可以叫 vibe motion。仓库、npm 包名和技能 id 用 `holdmotion`，中文名「持镜」。不要用光杆的 `vibe-motion` 当作安装名。
@@ -37,7 +39,13 @@
 | `CaptionLayer` | 一行字幕，落在下缘 144 像素 |
 | `oral-timeline` | 口播硬切。人声轨可以留空 |
 
-还没做，不要当成已经能用：`space-onelongtake`（第 3–5 周）、`promo-sequence`（v1.1）。能力面对照在 `docs/capability-map.md`。
+## 第 3 周有什么
+
+| id | 是什么 |
+| --- | --- |
+| `space-onelongtake` | 一镜。相机连续，固定的门，标题和相机共用衔接函数 |
+
+还没做，不要当成已经能用：`promo-sequence`（v1.1）。能力面对照在 `docs/capability-map.md`。设计计划在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -66,7 +74,13 @@ npm run demo:caption
 npm run cut
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。
+第 3 周的一镜：
+
+```bash
+npm run demo:onelongtake
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。
 
 单帧：
 
@@ -103,7 +117,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过第 2 周加入之后的 `npm run still` 和 `npm run accept`。第二次渲染的哈希与 `docs/gates/hashes.json` 一致。第 1 周已有截帧的哈希没有变化。默认色仍是夜门。三种宿主的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过第 3 周加入之后的 `npm run still` 和 `npm run accept`。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。三种宿主的出片仍是未实测。
 
 ## 色和字
 
@@ -121,7 +135,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 2 adds a portrait lesson, method cards, a sourced comparison, a hook question, a caption line, and a hard-cut oral timeline. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. `promo-sequence` is still not included.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

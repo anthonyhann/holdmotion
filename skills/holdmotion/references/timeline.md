@@ -12,7 +12,7 @@
 | `fps` | number | 与合成一致，默认 30 |
 | `width` | int | 默认 1920 |
 | `height` | int | 默认 1080 |
-| `mode` | `hard-cut` 或 `long-take` | 一条成片只用一种。`oral-timeline` 只接受 `hard-cut`。`long-take` 仍没有模版 |
+| `mode` | `hard-cut` 或 `long-take` | 一条成片只用一种。`oral-timeline` 只接受 `hard-cut`。`long-take` 用单独的 `space-onelongtake`，不要写进这条硬切 |
 | `tracks` | object | 五条轨，见下 |
 
 ## 轨

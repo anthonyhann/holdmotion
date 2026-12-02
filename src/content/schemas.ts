@@ -122,6 +122,19 @@ export const captionLayerSchema = z.object({
 
 export type CaptionLayerProps = z.infer<typeof captionLayerSchema>;
 
+export const spaceOnelongtakeSchema = z
+  .object({
+    ...indexedEditorial,
+    points: z.array(z.string().min(1).max(18)).min(1).max(3),
+    caption: z.string().min(1).max(22),
+  })
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type SpaceOnelongtakeProps = z.infer<typeof spaceOnelongtakeSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

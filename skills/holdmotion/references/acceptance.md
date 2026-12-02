@@ -47,8 +47,15 @@ npm run accept
 | `oral-timeline` | 89 与 90 | 不同。硬切 |
 | `oral-timeline` | 90 与 135 | 不同。第二幕标题在锁 |
 | `oral-timeline` | 135 与 200 | 相同。第二幕已停 |
+| `promo-sequence` | 0 与 30 | 不同。第一条已经锁进槽 |
+| `promo-sequence` | 30 与 60 | 不同。第二条入场 |
+| `promo-sequence` | 60 与 90 | 不同。第三条入场 |
+| `promo-sequence` | 90 与 150 | 相同。已经停住 |
+| `promo-sequence` 发布节拍 | 0 与 30、30 与 60、60 与 90 | 不同。节拍依次推进 |
+| `promo-sequence` 发布节拍 | 90 与 150 | 相同。已经停住 |
+| 功能点与发布节拍 | 0 与 0，90 与 90 | 不同。两条节奏不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence` 的两套帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值。一镜的像素差阈值也不改。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

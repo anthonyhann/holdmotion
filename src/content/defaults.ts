@@ -7,6 +7,7 @@ import type {
   MethodCardsProps,
   OralCut,
   PortraitExplainProps,
+  PromoSequenceProps,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -109,6 +110,26 @@ export const spaceOnelongtakeDefaults = {
   points: ["相机中途不切", "几何事先固定", "停稳之后再读"],
   caption: "这一镜没有硬切",
 } satisfies SpaceOnelongtakeProps;
+
+export const promoSequenceDefaults = {
+  eyebrow: "PROMO",
+  index: "04",
+  title: "依次出场",
+  emphasis: "出场",
+  gloss: "只留能按拍进入的三条",
+  rhythm: "features",
+  points: ["先占住这一拍", "下一拍才让功能入场", "三拍之后停下来读"],
+} satisfies PromoSequenceProps;
+
+export const promoSequenceReleaseDefaults = {
+  eyebrow: "RELEASE",
+  index: "04",
+  title: "节拍推进",
+  emphasis: "推进",
+  gloss: "只留这一次发布的三拍",
+  rhythm: "release",
+  points: ["这一拍先定下来", "下一拍接上前一拍", "停在还能读完的一拍"],
+} satisfies PromoSequenceProps;
 
 export const oralTimelineDefaults = {
   version: 1 as const,

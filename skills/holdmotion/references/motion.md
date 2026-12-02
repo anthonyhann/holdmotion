@@ -39,6 +39,16 @@
 
 第 180 帧起到片尾，相机和标题停在终值。停稳长于 45 帧。
 
+## 宣传节奏
+
+`promo-sequence` 不用 `lock-settle`，也不硬切，也不运镜。标题从第 0 帧就停在最终位置。主运动只有 `stagger-beat`，实现在 `src/motion/stagger.ts`，画面在 `StaggerList`。
+
+三条槽从第 0 帧就留好：每条下面一根刻线。字和序号在自己的入场帧才出现，然后沿水平方向锁进槽里。节拍线在同一段时间里从 0 长到该节奏的长度。`features` 的线短，是功能点入场；`release` 的线长，是发布节拍向前走。序号保持静字。
+
+入场帧是 18、48、78。每条移动 12 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。官方说明在 https://www.remotion.dev/docs/interpolate ：不夹紧的话，过了区间还会继续变。到位帧是 30、60、90。第 90 帧起到第 180 帧，位移是 0，线长是终值，后面的帧彼此相同。停稳长于 45 帧。
+
+位移由 `useCurrentFrame()` 读出的帧数送进 `interpolate()`。没有第二条主运动。
+
 禁止：
 
 - 每一行都上移再淡入。

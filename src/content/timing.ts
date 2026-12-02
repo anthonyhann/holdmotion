@@ -29,3 +29,6 @@ export const ORAL_TIMELINE_FRAMES = ORAL_CARD_A_FRAMES + ORAL_CARD_B_FRAMES;
 
 /** One continuous camera. It holds from frame 180 through frame 240. */
 export const SPACE_ONELONGTAKE_FRAMES = 240;
+
+/** Promo beats settle by frame 90. The tail through 180 is a hold. */
+export const PROMO_SEQUENCE_FRAMES = 180;

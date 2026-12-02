@@ -16,6 +16,7 @@ const unit = spawnSync(
     "--experimental-strip-types",
     "--test",
     "src/motion/continuity.test.ts",
+    "src/motion/stagger.test.ts",
     "src/templates/space-onelongtake/keys.test.ts",
   ],
   {cwd: root, stdio: "inherit"},

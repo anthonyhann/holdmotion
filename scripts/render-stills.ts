@@ -36,11 +36,18 @@ const main = async () => {
   const hashes: Record<string, string> = {};
   try {
     for (const job of [...jobs, ...pixelJobs]) {
+      const inputProps = job.propsFile
+        ? (JSON.parse(readFileSync(path.resolve(job.propsFile), "utf8")) as Record<
+            string,
+            unknown
+          >)
+        : undefined;
       const composition = await selectComposition({
         serveUrl,
         id: job.id,
         puppeteerInstance: browser,
         chromiumOptions,
+        ...(inputProps ? {inputProps} : {}),
       });
       const output = path.join(outDir, `${job.name}.png`);
       await renderStill({
@@ -51,6 +58,7 @@ const main = async () => {
         imageFormat: "png",
         puppeteerInstance: browser,
         chromiumOptions,
+        ...(inputProps ? {inputProps} : {}),
       });
       const size = pngSize(output);
       if (size.width !== composition.width || size.height !== composition.height) {

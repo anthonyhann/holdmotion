@@ -25,8 +25,10 @@
     "demo:caption": "remotion render src/index.ts CaptionLayer out/caption-layer.mp4 --gl=angle",
     "cut": "remotion render src/index.ts oral-timeline out/oral-timeline.mp4 --gl=angle --props=skills/holdmotion/assets/examples/oral-timeline.json",
     "demo:onelongtake": "remotion render src/index.ts space-onelongtake out/space-onelongtake.mp4 --gl=angle",
+    "demo:promo": "remotion render src/index.ts promo-sequence out/promo-sequence.mp4 --gl=angle --props=skills/holdmotion/assets/examples/promo-sequence.json",
+    "demo:promo:release": "remotion render src/index.ts promo-sequence out/promo-sequence-release.mp4 --gl=angle --props=skills/holdmotion/assets/examples/promo-sequence-release.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/continuity.test.ts src/templates/space-onelongtake/keys.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/continuity.test.ts src/motion/stagger.test.ts src/templates/space-onelongtake/keys.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

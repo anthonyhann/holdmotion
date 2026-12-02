@@ -14,6 +14,8 @@
 
 宣传节奏用 `promo-sequence`：功能点依次出场，或发布节拍依次推进。它是二维，不讲某一个品牌的故事，也不要和一镜放进同一个合成。
 
+片头用 `intro-open`：冷开场到标题锁定，或短 ident。它是二维，不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜放进同一个合成。它是另选路径。只做出动效或口播其中一种，仍然算通过。
+
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
 工作流可以叫 vibe motion。仓库、npm 包名和技能 id 用 `holdmotion`，中文名「持镜」。不要用光杆的 `vibe-motion` 当作安装名。
@@ -53,8 +55,9 @@
 | --- | --- |
 | `StaggerList` | 一组条目按节拍锁进预留位置。不单独成片 |
 | `promo-sequence` | 宣传节奏。`features` 是功能点依次出场，`release` 是发布节拍 |
+| `intro-open` | 片头。`cold` 是冷开场到标题锁定，`ident` 是短 ident。不是章节过门 |
 
-能力面对照在 `docs/capability-map.md`。设计计划在 `docs/taste-v1.1.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
+能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -96,7 +99,14 @@ npm run demo:promo
 npm run demo:promo:release
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。第 1 到第 3 周的命令仍可跑。
+v1.1 的片头：
+
+```bash
+npm run demo:intro
+npm run demo:intro:ident
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。第 1 到第 3 周的命令仍可跑。
 
 单帧：
 
@@ -133,7 +143,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过 v1.1 加入之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:promo`、`npm run demo:promo:release`。第 1 到第 3 周的演示命令也跑过。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。三种宿主的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过加入 `intro-open` 之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:intro`、`npm run demo:intro:ident`。第 1 到第 3 周的演示命令，还有 `npm run demo:promo`、`npm run demo:promo:release`，这次也跑过。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。DeepSeek、WorkBuddy、豆包的出片仍是未实测。
 
 ## 色和字
 
@@ -151,7 +161,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. It also adds `intro-open`, an optional flat opening: a cold open into the existing title lock, or a short ident. The opening is not a chapter bumper. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. One of the two original outputs is still enough.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

@@ -10,6 +10,8 @@ import {
   landscapeLessonDefaults,
   methodCardsDefaults,
   oralTimelineDefaults,
+  introOpenDefaults,
+  introOpenIdentDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -21,6 +23,7 @@ import {
   captionLayerSchema,
   dataCompareSchema,
   hookQuestionSchema,
+  introOpenSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -144,6 +147,16 @@ assertEqual(
   promoSequenceReleaseDefaults,
   "promo-sequence-release.json",
 );
+assertEqual(
+  readJson(path.join(examples, "intro-open.json")),
+  introOpenDefaults,
+  "intro-open.json",
+);
+assertEqual(
+  readJson(path.join(examples, "intro-open-ident.json")),
+  introOpenIdentDefaults,
+  "intro-open-ident.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -179,6 +192,11 @@ assertPass(
 assertPass(
   promoSequenceSchema.safeParse(promoSequenceReleaseDefaults),
   "promo sequence release defaults",
+);
+assertPass(introOpenSchema.safeParse(introOpenDefaults), "intro open defaults");
+assertPass(
+  introOpenSchema.safeParse(introOpenIdentDefaults),
+  "intro open ident defaults",
 );
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
@@ -244,6 +262,10 @@ assertFail(
 assertFail(
   promoSequenceSchema.safeParse(readJson(path.join(fixtures, "promo-too-many.json"))),
   "promo-too-many",
+);
+assertFail(
+  introOpenSchema.safeParse(readJson(path.join(fixtures, "intro-with-index.json"))),
+  "intro-with-index",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

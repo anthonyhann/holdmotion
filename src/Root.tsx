@@ -10,6 +10,7 @@ import {
   methodCardsDefaults,
   oralTimelineDefaults,
   portraitExplainDefaults,
+  introOpenDefaults,
   promoSequenceDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -24,6 +25,7 @@ import {
   methodCardsSchema,
   oralCutSchema,
   portraitExplainSchema,
+  introOpenSchema,
   promoSequenceSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -42,6 +44,7 @@ import {
   PORTRAIT_EXPLAIN_FRAMES,
   PORTRAIT_HEIGHT,
   PORTRAIT_WIDTH,
+  INTRO_OPEN_FRAMES,
   PROMO_SEQUENCE_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -60,6 +63,7 @@ import {
   OralTimeline,
 } from "./templates/oral-timeline/OralTimeline";
 import {PortraitExplain} from "./templates/portrait-explain/PortraitExplain";
+import {IntroOpen} from "./templates/intro-open/IntroOpen";
 import {PromoSequence} from "./templates/promo-sequence/PromoSequence";
 import {SpaceOnelongtake} from "./templates/space-onelongtake/SpaceOnelongtake";
 import {TitleLock} from "./templates/title-lock/TitleLock";
@@ -184,6 +188,14 @@ export const RemotionRoot = () => {
         schema={promoSequenceSchema}
         defaultProps={promoSequenceDefaults}
         durationInFrames={PROMO_SEQUENCE_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="intro-open"
+        component={IntroOpen}
+        schema={introOpenSchema}
+        defaultProps={introOpenDefaults}
+        durationInFrames={INTRO_OPEN_FRAMES}
         {...frame}
       />
     </>

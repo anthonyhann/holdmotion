@@ -7,6 +7,7 @@ import type {
   MethodCardsProps,
   OralCut,
   PortraitExplainProps,
+  IntroOpenProps,
   PromoSequenceProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -120,6 +121,22 @@ export const promoSequenceDefaults = {
   rhythm: "features",
   points: ["先占住这一拍", "下一拍才让功能入场", "三拍之后停下来读"],
 } satisfies PromoSequenceProps;
+
+export const introOpenDefaults = {
+  eyebrow: "COLD OPEN",
+  title: "黑场开题",
+  emphasis: "开题",
+  gloss: "先空一场再把标题锁上",
+  open: "cold",
+} satisfies IntroOpenProps;
+
+export const introOpenIdentDefaults = {
+  eyebrow: "IDENT",
+  title: "名号落定",
+  emphasis: "落定",
+  gloss: "只留这一下的识别",
+  open: "ident",
+} satisfies IntroOpenProps;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

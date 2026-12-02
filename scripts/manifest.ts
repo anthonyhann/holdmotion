@@ -81,6 +81,34 @@ export const jobs: StillJob[] = [
     name: "promo-sequence-release-f150",
     propsFile: "skills/holdmotion/assets/examples/promo-sequence-release.json",
   },
+  {id: "intro-open", frame: 0, name: "intro-open-f0"},
+  {id: "intro-open", frame: 36, name: "intro-open-f36"},
+  {id: "intro-open", frame: 81, name: "intro-open-f81"},
+  {id: "intro-open", frame: 150, name: "intro-open-f150"},
+  {
+    id: "intro-open",
+    frame: 0,
+    name: "intro-open-ident-f0",
+    propsFile: "skills/holdmotion/assets/examples/intro-open-ident.json",
+  },
+  {
+    id: "intro-open",
+    frame: 36,
+    name: "intro-open-ident-f36",
+    propsFile: "skills/holdmotion/assets/examples/intro-open-ident.json",
+  },
+  {
+    id: "intro-open",
+    frame: 81,
+    name: "intro-open-ident-f81",
+    propsFile: "skills/holdmotion/assets/examples/intro-open-ident.json",
+  },
+  {
+    id: "intro-open",
+    frame: 150,
+    name: "intro-open-ident-f150",
+    propsFile: "skills/holdmotion/assets/examples/intro-open-ident.json",
+  },
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -123,6 +151,14 @@ export const relations: [string, string, "same" | "different"][] = [
   ["promo-sequence-release-f90", "promo-sequence-release-f150", "same"],
   ["promo-sequence-f0", "promo-sequence-release-f0", "different"],
   ["promo-sequence-f90", "promo-sequence-release-f90", "different"],
+  ["intro-open-f0", "intro-open-f36", "different"],
+  ["intro-open-f36", "intro-open-f81", "different"],
+  ["intro-open-f81", "intro-open-f150", "same"],
+  ["intro-open-ident-f0", "intro-open-ident-f36", "different"],
+  ["intro-open-ident-f36", "intro-open-ident-f81", "different"],
+  ["intro-open-ident-f81", "intro-open-ident-f150", "same"],
+  ["intro-open-f0", "intro-open-ident-f0", "different"],
+  ["intro-open-f81", "intro-open-ident-f81", "different"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

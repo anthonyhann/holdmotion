@@ -11,3 +11,18 @@ export const TITLE_LOCK_FRAMES = 150;
 export const BUMPER_FRAMES = 75;
 export const LESSON_FRAMES = 165;
 export const LANDSCAPE_LESSON_FRAMES = BUMPER_FRAMES + LESSON_FRAMES;
+
+/** Vertical explain uses the same hard cut. The frame itself is 1080×1920. */
+export const PORTRAIT_WIDTH = 1080;
+export const PORTRAIT_HEIGHT = 1920;
+export const PORTRAIT_EXPLAIN_FRAMES = LANDSCAPE_LESSON_FRAMES;
+
+export const METHOD_CARDS_FRAMES = 150;
+export const DATA_COMPARE_FRAMES = 150;
+export const HOOK_QUESTION_FRAMES = 120;
+export const CAPTION_LAYER_FRAMES = 60;
+
+/** Oral hard cut: title holds, then cards. No voice file is attached. */
+export const ORAL_CARD_A_FRAMES = 90;
+export const ORAL_CARD_B_FRAMES = 150;
+export const ORAL_TIMELINE_FRAMES = ORAL_CARD_A_FRAMES + ORAL_CARD_B_FRAMES;

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "mode": "long-take",
+  "tracks": {
+    "voice": [],
+    "picture": [],
+    "cards": [],
+    "captions": [],
+    "music": []
+  }
+}

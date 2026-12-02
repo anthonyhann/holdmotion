@@ -1,0 +1,13 @@
+{
+  "eyebrow": "COMPARE",
+  "index": "02",
+  "title": "字号对照",
+  "emphasis": "对照",
+  "gloss": "只比本库三档字号",
+  "source": "未写来源",
+  "rows": [
+    {"label": "眉题", "value": 15},
+    {"label": "题解", "value": 26},
+    {"label": "标题", "value": 120}
+  ]
+}

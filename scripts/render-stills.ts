@@ -47,9 +47,9 @@ const main = async () => {
         chromiumOptions,
       });
       const size = pngSize(output);
-      if (size.width !== 1920 || size.height !== 1080) {
+      if (size.width !== composition.width || size.height !== composition.height) {
         throw new Error(
-          `${job.name} is ${size.width}x${size.height}, expected 1920x1080`,
+          `${job.name} is ${size.width}x${size.height}, expected ${composition.width}x${composition.height}`,
         );
       }
       hashes[job.name] = sha256(output);

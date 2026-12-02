@@ -1,7 +1,9 @@
 # 口播时间线
 
-字段的完整说明在技能模块 `skills/holdmotion/references/timeline.md`。仓库里的空示例是 `skills/holdmotion/assets/examples/oral-timeline.empty.json`。
+字段的完整说明在技能模块 `skills/holdmotion/references/timeline.md`。空示例仍是 `skills/holdmotion/assets/examples/oral-timeline.empty.json`。可跑的硬切示例是 `skills/holdmotion/assets/examples/oral-timeline.json`。
 
-第 1 周只把契约立住：五条轨 `voice`、`picture`、`cards`、`captions`、`music`，clip 上有 `src`、`from`、`durationInFrames`、`trimBefore`、`playbackRate`、`track`。`mode` 可以是 `hard-cut` 或 `long-take`，一条成片只用一种。`long-take` 还没有模版。
+五条轨还是 `voice`、`picture`、`cards`、`captions`、`music`。`oral-timeline` 只做 `hard-cut`。`long-take` 还没有模版。
 
-人声是以后口播的主时钟。这一周没有听打，也没有把字幕烧进画面的层。空时间线是合法输入，它表示还没有素材。
+`npm run cut` 渲染这份硬切：画面在 `cards`，字幕在 `captions`，用 `CaptionLayer` 画在下缘 144 像素里。`voice` 和 `music` 留空。只有 clip 把 `props.attachMedia` 设为 true，并且 `src` 指向用户自己的文件时，才会挂上音频。本库不附带人声。空时间线仍然合法，它表示还没有素材。
+
+不要把这条硬切说成字幕已经锁进人声。

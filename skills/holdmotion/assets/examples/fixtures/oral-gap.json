@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "mode": "hard-cut",
+  "tracks": {
+    "voice": [],
+    "picture": [],
+    "cards": [
+      {
+        "src": "template:title-lock",
+        "from": 0,
+        "durationInFrames": 30,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "cards",
+        "templateId": "title-lock",
+        "props": {
+          "eyebrow": "ORAL CUT",
+          "title": "先切后读",
+          "emphasis": "先切",
+          "gloss": "这一条还没有人声"
+        }
+      },
+      {
+        "src": "template:title-lock",
+        "from": 60,
+        "durationInFrames": 30,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "cards",
+        "templateId": "title-lock",
+        "props": {
+          "eyebrow": "ORAL CUT",
+          "title": "先切后读",
+          "emphasis": "先切",
+          "gloss": "这一条还没有人声"
+        }
+      }
+    ],
+    "captions": [],
+    "music": []
+  }
+}

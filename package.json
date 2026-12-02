@@ -18,6 +18,12 @@
     "still": "node --experimental-strip-types scripts/render-stills.ts docs/gates/frames docs/gates/hashes.json",
     "demo": "remotion render src/index.ts title-lock out/title-lock.mp4 --gl=angle",
     "demo:lesson": "remotion render src/index.ts landscape-lesson out/landscape-lesson.mp4 --gl=angle",
+    "demo:portrait": "remotion render src/index.ts portrait-explain out/portrait-explain.mp4 --gl=angle",
+    "demo:cards": "remotion render src/index.ts method-cards out/method-cards.mp4 --gl=angle",
+    "demo:compare": "remotion render src/index.ts data-compare out/data-compare.mp4 --gl=angle",
+    "demo:hook": "remotion render src/index.ts HookQuestionLockup out/hook-question.mp4 --gl=angle",
+    "demo:caption": "remotion render src/index.ts CaptionLayer out/caption-layer.mp4 --gl=angle",
+    "cut": "remotion render src/index.ts oral-timeline out/oral-timeline.mp4 --gl=angle --props=skills/holdmotion/assets/examples/oral-timeline.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"

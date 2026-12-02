@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "mode": "hard-cut",
+  "tracks": {
+    "voice": [],
+    "picture": [],
+    "cards": [
+      {
+        "src": "template:title-lock",
+        "from": 0,
+        "durationInFrames": 90,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "cards",
+        "templateId": "title-lock",
+        "props": {
+          "eyebrow": "ORAL CUT",
+          "index": "02",
+          "title": "先切后读",
+          "emphasis": "先切",
+          "gloss": "这一条还没有人声"
+        }
+      },
+      {
+        "src": "template:method-cards",
+        "from": 90,
+        "durationInFrames": 150,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "cards",
+        "templateId": "method-cards",
+        "props": {
+          "eyebrow": "METHOD",
+          "index": "02",
+          "title": "三步成片",
+          "emphasis": "成片",
+          "gloss": "只留硬切能做的三步",
+          "points": [
+            "画面先停稳",
+            "字幕只占底带",
+            "人声留到有文件"
+          ]
+        }
+      }
+    ],
+    "captions": [
+      {
+        "src": "inline:caption",
+        "from": 90,
+        "durationInFrames": 150,
+        "trimBefore": 0,
+        "playbackRate": 1,
+        "track": "captions",
+        "templateId": "CaptionLayer",
+        "props": {
+          "text": "人声未挂，这行只占底带"
+        }
+      }
+    ],
+    "music": []
+  }
+}

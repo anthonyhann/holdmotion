@@ -34,7 +34,7 @@ export const tokens = {
   },
   measure: 760,
   hairline: 1,
-  /** Reserved for a later media frame. Week-1 templates do not draw rounded cards. */
+  /** method-cards draws this radius. Week-1 templates do not. */
   radius: {
     media: 20,
   },

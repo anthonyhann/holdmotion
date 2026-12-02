@@ -2,29 +2,58 @@ import {Composition} from "remotion";
 import {ChapterBumper} from "./components/ChapterBumper";
 import {SafeFrame} from "./components/SafeFrame";
 import {
+  captionLayerDefaults,
   chapterBumperDefaults,
+  dataCompareDefaults,
+  hookQuestionDefaults,
   landscapeLessonDefaults,
+  methodCardsDefaults,
+  oralTimelineDefaults,
+  portraitExplainDefaults,
   titleLockDefaults,
   typeLockupDefaults,
 } from "./content/defaults";
 import {
+  captionLayerSchema,
   chapterBumperSchema,
+  dataCompareSchema,
+  hookQuestionSchema,
   landscapeLessonSchema,
+  methodCardsSchema,
+  oralCutSchema,
+  portraitExplainSchema,
   titleLockSchema,
   type ChapterBumperProps,
 } from "./content/schemas";
 import {
+  CAPTION_LAYER_FRAMES,
   CHAPTER_BUMPER_FRAMES,
+  DATA_COMPARE_FRAMES,
   FPS,
   HEIGHT,
+  HOOK_QUESTION_FRAMES,
   LANDSCAPE_LESSON_FRAMES,
+  METHOD_CARDS_FRAMES,
+  ORAL_TIMELINE_FRAMES,
+  PORTRAIT_EXPLAIN_FRAMES,
+  PORTRAIT_HEIGHT,
+  PORTRAIT_WIDTH,
   SAFE_FRAME_FRAMES,
   TITLE_LOCK_FRAMES,
   TYPE_LOCKUP_FRAMES,
   WIDTH,
 } from "./content/timing";
+import {CaptionLayerPreview} from "./previews/CaptionLayerPreview";
 import {SafeFramePreview} from "./previews/SafeFramePreview";
+import {DataCompare} from "./templates/data-compare/DataCompare";
+import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
+import {MethodCards} from "./templates/method-cards/MethodCards";
+import {
+  calculateOralMetadata,
+  OralTimeline,
+} from "./templates/oral-timeline/OralTimeline";
+import {PortraitExplain} from "./templates/portrait-explain/PortraitExplain";
 import {TitleLock} from "./templates/title-lock/TitleLock";
 
 const frame = {
@@ -80,6 +109,57 @@ export const RemotionRoot = () => {
         schema={landscapeLessonSchema}
         defaultProps={landscapeLessonDefaults}
         durationInFrames={LANDSCAPE_LESSON_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="portrait-explain"
+        component={PortraitExplain}
+        schema={portraitExplainSchema}
+        defaultProps={portraitExplainDefaults}
+        durationInFrames={PORTRAIT_EXPLAIN_FRAMES}
+        fps={FPS}
+        width={PORTRAIT_WIDTH}
+        height={PORTRAIT_HEIGHT}
+      />
+      <Composition
+        id="method-cards"
+        component={MethodCards}
+        schema={methodCardsSchema}
+        defaultProps={methodCardsDefaults}
+        durationInFrames={METHOD_CARDS_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="data-compare"
+        component={DataCompare}
+        schema={dataCompareSchema}
+        defaultProps={dataCompareDefaults}
+        durationInFrames={DATA_COMPARE_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="HookQuestionLockup"
+        component={HookQuestion}
+        schema={hookQuestionSchema}
+        defaultProps={hookQuestionDefaults}
+        durationInFrames={HOOK_QUESTION_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="CaptionLayer"
+        component={CaptionLayerPreview}
+        schema={captionLayerSchema}
+        defaultProps={captionLayerDefaults}
+        durationInFrames={CAPTION_LAYER_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="oral-timeline"
+        component={OralTimeline}
+        schema={oralCutSchema}
+        defaultProps={oralTimelineDefaults}
+        calculateMetadata={calculateOralMetadata}
+        durationInFrames={ORAL_TIMELINE_FRAMES}
         {...frame}
       />
     </>

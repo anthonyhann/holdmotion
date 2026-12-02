@@ -1,4 +1,6 @@
 import {z} from "zod";
+import {cardEnd, clipAttachesMedia, isReservedSrc} from "./cut.ts";
+import {FPS, HEIGHT, WIDTH} from "./timing.ts";
 
 const emphasisOnce = (title: string, emphasis: string) => {
   if (emphasis.length >= title.length) {
@@ -55,6 +57,89 @@ export const landscapeLessonSchema = z
 
 export type LandscapeLessonProps = z.infer<typeof landscapeLessonSchema>;
 
+export const portraitExplainSchema = landscapeLessonSchema;
+
+export type PortraitExplainProps = LandscapeLessonProps;
+
+const indexedEditorial = {
+  ...editorialFields,
+  index: z.string().min(1).max(4),
+};
+
+export const methodCardsSchema = z
+  .object({
+    ...indexedEditorial,
+    points: z.array(z.string().min(1).max(18)).min(1).max(3),
+  })
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type MethodCardsProps = z.infer<typeof methodCardsSchema>;
+
+export const dataCompareSchema = z
+  .object({
+    ...indexedEditorial,
+    source: z.string().min(4).max(40),
+    rows: z
+      .array(
+        z.object({
+          label: z.string().min(1).max(8),
+          value: z.number().int().positive(),
+        }),
+      )
+      .min(2)
+      .max(3),
+  })
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.source.includes("出处"), {
+    message: "source must put 出处 on screen",
+    path: ["source"],
+  });
+
+export type DataCompareProps = z.infer<typeof dataCompareSchema>;
+
+export const hookQuestionSchema = z
+  .object(indexedEditorial)
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.title.split("？").length === 2, {
+    message: "hook title must contain exactly one fullwidth question mark",
+    path: ["title"],
+  });
+
+export type HookQuestionProps = z.infer<typeof hookQuestionSchema>;
+
+export const captionLayerSchema = z.object({
+  text: z.string().min(1).max(22),
+});
+
+export type CaptionLayerProps = z.infer<typeof captionLayerSchema>;
+
+export const cardTemplateIdSchema = z.enum([
+  "title-lock",
+  "landscape-lesson",
+  "method-cards",
+  "data-compare",
+  "HookQuestionLockup",
+]);
+
+export type CardTemplateId = z.infer<typeof cardTemplateIdSchema>;
+
+const cardPropsSchema = {
+  "title-lock": titleLockSchema,
+  "landscape-lesson": landscapeLessonSchema,
+  "method-cards": methodCardsSchema,
+  "data-compare": dataCompareSchema,
+  HookQuestionLockup: hookQuestionSchema,
+} as const;
+
 export const trackNameSchema = z.enum([
   "voice",
   "picture",
@@ -109,3 +194,158 @@ export const timelineSchema = z
   });
 
 export type Timeline = z.infer<typeof timelineSchema>;
+
+const issue = (
+  ctx: z.RefinementCtx,
+  path: (string | number)[],
+  message: string,
+) => {
+  ctx.addIssue({code: "custom", path, message});
+};
+
+const rejectOverlap = (
+  clips: readonly TimelineClip[],
+  track: TrackName,
+  ctx: z.RefinementCtx,
+) => {
+  const ordered = [...clips].sort((left, right) => left.from - right.from);
+  for (let index = 1; index < ordered.length; index += 1) {
+    const prev = ordered[index - 1];
+    if (prev.from + prev.durationInFrames > ordered[index].from) {
+      issue(ctx, ["tracks", track, index, "from"], "clips on this track overlap");
+    }
+  }
+};
+
+export const oralCutSchema = timelineSchema.superRefine((timeline, ctx) => {
+  if (timeline.mode !== "hard-cut") {
+    issue(ctx, ["mode"], "oral-timeline only hard-cuts");
+  }
+  if (timeline.fps !== FPS || timeline.width !== WIDTH || timeline.height !== HEIGHT) {
+    issue(ctx, ["width"], "oral-timeline is 1920x1080 at 30fps");
+  }
+  if (timeline.tracks.picture.length > 0) {
+    issue(
+      ctx,
+      ["tracks", "picture"],
+      "picture footage is not attached; hang templates on cards",
+    );
+  }
+
+  const cards = timeline.tracks.cards;
+  if (cards.length > 0) {
+    const ordered = [...cards].sort((left, right) => left.from - right.from);
+    if (ordered[0].from !== 0) {
+      issue(ctx, ["tracks", "cards", 0, "from"], "cards must start at frame 0");
+    }
+    for (let index = 1; index < ordered.length; index += 1) {
+      const prev = ordered[index - 1];
+      const boundary = prev.from + prev.durationInFrames;
+      if (ordered[index].from !== boundary) {
+        issue(
+          ctx,
+          ["tracks", "cards", cards.indexOf(ordered[index]), "from"],
+          "cards must hard-cut with no gap or overlap",
+        );
+      }
+    }
+  }
+
+  cards.forEach((clip, index) => {
+    if (clip.playbackRate !== 1) {
+      issue(
+        ctx,
+        ["tracks", "cards", index, "playbackRate"],
+        "template clips stay at playbackRate 1",
+      );
+    }
+    if (clipAttachesMedia(clip)) {
+      issue(
+        ctx,
+        ["tracks", "cards", index, "props"],
+        "cards do not attach media files",
+      );
+    }
+    const id = cardTemplateIdSchema.safeParse(clip.templateId);
+    if (!id.success) {
+      issue(
+        ctx,
+        ["tracks", "cards", index, "templateId"],
+        "cards templateId must be a full-frame template",
+      );
+      return;
+    }
+    if (!cardPropsSchema[id.data].safeParse(clip.props).success) {
+      issue(
+        ctx,
+        ["tracks", "cards", index, "props"],
+        "card props do not match the template",
+      );
+    }
+  });
+
+  const end = cardEnd(cards);
+  if (cards.length === 0 && timeline.tracks.captions.length > 0) {
+    issue(ctx, ["tracks", "captions"], "captions need a card to sit under");
+  }
+  timeline.tracks.captions.forEach((clip, index) => {
+    if (clip.playbackRate !== 1) {
+      issue(
+        ctx,
+        ["tracks", "captions", index, "playbackRate"],
+        "caption clips stay at playbackRate 1",
+      );
+    }
+    if (clipAttachesMedia(clip)) {
+      issue(
+        ctx,
+        ["tracks", "captions", index, "props"],
+        "captions are text, not an attached media file",
+      );
+    }
+    if (clip.templateId && clip.templateId !== "CaptionLayer") {
+      issue(
+        ctx,
+        ["tracks", "captions", index, "templateId"],
+        "caption templateId must be CaptionLayer",
+      );
+    }
+    if (!captionLayerSchema.safeParse(clip.props).success) {
+      issue(
+        ctx,
+        ["tracks", "captions", index, "props"],
+        "caption props need one text line",
+      );
+    }
+    if (clip.from + clip.durationInFrames > end) {
+      issue(
+        ctx,
+        ["tracks", "captions", index, "durationInFrames"],
+        "caption must end with the cards",
+      );
+    }
+  });
+  rejectOverlap(timeline.tracks.captions, "captions", ctx);
+
+  for (const track of ["voice", "music"] as const) {
+    timeline.tracks[track].forEach((clip, index) => {
+      if (clip.templateId) {
+        issue(
+          ctx,
+          ["tracks", track, index, "templateId"],
+          "voice and music do not take a template",
+        );
+      }
+      if (clipAttachesMedia(clip) && isReservedSrc(clip.src)) {
+        issue(
+          ctx,
+          ["tracks", track, index, "src"],
+          "attachMedia needs the user's own file, not a template id",
+        );
+      }
+    });
+    rejectOverlap(timeline.tracks[track], track, ctx);
+  }
+});
+
+export type OralCut = z.infer<typeof oralCutSchema>;

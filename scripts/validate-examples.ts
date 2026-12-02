@@ -1,17 +1,31 @@
 import {readFileSync, readdirSync, statSync} from "node:fs";
 import path from "node:path";
+import {cardEnd, clipAttachesMedia} from "../src/content/cut.ts";
 import {
+  captionLayerDefaults,
   chapterBumperDefaults,
+  dataCompareDefaults,
   emptyTimeline,
+  hookQuestionDefaults,
   landscapeLessonDefaults,
+  methodCardsDefaults,
+  oralTimelineDefaults,
+  portraitExplainDefaults,
   titleLockDefaults,
   typeLockupDefaults,
 } from "../src/content/defaults.ts";
 import {
+  captionLayerSchema,
+  dataCompareSchema,
+  hookQuestionSchema,
   landscapeLessonSchema,
+  methodCardsSchema,
+  oralCutSchema,
+  portraitExplainSchema,
   timelineSchema,
   titleLockSchema,
 } from "../src/content/schemas.ts";
+import {ORAL_TIMELINE_FRAMES} from "../src/content/timing.ts";
 import {tokens} from "../src/tokens.ts";
 
 const root = process.cwd();
@@ -80,6 +94,36 @@ assertEqual(
   emptyTimeline,
   "oral-timeline.empty.json",
 );
+assertEqual(
+  readJson(path.join(examples, "portrait-explain.json")),
+  portraitExplainDefaults,
+  "portrait-explain.json",
+);
+assertEqual(
+  readJson(path.join(examples, "method-cards.json")),
+  methodCardsDefaults,
+  "method-cards.json",
+);
+assertEqual(
+  readJson(path.join(examples, "data-compare.json")),
+  dataCompareDefaults,
+  "data-compare.json",
+);
+assertEqual(
+  readJson(path.join(examples, "hook-question.json")),
+  hookQuestionDefaults,
+  "hook-question.json",
+);
+assertEqual(
+  readJson(path.join(examples, "caption-layer.json")),
+  captionLayerDefaults,
+  "caption-layer.json",
+);
+assertEqual(
+  readJson(path.join(examples, "oral-timeline.json")),
+  oralTimelineDefaults,
+  "oral-timeline.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -88,6 +132,49 @@ assertPass(
   "landscape lesson defaults",
 );
 assertPass(timelineSchema.safeParse(emptyTimeline), "empty timeline");
+assertPass(oralCutSchema.safeParse(emptyTimeline), "empty timeline as oral cut");
+assertPass(
+  portraitExplainSchema.safeParse(portraitExplainDefaults),
+  "portrait explain defaults",
+);
+assertPass(methodCardsSchema.safeParse(methodCardsDefaults), "method cards defaults");
+assertPass(dataCompareSchema.safeParse(dataCompareDefaults), "data compare defaults");
+assertPass(
+  hookQuestionSchema.safeParse(hookQuestionDefaults),
+  "hook question defaults",
+);
+assertPass(
+  captionLayerSchema.safeParse(captionLayerDefaults),
+  "caption layer defaults",
+);
+assertPass(oralCutSchema.safeParse(oralTimelineDefaults), "oral timeline defaults");
+assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
+
+if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {
+  throw new Error("oral timeline duration does not match ORAL_TIMELINE_FRAMES");
+}
+if (
+  oralTimelineDefaults.tracks.voice.length !== 0 ||
+  oralTimelineDefaults.tracks.music.length !== 0 ||
+  oralTimelineDefaults.tracks.picture.length !== 0
+) {
+  throw new Error("shipped oral cut must not bundle voice, music, or picture");
+}
+for (const clip of [
+  ...oralTimelineDefaults.tracks.cards,
+  ...oralTimelineDefaults.tracks.captions,
+]) {
+  if (clipAttachesMedia(clip)) {
+    throw new Error("shipped oral cut must not set attachMedia");
+  }
+}
+if (
+  dataCompareDefaults.rows[0]?.value !== tokens.type.eyebrow ||
+  dataCompareDefaults.rows[1]?.value !== tokens.type.gloss ||
+  dataCompareDefaults.rows[2]?.value !== tokens.type.hero
+) {
+  throw new Error("data-compare rows drifted from the type ramp");
+}
 
 const fixtures = path.join(examples, "fixtures");
 assertFail(
@@ -105,6 +192,46 @@ assertFail(
 assertFail(
   timelineSchema.safeParse(readJson(path.join(fixtures, "clip-wrong-track.json"))),
   "clip-wrong-track",
+);
+assertFail(
+  dataCompareSchema.safeParse(readJson(path.join(fixtures, "data-no-source.json"))),
+  "data-no-source",
+);
+assertFail(
+  hookQuestionSchema.safeParse(readJson(path.join(fixtures, "hook-not-question.json"))),
+  "hook-not-question",
+);
+assertFail(
+  methodCardsSchema.safeParse(readJson(path.join(fixtures, "method-too-many.json"))),
+  "method-too-many",
+);
+assertFail(
+  captionLayerSchema.safeParse(readJson(path.join(fixtures, "caption-empty.json"))),
+  "caption-empty",
+);
+assertPass(
+  timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),
+  "oral-long-take still matches the timeline contract",
+);
+assertFail(
+  oralCutSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),
+  "oral-long-take",
+);
+assertPass(
+  timelineSchema.safeParse(readJson(path.join(fixtures, "oral-picture.json"))),
+  "oral-picture still matches the timeline contract",
+);
+assertFail(
+  oralCutSchema.safeParse(readJson(path.join(fixtures, "oral-picture.json"))),
+  "oral-picture",
+);
+assertPass(
+  timelineSchema.safeParse(readJson(path.join(fixtures, "oral-gap.json"))),
+  "oral-gap still matches the timeline contract",
+);
+assertFail(
+  oralCutSchema.safeParse(readJson(path.join(fixtures, "oral-gap.json"))),
+  "oral-gap",
 );
 
 const paper = "#F4F1EA";

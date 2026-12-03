@@ -448,6 +448,36 @@ export const pageScrollSchema = z
 
 export type PageScrollProps = z.infer<typeof pageScrollSchema>;
 
+const noReelDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const reelCopy = {
+  message: "scroll camera copy must not carry a digit",
+} as const;
+
+const reelStation = z.string().min(1).max(18).refine(noReelDigit, reelCopy);
+
+/**
+ * One long-scroll camera. Exactly three stations sit on the scroll.
+ * A fixed window, a device frame, a planar push, or a fourth station is not this template.
+ * The index is metadata. The sentences themselves carry no digits.
+ */
+export const scrollCameraSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noReelDigit, reelCopy),
+    index: z.string().min(1).max(4),
+    title: editorialFields.title.refine(noReelDigit, reelCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noReelDigit, reelCopy),
+    stations: z.tuple([reelStation, reelStation, reelStation]),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type ScrollCameraProps = z.infer<typeof scrollCameraSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

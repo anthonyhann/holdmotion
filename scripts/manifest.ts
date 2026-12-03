@@ -380,6 +380,12 @@ export const jobs: StillJob[] = [
   {id: "page-scroll", frame: 60, name: "page-scroll-f60"},
   {id: "page-scroll", frame: 90, name: "page-scroll-f90"},
   {id: "page-scroll", frame: 150, name: "page-scroll-f150"},
+  {id: "scroll-camera", frame: 0, name: "scroll-camera-f0"},
+  {id: "scroll-camera", frame: 24, name: "scroll-camera-f24"},
+  {id: "scroll-camera", frame: 30, name: "scroll-camera-f30"},
+  {id: "scroll-camera", frame: 60, name: "scroll-camera-f60"},
+  {id: "scroll-camera", frame: 90, name: "scroll-camera-f90"},
+  {id: "scroll-camera", frame: 150, name: "scroll-camera-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -529,6 +535,11 @@ export const relations: [string, string, "same" | "different"][] = [
   ["page-scroll-f30", "page-scroll-f60", "different"],
   ["page-scroll-f60", "page-scroll-f90", "different"],
   ["page-scroll-f90", "page-scroll-f150", "same"],
+  ["scroll-camera-f0", "scroll-camera-f24", "different"],
+  ["scroll-camera-f24", "scroll-camera-f30", "different"],
+  ["scroll-camera-f30", "scroll-camera-f60", "different"],
+  ["scroll-camera-f60", "scroll-camera-f90", "different"],
+  ["scroll-camera-f90", "scroll-camera-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

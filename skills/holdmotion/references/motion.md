@@ -198,6 +198,13 @@
 - 把这一页做成落地页悬停、磁吸按钮，或再开一种滚动方向。
 - 为了这一页抽出 `scroll-camera` 或 `DeviceFrame`。
 - 为了演示去改 `promo-sequence`、`intro-open`、`ui-feature-walk`、`diagram-explain`、`IconStagger` 或 `space-onelongtake` 已经停稳的画面。
+- 把 `scroll-camera` 和 `space-onelongtake` 放进同一个合成。
+- 把 `scroll-camera` 塞进硬切时间线，或把它做成口播课。
+- 把 `travel-settle` 做成固定窗里的页面滚动，或用 `PlanarCamera` 代替这次行走。
+- 用 `useFrame()` 去推一台三维相机来走这条长卷。
+- 在 `travel-settle` 之外再加一次 `lock-settle`，或让句子淡入、逐字显现。
+- 为了这一条抽出 `DeviceFrame`，或再开一种行走方向。
+- 为了演示去改 `page-scroll`、`PlanarCamera` 或 `space-onelongtake` 已经停稳的画面。
 
 ## 数字递增
 
@@ -264,3 +271,21 @@
 标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。句子不涂锁黄，不横移，不缩放，不逐字显现。不调用 `MaskReveal`：窗不是再擦开一次。不调用 `MotionPresets`。不调用 `AmbientLoop`。不调用 `PlanarCamera`。
 
 不把 `scroll-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇或图标弹出。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 长卷相机
+
+`scroll-camera` 不硬切，也不和一镜放在同一个合成里。它不是口播课，也不是 `page-scroll`。那一条的窗不动，页在窗里走。这一条没有窗。卷是固定的，相机沿卷走。它也不是 `PlanarCamera`。那一次是摇、俯仰和轻微推进，不走到下一站。
+
+主运动只有 `travel-settle`。节拍沿用已有的 `stagger-beat` 入场帧，时钟仍读 `src/motion/stagger.ts`，位移在 `src/templates/scroll-camera/camera.ts`。句子不调用 `StaggerList`。
+
+词汇总表未见与长卷相机对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `travel-settle`：相机沿长卷只往一个方向走。一站完整占满画幅才算这一拍到位。行走和到站是同一次运动。然后停住。
+
+类型表只留一条实现。这里是往前走。不另做往回走，也不分成两条模版。没有俯仰，没有推进，也没有三维相机。接缝是刻线，不是设备框。
+
+入场帧是 18、48、78。每拍 12 帧。到位帧是 30、60、90。一站宽 1920。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧位移是 0，第一站还在画外。第 18 帧位移仍是 0。第 24 帧位移是 1680，第一站还没有占满画幅。第 30 帧位移是 1920，第一站占满画幅。第 48 帧位移仍是 1920。第 60 帧位移是 3840，第二站占满画幅。第 90 帧位移是 5760，第三站占满画幅。第 90 帧起到第 180 帧，位移是终值，后面的帧彼此相同。停稳长于 45 帧。下一站开始动之前，上一站已经占满画幅。
+
+第一站的标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。句子不涂锁黄，不缩放，不逐字显现。不调用 `PlanarCamera`。不调用 `MaskReveal`。不调用 `MotionPresets`。不调用 `AmbientLoop`。
+
+不把 `travel-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇、图标弹出或页面滚动。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

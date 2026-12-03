@@ -27,6 +27,7 @@ import {
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
+  scrollCameraDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -51,6 +52,7 @@ import {
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
+  scrollCameraSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -261,6 +263,11 @@ assertEqual(
   "page-scroll.json",
 );
 assertEqual(
+  readJson(path.join(examples, "scroll-camera.json")),
+  scrollCameraDefaults,
+  "scroll-camera.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -358,6 +365,10 @@ assertPass(
   "icon stagger defaults",
 );
 assertPass(pageScrollSchema.safeParse(pageScrollDefaults), "page scroll defaults");
+assertPass(
+  scrollCameraSchema.safeParse(scrollCameraDefaults),
+  "scroll camera defaults",
+);
 assertPass(
   diagramExplainSchema.safeParse(diagramExplainDefaults),
   "diagram explain defaults",
@@ -560,6 +571,34 @@ assertFail(
 assertFail(
   pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-hover.json"))),
   "page-hover",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-four.json"))),
+  "scrollcam-four",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-device.json"))),
+  "scrollcam-device",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-window.json"))),
+  "scrollcam-window",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-digit.json"))),
+  "scrollcam-digit",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-planar.json"))),
+  "scrollcam-planar",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-hover.json"))),
+  "scrollcam-hover",
+);
+assertFail(
+  scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-page.json"))),
+  "scrollcam-page",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

@@ -21,6 +21,7 @@ import {
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
+  scrollCameraDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -46,6 +47,7 @@ import {
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
+  scrollCameraSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -75,6 +77,7 @@ import {
   PLANAR_CAMERA_FRAMES,
   ICON_STAGGER_FRAMES,
   PAGE_SCROLL_FRAMES,
+  SCROLL_CAMERA_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -92,6 +95,7 @@ import {CountUpPreview} from "./previews/CountUpPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
 import {PageScroll} from "./templates/page-scroll/PageScroll";
+import {ScrollCamera} from "./templates/scroll-camera/ScrollCamera";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
@@ -316,6 +320,14 @@ export const RemotionRoot = () => {
         schema={pageScrollSchema}
         defaultProps={pageScrollDefaults}
         durationInFrames={PAGE_SCROLL_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="scroll-camera"
+        component={ScrollCamera}
+        schema={scrollCameraSchema}
+        defaultProps={scrollCameraDefaults}
+        durationInFrames={SCROLL_CAMERA_FRAMES}
         {...frame}
       />
     </>

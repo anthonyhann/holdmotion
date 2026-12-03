@@ -186,6 +186,11 @@
 - 把 `planar-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。
 - 把平面推摇做成三维场景，或用 `useFrame()` 去推一台三维相机。
 - 为了演示去改 `promo-sequence`、`intro-open`、`ui-feature-walk` 或 `space-onelongtake` 已经停稳的画面。
+- 把 `IconStagger` 和 `space-onelongtake` 放进同一个合成。
+- 把 `IconStagger` 当成成片模版，或做成硬切卡片。
+- 把 `pop-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或平面推摇。
+- 把图标做成可辨识标志墙，或再开一种点亮变体。
+- 为了演示去改 `StaggerList`、`CountUp` 或 `PlanarCamera` 已经停稳的画面。
 
 ## 数字递增
 
@@ -220,3 +225,19 @@
 推进的原点是安全区左上角。缩放不把栏的起点再挪开。摇和俯仰把这个点从右下送回原位。标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。空框不涂锁黄。下缘那根线不在平面上。
 
 不把 `planar-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 图标交错
+
+`IconStagger` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop`、`CountUp` 或 `PlanarCamera`。不给那些组件加字段。也不改 `promo-sequence`、`intro-open`、`ui-feature-walk`、`diagram-explain` 或 `space-onelongtake` 的画面。演示合成只证明三枚通用图标能按节拍弹出，然后停住。`StaggerList` 仍是句子清单。这里不把句子再画一遍。
+
+节拍沿用已有的 `stagger-beat`。入场帧是 18、48、78。每枚 12 帧。到位帧是 30、60、90。这一次不横移。词汇总表未见与弹出对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `pop-settle`：一枚图标从尺度 0 收到 1，然后停在 1。弹出和停是同一次运动。
+
+类型表只留一条实现。这里是弹出，不是点亮，也不分成两种模版。图形是组件里的三枚刻线，不从图片或路径传进来。
+
+实现在 `src/motion/icons.ts`，节拍仍读 `src/motion/stagger.ts`，画面在 `IconStagger`。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧三枚都是 0。第 24 帧第一枚是 0.875，另外两枚是 0。第 30 帧第一枚是 1。第 60 帧前两枚是 1，第三枚是 0。第 90 帧三枚都是 1。第 90 帧起到第 180 帧，尺度是 1，后面的帧彼此相同。停稳长于 45 帧。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。图标不涂锁黄，不横移，不上移。不调用 `MotionPresets`。这一次收到 1 就停，不过冲。
+
+不把 `pop-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或平面推摇。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

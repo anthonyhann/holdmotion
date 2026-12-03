@@ -385,6 +385,39 @@ export const planarCameraSchema = z
 
 export type PlanarCameraContent = z.infer<typeof planarCameraSchema>;
 
+const noIconDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const iconCopy = {
+  message: "icon copy must not carry a digit",
+} as const;
+
+const iconLabel = z.string().min(1).max(4).refine(noIconDigit, iconCopy);
+
+/**
+ * One icon stagger. Exactly three short labels.
+ * The marks are drawn by the component. A logo, a light-up variant,
+ * or a fourth mark is not this component.
+ */
+export const iconStaggerSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noIconDigit, iconCopy),
+    title: editorialFields.title.refine(noIconDigit, iconCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noIconDigit, iconCopy),
+    items: z.tuple([
+      z.object({label: iconLabel}).strict(),
+      z.object({label: iconLabel}).strict(),
+      z.object({label: iconLabel}).strict(),
+    ]),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type IconStaggerContent = z.infer<typeof iconStaggerSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

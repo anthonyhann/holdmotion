@@ -27,8 +27,9 @@
 | `diagram-explain` | 通过 | `docs/gates/diagram-explain.md` | `src/templates/diagram-explain/DiagramExplain.tsx`。命令 `npm run demo:diagram`、`npm run demo:diagram:matrix` 与 `npm run demo:diagram:venn`。二维关系图。不进一镜，也不进硬切时间线。不重做 `data-compare` |
 | `CountUp` | 通过 | `docs/gates/CountUp.md` | 组件 `src/components/CountUp.tsx`。命令 `npm run demo:countup` 只证明一个有出处的整数能从起点计到终点。不是成片模版，不进一镜，也不进硬切时间线 |
 | `PlanarCamera` | 通过 | `docs/gates/PlanarCamera.md` | 组件 `src/components/PlanarCamera.tsx`。命令 `npm run demo:planar` 只证明一块二维画幅能摇、俯仰并轻微推进。不是成片模版，不进一镜，也不进硬切时间线 |
+| `IconStagger` | 通过 | `docs/gates/IconStagger.md` | 组件 `src/components/IconStagger.tsx`。命令 `npm run demo:icons` 只证明三枚通用图标能按节拍弹出。不是成片模版，不进一镜，也不进硬切时间线 |
 
-没有登记在这张表里的 id，不能选。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp` 和 `PlanarCamera` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。要预备、跟随或过冲时，引用 `MotionPresets` 的 `preset`，不要另选一条成片，也不要改已有组件的默认路径。要一块淡的循环背景时，引用 `AmbientLoop`，不要另选一条成片，也不要改已有组件的默认路径。要计一个有出处的整数时，引用 `CountUp`，不要另选一条成片，也不要改已有画面的默认路径。没有出处的数字仍然不上屏。要在二维画幅上摇、俯仰并轻微推进时，引用 `PlanarCamera`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它当成一镜。
+没有登记在这张表里的 id，不能选。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp`、`PlanarCamera` 和 `IconStagger` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。要预备、跟随或过冲时，引用 `MotionPresets` 的 `preset`，不要另选一条成片，也不要改已有组件的默认路径。要一块淡的循环背景时，引用 `AmbientLoop`，不要另选一条成片，也不要改已有组件的默认路径。要计一个有出处的整数时，引用 `CountUp`，不要另选一条成片，也不要改已有画面的默认路径。没有出处的数字仍然不上屏。要在二维画幅上摇、俯仰并轻微推进时，引用 `PlanarCamera`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它当成一镜。要让一组通用图标按节拍弹出时，引用 `IconStagger`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成标志墙。
 
 `oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。
 
@@ -53,3 +54,5 @@
 `CountUp` 的示例是 `assets/examples/count-up.json`。只有一种整数计数，运动是 `count-settle`。端点是本库眉题字号和标题字号，出处写在画面上。它不改 `TypeLockup`、`data-compare` 或 `diagram-explain`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明这个数能计完并停住，不是过关必须交出的成片。不要做成环形百分数。
 
 `PlanarCamera` 的示例是 `assets/examples/planar-camera.json`。只有一种平面推摇，运动是 `planar-settle`。摇、俯仰和轻微推进是同一次运动。它不改 `TypeLockup`、`promo-sequence`、`intro-open` 或 `space-onelongtake`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明这块平面能停住，不是过关必须交出的成片。不要做成三维场景。
+
+`IconStagger` 的示例是 `assets/examples/icon-stagger.json`。只有一种图标弹出，运动是 `pop-settle`。节拍沿用 `stagger-beat`。三枚通用刻线和词一起从尺度 0 收到 1，然后停住。它不改 `StaggerList`、`promo-sequence`、`CountUp` 或 `PlanarCamera`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明这三枚能弹出并停住，不是过关必须交出的成片。不要做成标志墙，也不要再开一种点亮。

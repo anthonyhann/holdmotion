@@ -16,6 +16,7 @@ import type {
   AmbientLoopContent,
   CountUpContent,
   PlanarCameraContent,
+  IconStaggerContent,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -293,6 +294,14 @@ export const planarCameraDefaults = {
   emphasis: "这一栏",
   gloss: "推摇只停在安全栏里",
 } satisfies PlanarCameraContent;
+
+export const iconStaggerDefaults = {
+  eyebrow: "ICONS",
+  title: "能力弹出",
+  emphasis: "弹出",
+  gloss: "只留会停住的三枚",
+  items: [{label: "留白"}, {label: "节拍"}, {label: "停住"}],
+} satisfies IconStaggerContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

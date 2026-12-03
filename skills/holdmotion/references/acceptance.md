@@ -111,8 +111,13 @@ npm run accept
 | `PlanarCamera` | 0 与 12 | 不同。平面已经离开右下 |
 | `PlanarCamera` | 12 与 48 | 不同。平面已经收到栏的起点，并略微推进 |
 | `PlanarCamera` | 48 与 150 | 相同。已经停住 |
+| `IconStagger` | 0 与 24 | 不同。第一枚已经离开空槽 |
+| `IconStagger` | 24 与 30 | 不同。第一枚已经收到原大，另外两枚仍是空槽 |
+| `IconStagger` | 30 与 60 | 不同。第二枚已经弹出 |
+| `IconStagger` | 60 与 90 | 不同。第三枚已经弹出 |
+| `IconStagger` | 90 与 150 | 相同。已经停住 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp` 和 `PlanarCamera` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp`、`PlanarCamera` 和 `IconStagger` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`IconStagger` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

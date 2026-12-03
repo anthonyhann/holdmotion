@@ -1,0 +1,12 @@
+{
+  "eyebrow": "ICONS",
+  "title": "能力弹出",
+  "emphasis": "弹出",
+  "gloss": "只留会停住的三枚",
+  "items": [
+    {"label": "留白"},
+    {"label": "节拍"},
+    {"label": "停住"}
+  ],
+  "index": "01"
+}

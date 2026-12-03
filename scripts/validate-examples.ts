@@ -25,6 +25,7 @@ import {
   ambientLoopDefaults,
   countUpDefaults,
   planarCameraDefaults,
+  iconStaggerDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -47,6 +48,7 @@ import {
   ambientLoopSchema,
   countUpSchema,
   planarCameraSchema,
+  iconStaggerSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -247,6 +249,11 @@ assertEqual(
   "planar-camera.json",
 );
 assertEqual(
+  readJson(path.join(examples, "icon-stagger.json")),
+  iconStaggerDefaults,
+  "icon-stagger.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -338,6 +345,10 @@ assertPass(countUpSchema.safeParse(countUpDefaults), "count up defaults");
 assertPass(
   planarCameraSchema.safeParse(planarCameraDefaults),
   "planar camera defaults",
+);
+assertPass(
+  iconStaggerSchema.safeParse(iconStaggerDefaults),
+  "icon stagger defaults",
 );
 assertPass(
   diagramExplainSchema.safeParse(diagramExplainDefaults),
@@ -501,6 +512,26 @@ assertFail(
 assertFail(
   planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-digit.json"))),
   "planar-digit",
+);
+assertFail(
+  iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-with-index.json"))),
+  "icons-with-index",
+);
+assertFail(
+  iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-logo.json"))),
+  "icons-logo",
+);
+assertFail(
+  iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-digit.json"))),
+  "icons-digit",
+);
+assertFail(
+  iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-light.json"))),
+  "icons-light",
+);
+assertFail(
+  iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-four.json"))),
+  "icons-four",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

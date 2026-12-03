@@ -19,6 +19,7 @@ import {
   ambientLoopDefaults,
   countUpDefaults,
   planarCameraDefaults,
+  iconStaggerDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -42,6 +43,7 @@ import {
   ambientLoopSchema,
   countUpSchema,
   planarCameraSchema,
+  iconStaggerSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -69,6 +71,7 @@ import {
   AMBIENT_LOOP_FRAMES,
   COUNT_UP_FRAMES,
   PLANAR_CAMERA_FRAMES,
+  ICON_STAGGER_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -84,6 +87,7 @@ import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
+import {IconStaggerPreview} from "./previews/IconStaggerPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
@@ -292,6 +296,14 @@ export const RemotionRoot = () => {
         schema={planarCameraSchema}
         defaultProps={planarCameraDefaults}
         durationInFrames={PLANAR_CAMERA_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="IconStagger"
+        component={IconStaggerPreview}
+        schema={iconStaggerSchema}
+        defaultProps={iconStaggerDefaults}
+        durationInFrames={ICON_STAGGER_FRAMES}
         {...frame}
       />
     </>

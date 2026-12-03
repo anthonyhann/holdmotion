@@ -1,0 +1,11 @@
+{
+  "eyebrow": "ICONS",
+  "title": "能力弹出",
+  "emphasis": "弹出",
+  "gloss": "弹出 3",
+  "items": [
+    {"label": "留白"},
+    {"label": "节拍"},
+    {"label": "停住"}
+  ]
+}

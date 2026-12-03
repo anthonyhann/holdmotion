@@ -65,3 +65,6 @@ export const COUNT_UP_FRAMES = 180;
 
 /** Planar camera settles at frame 48. The tail through 180 is a hold. */
 export const PLANAR_CAMERA_FRAMES = 180;
+
+/** Icon pops settle by frame 90. The tail through 180 is a hold. */
+export const ICON_STAGGER_FRAMES = 180;

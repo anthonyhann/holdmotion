@@ -289,6 +289,12 @@ export const jobs: StillJob[] = [
     name: "MotionPresets-overshoot-f150",
     propsFile: "skills/holdmotion/assets/examples/presets-overshoot.json",
   },
+  {id: "AmbientLoop", frame: 0, name: "AmbientLoop-f0"},
+  {id: "AmbientLoop", frame: 30, name: "AmbientLoop-f30"},
+  {id: "AmbientLoop", frame: 60, name: "AmbientLoop-f60"},
+  {id: "AmbientLoop", frame: 90, name: "AmbientLoop-f90"},
+  {id: "AmbientLoop", frame: 120, name: "AmbientLoop-f120"},
+  {id: "AmbientLoop", frame: 150, name: "AmbientLoop-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -394,6 +400,15 @@ export const relations: [string, string, "same" | "different"][] = [
   ["MotionPresets-f150", "MotionPresets-follow-f150", "different"],
   ["MotionPresets-f150", "MotionPresets-overshoot-f150", "different"],
   ["MotionPresets-follow-f150", "MotionPresets-overshoot-f150", "different"],
+  ["AmbientLoop-f0", "AmbientLoop-f30", "different"],
+  ["AmbientLoop-f30", "AmbientLoop-f60", "different"],
+  ["AmbientLoop-f60", "AmbientLoop-f90", "different"],
+  ["AmbientLoop-f0", "AmbientLoop-f60", "different"],
+  ["AmbientLoop-f0", "AmbientLoop-f150", "different"],
+  ["AmbientLoop-f30", "AmbientLoop-f150", "different"],
+  ["AmbientLoop-f0", "AmbientLoop-f90", "same"],
+  ["AmbientLoop-f30", "AmbientLoop-f120", "same"],
+  ["AmbientLoop-f60", "AmbientLoop-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

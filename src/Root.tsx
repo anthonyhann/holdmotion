@@ -16,6 +16,7 @@ import {
   typewriterDefaults,
   maskRevealDefaults,
   motionPresetsDefaults,
+  ambientLoopDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -35,6 +36,7 @@ import {
   typewriterLineSchema,
   maskRevealSchema,
   motionPresetsSchema,
+  ambientLoopSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -58,6 +60,7 @@ import {
   TYPEWRITER_FRAMES,
   MASK_REVEAL_FRAMES,
   MOTION_PRESETS_FRAMES,
+  AMBIENT_LOOP_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -69,6 +72,7 @@ import {SafeFramePreview} from "./previews/SafeFramePreview";
 import {TypewriterLinePreview} from "./previews/TypewriterLinePreview";
 import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
+import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
@@ -244,6 +248,14 @@ export const RemotionRoot = () => {
         schema={motionPresetsSchema}
         defaultProps={motionPresetsDefaults}
         durationInFrames={MOTION_PRESETS_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="AmbientLoop"
+        component={AmbientLoopPreview}
+        schema={ambientLoopSchema}
+        defaultProps={ambientLoopDefaults}
+        durationInFrames={AMBIENT_LOOP_FRAMES}
         {...frame}
       />
     </>

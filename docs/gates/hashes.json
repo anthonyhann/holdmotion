@@ -101,5 +101,11 @@
   "MotionPresets-overshoot-f0": "93f1e59a7e0b6ea79b82c6cc143b7708324e350a592cea14035b083d3d6a0091",
   "MotionPresets-overshoot-f36": "58eb3c2fb86ce66d89b5ec9432e88fdd62571e6d81d68e2ba0b7427699d2fab2",
   "MotionPresets-overshoot-f54": "48c0a29b9693c81ccd1c0af83b1254510064c37089cf866a88d84be14f7dafb7",
-  "MotionPresets-overshoot-f150": "48c0a29b9693c81ccd1c0af83b1254510064c37089cf866a88d84be14f7dafb7"
+  "MotionPresets-overshoot-f150": "48c0a29b9693c81ccd1c0af83b1254510064c37089cf866a88d84be14f7dafb7",
+  "AmbientLoop-f0": "af44358ec6ee25878222b036448a05eb3a2ab18a28c1e14d25230e4c00c4bdd6",
+  "AmbientLoop-f30": "21596658de056cd30f1fb0e819ce639f8621f66a56844e1b7ae385b93bddfecf",
+  "AmbientLoop-f60": "c6bd89832caaa0878c56f1029a4bbe6cebe0e8ab0c3a637a848685cd4b29dfc0",
+  "AmbientLoop-f90": "af44358ec6ee25878222b036448a05eb3a2ab18a28c1e14d25230e4c00c4bdd6",
+  "AmbientLoop-f120": "21596658de056cd30f1fb0e819ce639f8621f66a56844e1b7ae385b93bddfecf",
+  "AmbientLoop-f150": "c6bd89832caaa0878c56f1029a4bbe6cebe0e8ab0c3a637a848685cd4b29dfc0"
 }

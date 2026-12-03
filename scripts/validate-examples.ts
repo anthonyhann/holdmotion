@@ -22,6 +22,7 @@ import {
   motionPresetsDefaults,
   motionPresetsFollowDefaults,
   motionPresetsOvershootDefaults,
+  ambientLoopDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -38,6 +39,7 @@ import {
   typewriterLineSchema,
   maskRevealSchema,
   motionPresetsSchema,
+  ambientLoopSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -221,6 +223,11 @@ assertEqual(
   motionPresetsOvershootDefaults,
   "presets-overshoot.json",
 );
+assertEqual(
+  readJson(path.join(examples, "ambient-loop.json")),
+  ambientLoopDefaults,
+  "ambient-loop.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -293,6 +300,7 @@ assertPass(
   motionPresetsSchema.safeParse(motionPresetsOvershootDefaults),
   "motion presets overshoot defaults",
 );
+assertPass(ambientLoopSchema.safeParse(ambientLoopDefaults), "ambient loop defaults");
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
 if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {
@@ -389,6 +397,14 @@ assertFail(
 assertFail(
   motionPresetsSchema.safeParse(readJson(path.join(fixtures, "presets-bounce.json"))),
   "presets-bounce",
+);
+assertFail(
+  ambientLoopSchema.safeParse(readJson(path.join(fixtures, "ambient-with-index.json"))),
+  "ambient-with-index",
+);
+assertFail(
+  ambientLoopSchema.safeParse(readJson(path.join(fixtures, "ambient-color.json"))),
+  "ambient-color",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

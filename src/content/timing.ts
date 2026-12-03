@@ -47,3 +47,9 @@ export const MASK_REVEAL_FRAMES = 180;
 
 /** Preset proof. Every preset rests at frame 54. The tail through 180 is a hold. */
 export const MOTION_PRESETS_FRAMES = 180;
+
+/**
+ * Two periods of phase-drift. Frame 90 is the seam, the same phase as frame 0.
+ * A later frame at another phase is not a hold.
+ */
+export const AMBIENT_LOOP_FRAMES = 180;

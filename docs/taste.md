@@ -37,4 +37,4 @@
 
 一幕一次 `lock-settle`，然后停住。过门和正文之间是硬切。安全框本身不动。
 
-第 2 周不改这套色，也不改字号阶。新模版的计划在 `docs/taste-week2.md`。第 3 周的一镜计划在 `docs/taste-week3.md`，色值仍不改。v1.1 的宣传节奏计划在 `docs/taste-v1.1.md`，片头计划在 `docs/taste-intro-open.md`，界面走查计划在 `docs/taste-ui-feature-walk.md`，打字机行计划在 `docs/taste-TypewriterLine.md`。打字机行只在 `TypeLockup` 传入 `reveal` 时使用，默认仍是 `lock-settle`。色值仍不改。
+第 2 周不改这套色，也不改字号阶。新模版的计划在 `docs/taste-week2.md`。第 3 周的一镜计划在 `docs/taste-week3.md`，色值仍不改。v1.1 的宣传节奏计划在 `docs/taste-v1.1.md`，片头计划在 `docs/taste-intro-open.md`，界面走查计划在 `docs/taste-ui-feature-walk.md`，打字机行计划在 `docs/taste-TypewriterLine.md`，遮罩显现计划在 `docs/taste-MaskReveal.md`。打字机行只在 `TypeLockup` 传入 `reveal` 时使用，默认仍是 `lock-settle`。遮罩显现是另一条组件能力，不改打字机，也不改标题锁。色值仍不改。

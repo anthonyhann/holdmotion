@@ -17,6 +17,8 @@ import {
   uiFeatureWalkStepsDefaults,
   typewriterDefaults,
   typewriterScrambleDefaults,
+  maskRevealDefaults,
+  maskShapeDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -31,6 +33,7 @@ import {
   introOpenSchema,
   uiFeatureWalkSchema,
   typewriterLineSchema,
+  maskRevealSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -189,6 +192,16 @@ assertEqual(
   typewriterScrambleDefaults,
   "typewriter-scramble.json",
 );
+assertEqual(
+  readJson(path.join(examples, "mask-reveal.json")),
+  maskRevealDefaults,
+  "mask-reveal.json",
+);
+assertEqual(
+  readJson(path.join(examples, "mask-shape.json")),
+  maskShapeDefaults,
+  "mask-shape.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -247,6 +260,8 @@ assertPass(
   typewriterLineSchema.safeParse(typewriterScrambleDefaults),
   "typewriter scramble defaults",
 );
+assertPass(maskRevealSchema.safeParse(maskRevealDefaults), "mask reveal defaults");
+assertPass(maskRevealSchema.safeParse(maskShapeDefaults), "mask shape defaults");
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
 if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {
@@ -327,6 +342,14 @@ assertFail(
 assertFail(
   typewriterLineSchema.safeParse(readJson(path.join(fixtures, "typewriter-with-index.json"))),
   "typewriter-with-index",
+);
+assertFail(
+  maskRevealSchema.safeParse(readJson(path.join(fixtures, "mask-with-index.json"))),
+  "mask-with-index",
+);
+assertFail(
+  maskRevealSchema.safeParse(readJson(path.join(fixtures, "mask-liquid.json"))),
+  "mask-liquid",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

@@ -16,7 +16,9 @@
 
 片头用 `intro-open`：冷开场到标题锁定，或短 ident。它是二维，不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜放进同一个合成。它是另选路径。
 
-界面走查用 `ui-feature-walk`：浮层打开、分段切换，或步骤指示。它是二维通用界面层，不复刻某一个产品的界面，也不讲某一个品牌的故事，也不要和一镜放进同一个合成。它是另选路径。只做出动效或口播其中一种，仍然算通过。
+界面走查用 `ui-feature-walk`：浮层打开、分段切换，或步骤指示。它是二维通用界面层，不复刻某一个产品的界面，也不讲某一个品牌的故事，也不要和一镜放进同一个合成。它是另选路径。
+
+打字机行 `TypewriterLine` 是组件能力，接在已有的 `TypeLockup` 上：逐字显现，或乱码显现。它不是一条新的成片模版。不传 `reveal` 时，标题锁仍走 `lock-settle`。不要把它和一镜放进同一个合成。只做出动效或口播其中一种，仍然算通过。
 
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
@@ -59,8 +61,9 @@
 | `promo-sequence` | 宣传节奏。`features` 是功能点依次出场，`release` 是发布节拍 |
 | `intro-open` | 片头。`cold` 是冷开场到标题锁定，`ident` 是短 ident。不是章节过门 |
 | `ui-feature-walk` | 界面走查。`overlay` 是浮层打开，`segment` 是分段切换，`steps` 是步骤指示 |
+| `TypewriterLine` | 打字机行。接在 `TypeLockup` 上。`type` 是逐字显现，`scramble` 是乱码显现。不是成片模版 |
 
-能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
+能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。打字机行的设计计划在 `docs/taste-TypewriterLine.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -117,7 +120,14 @@ npm run demo:ui:segment
 npm run demo:ui:steps
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。第 1 到第 3 周的命令仍可跑。
+v1.1 的打字机行。这是组件演示，不是一条新的成片：
+
+```bash
+npm run demo:typewriter
+npm run demo:typewriter:scramble
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。`npm run demo:typewriter` 写出 `out/typewriter.mp4`。`npm run demo:typewriter:scramble` 写出 `out/typewriter-scramble.mp4`。第 1 到第 3 周的命令仍可跑。
 
 单帧：
 
@@ -154,7 +164,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过加入 `ui-feature-walk` 之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:ui`、`npm run demo:ui:segment`、`npm run demo:ui:steps`。第 1 到第 3 周的演示命令，还有 `npm run demo:promo`、`npm run demo:promo:release`、`npm run demo:intro`、`npm run demo:intro:ident`，这次也跑过。第 1、2 周截帧的哈希没有变化。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。DeepSeek、WorkBuddy、豆包的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过加入 `TypewriterLine` 之后的 `npm test`、`npm run still` 和 `npm run accept`，以及从 `npm run demo` 到 `npm run demo:ui:steps` 的已有演示，还有 `npm run demo:typewriter`、`npm run demo:typewriter:scramble`。第 1、2 周截帧的哈希没有变化。`promo-sequence`、`intro-open`、`ui-feature-walk` 已追加的哈希也没有改。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。DeepSeek、WorkBuddy、豆包的出片仍是未实测。
 
 ## 色和字
 
@@ -172,7 +182,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. It also adds `intro-open`, an optional flat opening: a cold open into the existing title lock, or a short ident. The opening is not a chapter bumper. It also adds `ui-feature-walk`, an optional flat interface walk: an overlay opening, a segment switch, or a step indicator. The walk is not a product screen. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. One of the two original outputs is still enough.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. It also adds `intro-open`, an optional flat opening: a cold open into the existing title lock, or a short ident. The opening is not a chapter bumper. It also adds `ui-feature-walk`, an optional flat interface walk: an overlay opening, a segment switch, or a step indicator. The walk is not a product screen. It also adds `TypewriterLine`, a component on the existing title lock: characters type on, or scramble and then resolve. That component is not a new film template. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. One of the two original outputs is still enough.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

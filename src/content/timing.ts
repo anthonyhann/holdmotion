@@ -38,3 +38,6 @@ export const INTRO_OPEN_FRAMES = 180;
 
 /** Walk beats settle by frame 90. The tail through 180 is a hold. */
 export const UI_FEATURE_WALK_FRAMES = 180;
+
+/** Typewriter proof. The last line is home well before frame 180. */
+export const TYPEWRITER_FRAMES = 180;

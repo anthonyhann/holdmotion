@@ -18,6 +18,7 @@ const unit = spawnSync(
     "src/motion/blackOpen.test.ts",
     "src/motion/continuity.test.ts",
     "src/motion/stagger.test.ts",
+    "src/motion/typewriter.test.ts",
     "src/templates/space-onelongtake/keys.test.ts",
     "src/templates/ui-feature-walk/walk.test.ts",
   ],

@@ -13,6 +13,7 @@ import {
   introOpenDefaults,
   promoSequenceDefaults,
   uiFeatureWalkDefaults,
+  typewriterDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -29,6 +30,7 @@ import {
   introOpenSchema,
   promoSequenceSchema,
   uiFeatureWalkSchema,
+  typewriterLineSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -49,6 +51,7 @@ import {
   INTRO_OPEN_FRAMES,
   PROMO_SEQUENCE_FRAMES,
   UI_FEATURE_WALK_FRAMES,
+  TYPEWRITER_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -57,6 +60,7 @@ import {
 } from "./content/timing";
 import {CaptionLayerPreview} from "./previews/CaptionLayerPreview";
 import {SafeFramePreview} from "./previews/SafeFramePreview";
+import {TypewriterLinePreview} from "./previews/TypewriterLinePreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
@@ -208,6 +212,14 @@ export const RemotionRoot = () => {
         schema={uiFeatureWalkSchema}
         defaultProps={uiFeatureWalkDefaults}
         durationInFrames={UI_FEATURE_WALK_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="TypewriterLine"
+        component={TypewriterLinePreview}
+        schema={typewriterLineSchema}
+        defaultProps={typewriterDefaults}
+        durationInFrames={TYPEWRITER_FRAMES}
         {...frame}
       />
     </>

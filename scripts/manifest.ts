@@ -174,6 +174,41 @@ export const jobs: StillJob[] = [
     name: "ui-feature-walk-steps-f150",
     propsFile: "skills/holdmotion/assets/examples/ui-feature-walk-steps.json",
   },
+  {id: "TypewriterLine", frame: 0, name: "TypewriterLine-f0"},
+  {id: "TypewriterLine", frame: 18, name: "TypewriterLine-f18"},
+  {id: "TypewriterLine", frame: 48, name: "TypewriterLine-f48"},
+  {id: "TypewriterLine", frame: 84, name: "TypewriterLine-f84"},
+  {id: "TypewriterLine", frame: 150, name: "TypewriterLine-f150"},
+  {
+    id: "TypewriterLine",
+    frame: 0,
+    name: "TypewriterLine-scramble-f0",
+    propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
+  },
+  {
+    id: "TypewriterLine",
+    frame: 24,
+    name: "TypewriterLine-scramble-f24",
+    propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
+  },
+  {
+    id: "TypewriterLine",
+    frame: 54,
+    name: "TypewriterLine-scramble-f54",
+    propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
+  },
+  {
+    id: "TypewriterLine",
+    frame: 96,
+    name: "TypewriterLine-scramble-f96",
+    propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
+  },
+  {
+    id: "TypewriterLine",
+    frame: 150,
+    name: "TypewriterLine-scramble-f150",
+    propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
+  },
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -241,6 +276,17 @@ export const relations: [string, string, "same" | "different"][] = [
   ["ui-feature-walk-f0", "ui-feature-walk-steps-f0", "different"],
   ["ui-feature-walk-f90", "ui-feature-walk-steps-f90", "different"],
   ["ui-feature-walk-segment-f90", "ui-feature-walk-steps-f90", "different"],
+  ["TypewriterLine-f0", "TypewriterLine-f18", "different"],
+  ["TypewriterLine-f18", "TypewriterLine-f48", "different"],
+  ["TypewriterLine-f48", "TypewriterLine-f84", "different"],
+  ["TypewriterLine-f84", "TypewriterLine-f150", "same"],
+  ["TypewriterLine-scramble-f0", "TypewriterLine-scramble-f24", "different"],
+  ["TypewriterLine-scramble-f24", "TypewriterLine-scramble-f54", "different"],
+  ["TypewriterLine-scramble-f54", "TypewriterLine-scramble-f96", "different"],
+  ["TypewriterLine-scramble-f96", "TypewriterLine-scramble-f150", "same"],
+  ["TypewriterLine-f0", "TypewriterLine-scramble-f0", "different"],
+  ["TypewriterLine-f84", "TypewriterLine-scramble-f96", "different"],
+  ["TypewriterLine-f150", "TypewriterLine-scramble-f150", "different"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

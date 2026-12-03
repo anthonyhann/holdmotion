@@ -20,4 +20,4 @@
 
 v1.1 已通过的 id：`StaggerList`、`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`。`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 是组件能力，不是场景模版。
 
-v1.2 已通过的 id：`diagram-explain`、`CountUp`。`CountUp` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。v1.1 已追加的哈希也不改。`diagram-explain` 已追加的哈希也不改。像素差阈值也不改。
+v1.2 已通过的 id：`diagram-explain`、`CountUp`、`PlanarCamera`。`CountUp` 和 `PlanarCamera` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。v1.1 已追加的哈希也不改。`diagram-explain` 和 `CountUp` 已追加的哈希也不改。像素差阈值也不改。

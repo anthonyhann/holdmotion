@@ -15,6 +15,7 @@ import type {
   MotionPresetsContent,
   AmbientLoopContent,
   CountUpContent,
+  PlanarCameraContent,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -285,6 +286,13 @@ export const countUpDefaults = {
   from: 15,
   to: 120,
 } satisfies CountUpContent;
+
+export const planarCameraDefaults = {
+  eyebrow: "PLANAR",
+  title: "收到这一栏",
+  emphasis: "这一栏",
+  gloss: "推摇只停在安全栏里",
+} satisfies PlanarCameraContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

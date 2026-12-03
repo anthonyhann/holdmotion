@@ -364,6 +364,10 @@ export const jobs: StillJob[] = [
   {id: "CountUp", frame: 12, name: "CountUp-f12"},
   {id: "CountUp", frame: 48, name: "CountUp-f48"},
   {id: "CountUp", frame: 150, name: "CountUp-f150"},
+  {id: "PlanarCamera", frame: 0, name: "PlanarCamera-f0"},
+  {id: "PlanarCamera", frame: 12, name: "PlanarCamera-f12"},
+  {id: "PlanarCamera", frame: 48, name: "PlanarCamera-f48"},
+  {id: "PlanarCamera", frame: 150, name: "PlanarCamera-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -500,6 +504,9 @@ export const relations: [string, string, "same" | "different"][] = [
   ["CountUp-f0", "CountUp-f12", "different"],
   ["CountUp-f12", "CountUp-f48", "different"],
   ["CountUp-f48", "CountUp-f150", "same"],
+  ["PlanarCamera-f0", "PlanarCamera-f12", "different"],
+  ["PlanarCamera-f12", "PlanarCamera-f48", "different"],
+  ["PlanarCamera-f48", "PlanarCamera-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

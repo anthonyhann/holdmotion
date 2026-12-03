@@ -62,3 +62,6 @@ export const DIAGRAM_EXPLAIN_FRAMES = 180;
 
 /** Count settles at frame 48. The tail through 180 is a hold. */
 export const COUNT_UP_FRAMES = 180;
+
+/** Planar camera settles at frame 48. The tail through 180 is a hold. */
+export const PLANAR_CAMERA_FRAMES = 180;

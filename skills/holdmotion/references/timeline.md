@@ -29,7 +29,7 @@
 | `trimBefore` | int | 从源文件开头跳过多少帧 |
 | `playbackRate` | number | 默认 1 |
 | `track` | 轨名 | 必须等于它所在的那条轨 |
-| `templateId` | string，可选 | `cards` 上要挂的模版 id。成片接受 `title-lock`、`landscape-lesson`、`method-cards`、`data-compare`、`HookQuestionLockup`。字幕轨如果写了，只能是 `CaptionLayer`。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop` 和 `CountUp` 不是这张硬切上的卡片。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop` 和 `CountUp` 也不是成片模版 |
+| `templateId` | string，可选 | `cards` 上要挂的模版 id。成片接受 `title-lock`、`landscape-lesson`、`method-cards`、`data-compare`、`HookQuestionLockup`。字幕轨如果写了，只能是 `CaptionLayer`。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp` 和 `PlanarCamera` 不是这张硬切上的卡片。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp` 和 `PlanarCamera` 也不是成片模版 |
 | `props` | object，可选 | 交给该模版的 props。人声或音乐要真正挂上时，另加 `attachMedia: true` |
 
 `clip.track` 和数组对不上时，schema 失败。示例：`assets/examples/fixtures/clip-wrong-track.json`。

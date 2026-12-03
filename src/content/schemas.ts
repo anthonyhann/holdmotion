@@ -360,6 +360,31 @@ export const countUpSchema = z
 
 export type CountUpContent = z.infer<typeof countUpSchema>;
 
+const noPlanarDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const planarCopy = {
+  message: "planar copy must not carry a digit",
+} as const;
+
+/**
+ * One planar camera. Copy only: the pose lives in the motion clock.
+ * A 3D scene flag, a chapter index, or a digit on screen is not this component.
+ */
+export const planarCameraSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noPlanarDigit, planarCopy),
+    title: editorialFields.title.refine(noPlanarDigit, planarCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noPlanarDigit, planarCopy),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type PlanarCameraContent = z.infer<typeof planarCameraSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

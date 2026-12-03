@@ -181,6 +181,11 @@
 - 把 `count-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设或循环背景。
 - 把 `CountUp` 做成环形百分数，或让一根条跟着数字长出来。
 - 为了演示去改 `data-compare` 或 `diagram-explain` 已经停稳的画面。
+- 把 `PlanarCamera` 和 `space-onelongtake` 放进同一个合成。
+- 把 `PlanarCamera` 当成成片模版，或做成硬切卡片。
+- 把 `planar-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。
+- 把平面推摇做成三维场景，或用 `useFrame()` 去推一台三维相机。
+- 为了演示去改 `promo-sequence`、`intro-open`、`ui-feature-walk` 或 `space-onelongtake` 已经停稳的画面。
 
 ## 数字递增
 
@@ -199,3 +204,19 @@
 标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。数字不位移，不缩放，不涂锁黄。位数预留成两端里更长的那一格。
 
 不把 `count-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设或循环背景。不调用时，那些默认路径不变。
+
+## 平面推摇
+
+`PlanarCamera` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop` 或 `CountUp`。不给那些组件加字段。也不改 `promo-sequence`、`intro-open`、`ui-feature-walk`、`diagram-explain` 或 `space-onelongtake` 的画面。演示合成只证明一块二维画幅能摇、能俯仰、能轻微推进，然后停住。一镜仍是 `space-onelongtake`。这里不重建那条长镜头。
+
+词汇总表未见与推摇对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `planar-settle`：平面摇过去、俯仰下来、再轻微推进，然后停住。摇、俯仰和推进是同一次运动的三条通道。
+
+类型表只留一条实现。这里是一块二维平面，不是三维场景，也不分成三条模版。
+
+实现在 `src/motion/planar.ts`，画面在 `PlanarCamera`。打开 48 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧，平面在右 64、下 40，缩放是 1。第 12 帧，右 27、下 16.875，缩放是 1.023125。第 48 帧，平移是 0，缩放是 1.04。第 48 帧起到第 180 帧，三条通道都是终值，后面的帧彼此相同。停稳长于 45 帧。
+
+推进的原点是安全区左上角。缩放不把栏的起点再挪开。摇和俯仰把这个点从右下送回原位。标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。空框不涂锁黄。下缘那根线不在平面上。
+
+不把 `planar-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

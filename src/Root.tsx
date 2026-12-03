@@ -18,6 +18,7 @@ import {
   motionPresetsDefaults,
   ambientLoopDefaults,
   countUpDefaults,
+  planarCameraDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -40,6 +41,7 @@ import {
   motionPresetsSchema,
   ambientLoopSchema,
   countUpSchema,
+  planarCameraSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -66,6 +68,7 @@ import {
   MOTION_PRESETS_FRAMES,
   AMBIENT_LOOP_FRAMES,
   COUNT_UP_FRAMES,
+  PLANAR_CAMERA_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -80,6 +83,7 @@ import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
+import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
@@ -280,6 +284,14 @@ export const RemotionRoot = () => {
         schema={countUpSchema}
         defaultProps={countUpDefaults}
         durationInFrames={COUNT_UP_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="PlanarCamera"
+        component={PlanarCameraPreview}
+        schema={planarCameraSchema}
+        defaultProps={planarCameraDefaults}
+        durationInFrames={PLANAR_CAMERA_FRAMES}
         {...frame}
       />
     </>

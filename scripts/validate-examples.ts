@@ -24,6 +24,7 @@ import {
   motionPresetsOvershootDefaults,
   ambientLoopDefaults,
   countUpDefaults,
+  planarCameraDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -45,6 +46,7 @@ import {
   motionPresetsSchema,
   ambientLoopSchema,
   countUpSchema,
+  planarCameraSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -240,6 +242,11 @@ assertEqual(
   "count-up.json",
 );
 assertEqual(
+  readJson(path.join(examples, "planar-camera.json")),
+  planarCameraDefaults,
+  "planar-camera.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -328,6 +335,10 @@ assertPass(
 );
 assertPass(ambientLoopSchema.safeParse(ambientLoopDefaults), "ambient loop defaults");
 assertPass(countUpSchema.safeParse(countUpDefaults), "count up defaults");
+assertPass(
+  planarCameraSchema.safeParse(planarCameraDefaults),
+  "planar camera defaults",
+);
 assertPass(
   diagramExplainSchema.safeParse(diagramExplainDefaults),
   "diagram explain defaults",
@@ -478,6 +489,18 @@ assertFail(
 assertFail(
   countUpSchema.safeParse(readJson(path.join(fixtures, "count-ring.json"))),
   "count-ring",
+);
+assertFail(
+  planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-with-index.json"))),
+  "planar-with-index",
+);
+assertFail(
+  planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-scene.json"))),
+  "planar-scene",
+);
+assertFail(
+  planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-digit.json"))),
+  "planar-digit",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

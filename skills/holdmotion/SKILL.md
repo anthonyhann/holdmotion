@@ -1,12 +1,12 @@
 ---
 name: holdmotion
-description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效可从 title-lock、method-cards、data-compare、HookQuestionLockup 进入。宣传节奏用 promo-sequence：功能点依次出场，或发布节拍依次推进，不讲某一个品牌的故事。片头开场可另选 intro-open：冷开场到标题锁定，或短 ident，不是章节过门，也不讲某一个品牌的故事。界面功能走查可另选 ui-feature-walk：浮层打开、分段切换或步骤指示，不复刻某个产品的界面，也不讲某一个品牌的故事。口播可从 landscape-lesson、portrait-explain 或 oral-timeline 进入。要一镜、相机连续且默认不切时，用 space-onelongtake，不要和硬切、宣传节奏、片头或界面走查放进同一个合成。两种产出满足一种即可。片头和界面走查都不是必须同时交出的另一种。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播可以硬切，字幕可以放进底带；人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo、npm run cut、npm run demo:onelongtake、npm run demo:promo、npm run demo:promo:release、npm run demo:intro、npm run demo:intro:ident、npm run demo:ui、npm run demo:ui:segment、npm run demo:ui:steps、npm run demo:typewriter、npm run demo:typewriter:scramble、npm run demo:mask、npm run demo:mask:shape、npm run demo:presets、npm run demo:presets:follow、npm run demo:presets:overshoot 和 npx remotion studio。打字机行 TypewriterLine 是 TypeLockup 的进入能力，不是新的成片模版。遮罩显现 MaskReveal 是基础组件，wipe 为 mask 或 shape，不是新的成片模版。运动预设 MotionPresets 是共享时序，preset 为 anticipate、follow 或 overshoot，本身不成片。验收失败就停。
+description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效可从 title-lock、method-cards、data-compare、HookQuestionLockup 进入。宣传节奏用 promo-sequence：功能点依次出场，或发布节拍依次推进，不讲某一个品牌的故事。片头开场可另选 intro-open：冷开场到标题锁定，或短 ident，不是章节过门，也不讲某一个品牌的故事。界面功能走查可另选 ui-feature-walk：浮层打开、分段切换或步骤指示，不复刻某个产品的界面，也不讲某一个品牌的故事。口播可从 landscape-lesson、portrait-explain 或 oral-timeline 进入。要一镜、相机连续且默认不切时，用 space-onelongtake，不要和硬切、宣传节奏、片头或界面走查放进同一个合成。两种产出满足一种即可。片头和界面走查都不是必须同时交出的另一种。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播可以硬切，字幕可以放进底带；人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo、npm run cut、npm run demo:onelongtake、npm run demo:promo、npm run demo:promo:release、npm run demo:intro、npm run demo:intro:ident、npm run demo:ui、npm run demo:ui:segment、npm run demo:ui:steps、npm run demo:typewriter、npm run demo:typewriter:scramble、npm run demo:mask、npm run demo:mask:shape、npm run demo:presets、npm run demo:presets:follow、npm run demo:presets:overshoot、npm run demo:ambient 和 npx remotion studio。打字机行 TypewriterLine 是 TypeLockup 的进入能力，不是新的成片模版。遮罩显现 MaskReveal 是基础组件，wipe 为 mask 或 shape，不是新的成片模版。运动预设 MotionPresets 是共享时序，preset 为 anticipate、follow 或 overshoot，本身不成片。背景循环 AmbientLoop 是一块淡的几何循环，运动是 phase-drift，本身不成片。验收失败就停。
 license: MIT
 ---
 
 # 持镜
 
-库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。动效可以从 `title-lock` 进入，也可以选 `method-cards`、`data-compare` 或 `HookQuestionLockup`。口播画面可以从 `landscape-lesson` 或 `portrait-explain` 进入。要把多幕硬切成一条，用 `oral-timeline`。字幕可以放进底带。人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。要一镜、相机连续且默认不切，用 `space-onelongtake`。它不是硬切的替代，也不要和硬切放进同一个合成。要宣传节奏，用 `promo-sequence`。功能点依次出场，或发布节拍依次推进。它不讲某一个品牌的故事，也不要和一镜放进同一个合成。要片头，用 `intro-open`。冷开场到标题锁定，或短 ident。它不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。片头是另选路径。要界面走查，用 `ui-feature-walk`。浮层打开、分段切换，或步骤指示。它不复刻某一个产品的界面，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。界面走查是另选路径。`TypewriterLine` 是组件能力，接在已有的 `TypeLockup` 上：逐字显现，或乱码显现。它不是一条新的成片模版，也不要和一镜放进同一个合成。不传 `reveal` 时，标题锁仍是 `lock-settle`。`MaskReveal` 是另一条组件能力：用遮罩或一个圆把一块画面和一行字揭开。它不是一条新的成片模版，也不要和一镜放进同一个合成，也不改打字机。`MotionPresets` 是另一组组件能力：预备、跟随或过冲。它供别的模版引用，本身不成片，也不要和一镜放进同一个合成。不引用时，已有组件的默认路径不变。只做出动效或口播其中一种，仍然算通过。
+库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。动效可以从 `title-lock` 进入，也可以选 `method-cards`、`data-compare` 或 `HookQuestionLockup`。口播画面可以从 `landscape-lesson` 或 `portrait-explain` 进入。要把多幕硬切成一条，用 `oral-timeline`。字幕可以放进底带。人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。要一镜、相机连续且默认不切，用 `space-onelongtake`。它不是硬切的替代，也不要和硬切放进同一个合成。要宣传节奏，用 `promo-sequence`。功能点依次出场，或发布节拍依次推进。它不讲某一个品牌的故事，也不要和一镜放进同一个合成。要片头，用 `intro-open`。冷开场到标题锁定，或短 ident。它不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。片头是另选路径。要界面走查，用 `ui-feature-walk`。浮层打开、分段切换，或步骤指示。它不复刻某一个产品的界面，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。界面走查是另选路径。`TypewriterLine` 是组件能力，接在已有的 `TypeLockup` 上：逐字显现，或乱码显现。它不是一条新的成片模版，也不要和一镜放进同一个合成。不传 `reveal` 时，标题锁仍是 `lock-settle`。`MaskReveal` 是另一条组件能力：用遮罩或一个圆把一块画面和一行字揭开。它不是一条新的成片模版，也不要和一镜放进同一个合成，也不改打字机。`MotionPresets` 是另一组组件能力：预备、跟随或过冲。它供别的模版引用，本身不成片，也不要和一镜放进同一个合成。不引用时，已有组件的默认路径不变。`AmbientLoop` 是另一块组件能力：淡的几何背景按 `phase-drift` 循环。它供别的模版引用，本身不成片，也不要和一镜放进同一个合成。不引用时，已有组件的默认路径不变。只做出动效或口播其中一种，仍然算通过。
 
 这个技能不替代官方 Remotion 技能包，也不是 Vibe Motion 组织的产品。官方技能可以另外安装，不是前提。
 
@@ -21,6 +21,7 @@ license: MIT
 - 要让已有标题锁逐字写上，或先乱再落到正字。用 `TypeLockup` 的 `reveal`，不要另开一条成片。
 - 要用遮罩或一个图形揭开一块画面或一行字。用 `MaskReveal` 的 `wipe`，不要另开一条成片，也不要改打字机。
 - 要给别的位移加预备、跟随或过冲。引用 `MotionPresets`，不要另开一条成片，也不要改已有组件的默认路径。
+- 要在标题或讲解下面垫一块淡的循环背景。引用 `AmbientLoop`，不要另开一条成片，也不要改已有组件的默认路径。
 - 已有 holdmotion 仓库，需要改文案、改时间线、截帧验收。
 
 ## 何时不要使用
@@ -39,16 +40,19 @@ license: MIT
 - 把遮罩做成液态、故障或碎裂，或把它叠进打字机和标题锁。
 - 把 `MotionPresets` 当成一条新的成片模版，或把它和 `space-onelongtake` 放进同一个合成。
 - 把预备、跟随或过冲叠进默认的 `lock-settle`、打字机或遮罩。
-- `references/templates.md` 里没有的 id。没有门禁记录的模版不能选。`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 虽然登记了，它们登记的是组件能力，不能当成成片路径来选。
+- 把 `AmbientLoop` 当成一条新的成片模版，或把它和 `space-onelongtake` 放进同一个合成。
+- 把 `phase-drift` 叠进默认的 `lock-settle`、打字机、遮罩或运动预设。
+- 把循环背景的两个不同相位当成停稳帧。
+- `references/templates.md` 里没有的 id。没有门禁记录的模版不能选。`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 虽然登记了，它们登记的是组件能力，不能当成成片路径来选。
 
 ## 步骤
 
-1. 判断这条片子是动效、口播、一镜，还是宣传节奏。动效选 `title-lock`、`method-cards`、`data-compare` 或 `HookQuestionLockup`。口播或横屏课选 `landscape-lesson`，竖屏讲解选 `portrait-explain`。多幕硬切按 `references/timeline.md` 写成 `oral-timeline`。空时间线仍然合法。不要往 `voice` 里塞一个不存在的音频，然后声称已经出口播成片。一镜只选 `space-onelongtake`，不要再选一个硬切模版放进同一个合成。宣传节奏只选 `promo-sequence`，`rhythm` 用 `features` 或 `release`。不要再选一镜或硬切放进同一个合成。片头只选 `intro-open`，`open` 用 `cold` 或 `ident`。不要把它写成带序号的章节过门，也不要再选一镜或硬切放进同一个合成。没有片头需求时，不要为了过关再加一条片头。界面走查只选 `ui-feature-walk`，`walk` 用 `overlay`、`segment` 或 `steps`。句子复用 `StaggerList`。不要再选一镜或硬切放进同一个合成。没有走查需求时，不要为了过关再加一条界面走查。打字机行不是第 1 步里的成片选项。要逐字或乱码时，仍选原来的成片，只把 `TypeLockup` 的 `reveal` 设为 `type` 或 `scramble`。不要为了过关再加一条打字机成片。遮罩显现不是第 1 步里的成片选项。要揭开一块画面或一行字时，用 `MaskReveal`，`wipe` 设为 `mask` 或 `shape`。不要为了过关再加一条遮罩成片，也不要改 `TypewriterLine`。运动预设不是第 1 步里的成片选项。要预备、跟随或过冲时，引用 `MotionPresets`，`preset` 设为 `anticipate`、`follow` 或 `overshoot`。不要为了过关再加一条预设成片，也不要改已有组件的默认路径。
+1. 判断这条片子是动效、口播、一镜，还是宣传节奏。动效选 `title-lock`、`method-cards`、`data-compare` 或 `HookQuestionLockup`。口播或横屏课选 `landscape-lesson`，竖屏讲解选 `portrait-explain`。多幕硬切按 `references/timeline.md` 写成 `oral-timeline`。空时间线仍然合法。不要往 `voice` 里塞一个不存在的音频，然后声称已经出口播成片。一镜只选 `space-onelongtake`，不要再选一个硬切模版放进同一个合成。宣传节奏只选 `promo-sequence`，`rhythm` 用 `features` 或 `release`。不要再选一镜或硬切放进同一个合成。片头只选 `intro-open`，`open` 用 `cold` 或 `ident`。不要把它写成带序号的章节过门，也不要再选一镜或硬切放进同一个合成。没有片头需求时，不要为了过关再加一条片头。界面走查只选 `ui-feature-walk`，`walk` 用 `overlay`、`segment` 或 `steps`。句子复用 `StaggerList`。不要再选一镜或硬切放进同一个合成。没有走查需求时，不要为了过关再加一条界面走查。打字机行不是第 1 步里的成片选项。要逐字或乱码时，仍选原来的成片，只把 `TypeLockup` 的 `reveal` 设为 `type` 或 `scramble`。不要为了过关再加一条打字机成片。遮罩显现不是第 1 步里的成片选项。要揭开一块画面或一行字时，用 `MaskReveal`，`wipe` 设为 `mask` 或 `shape`。不要为了过关再加一条遮罩成片，也不要改 `TypewriterLine`。运动预设不是第 1 步里的成片选项。要预备、跟随或过冲时，引用 `MotionPresets`，`preset` 设为 `anticipate`、`follow` 或 `overshoot`。不要为了过关再加一条预设成片，也不要改已有组件的默认路径。背景循环不是第 1 步里的成片选项。要一块淡的循环背景时，引用 `AmbientLoop`。不要为了过关再加一条背景成片，也不要改已有组件的默认路径。截帧按周期相位，不要把不同相位写成相同。
 2. 写设计计划，再动颜色和运动。计划里要有题材、观众、主任务，以及 4 到 6 个命名色。一条影片最多选用一种命名风格，词表在 `references/styles.md`。没有点名就走极简取向，色板仍是夜门，不要改成白纸。钩子问句也先走极简，不要因为是钩子就换成极繁。没有计划，不准改 `src/tokens.ts`，也不准加第二种主运动。
 3. 只从 `references/templates.md` 里选状态为「通过」的 id。层级是眉题、序号、中文主标题、一行题解，列表最多三句。字幕如果要出现，用 `CaptionLayer`，放在安全区下缘 144 像素里。
 4. 改文案。用这支片子自己的句子。对照 `references/constitution.md`。标题里的 `emphasis` 必须是标题中的一个词，而且只出现一次，整句不能都变成锁色。
-5. 硬切和动效标题只用一次主运动：`lock-settle`，然后停住阅读。规则见 `references/motion.md`。不要给每一行都做上移淡入。`space-onelongtake` 不用这次锁定位移，改用预示、过冲、跟随和共享速度，先挂在标题和相机上。`promo-sequence` 也不用这次锁定位移。它的主运动是 `stagger-beat`：条目按节拍横向锁进已经留好的位置，然后停住。标题这一幕保持不动。`intro-open` 的主运动是词汇里已有的 `black-open-then-title`：夜场先空着，再把已经有的 `TypeLockup` 锁上。不要另写一套标题锁，也不要再加一次淡入。`ui-feature-walk` 的主运动仍是 `stagger-beat`。标题不动。浮层、分段和步骤跟同一套节拍，不另做一次位移。`TypewriterLine` 只有在 `TypeLockup` 传入 `reveal` 时才替换这一次进入：`type` 用 `type-on`，`scramble` 用 `scramble-resolve`。不传时不要改 `lock-settle`。不要两种叠在同一标题上。`MaskReveal` 的主运动由 `wipe` 决定：`mask` 是 `mask-reveal` 与 `mask-transition`，二者是同一次擦除；`shape` 是 `shape-transition`。内容不位移，不淡入。不要做成液态、故障或碎裂。`MotionPresets` 的主运动由 `preset` 决定：`anticipate` 是 `wind-back`，`follow` 是 `trail-settle`，`overshoot` 是 `past-return`。句子不位移。不要把它叠进默认的 `lock-settle`。
-6. 硬切模版在信息停稳之后再切。`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 是硬切。`space-onelongtake` 是一镜，中途不切。`promo-sequence` 是一条合成里的节拍，不切，也不运镜。`intro-open` 是一条合成里的片头，不切，也不运镜，也不接一课。`ui-feature-walk` 是一条合成里的界面层，不切，也不运镜，也不接一镜。`TypewriterLine` 不是一条成片，也不要放进一镜。`MaskReveal` 不是一条成片，也不要放进一镜。`MotionPresets` 不是一条成片，也不要放进一镜。不要在同一个合成里混用。
+5. 硬切和动效标题只用一次主运动：`lock-settle`，然后停住阅读。规则见 `references/motion.md`。不要给每一行都做上移淡入。`space-onelongtake` 不用这次锁定位移，改用预示、过冲、跟随和共享速度，先挂在标题和相机上。`promo-sequence` 也不用这次锁定位移。它的主运动是 `stagger-beat`：条目按节拍横向锁进已经留好的位置，然后停住。标题这一幕保持不动。`intro-open` 的主运动是词汇里已有的 `black-open-then-title`：夜场先空着，再把已经有的 `TypeLockup` 锁上。不要另写一套标题锁，也不要再加一次淡入。`ui-feature-walk` 的主运动仍是 `stagger-beat`。标题不动。浮层、分段和步骤跟同一套节拍，不另做一次位移。`TypewriterLine` 只有在 `TypeLockup` 传入 `reveal` 时才替换这一次进入：`type` 用 `type-on`，`scramble` 用 `scramble-resolve`。不传时不要改 `lock-settle`。不要两种叠在同一标题上。`MaskReveal` 的主运动由 `wipe` 决定：`mask` 是 `mask-reveal` 与 `mask-transition`，二者是同一次擦除；`shape` 是 `shape-transition`。内容不位移，不淡入。不要做成液态、故障或碎裂。`MotionPresets` 的主运动由 `preset` 决定：`anticipate` 是 `wind-back`，`follow` 是 `trail-settle`，`overshoot` 是 `past-return`。句子不位移。不要把它叠进默认的 `lock-settle`。`AmbientLoop` 的主运动是 `phase-drift`。短横线一个周期横移一格，画面回到开头。前景的字不位移。不要把它叠进默认的 `lock-settle`，也不要把两个不同相位当成停稳。
+6. 硬切模版在信息停稳之后再切。`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 是硬切。`space-onelongtake` 是一镜，中途不切。`promo-sequence` 是一条合成里的节拍，不切，也不运镜。`intro-open` 是一条合成里的片头，不切，也不运镜，也不接一课。`ui-feature-walk` 是一条合成里的界面层，不切，也不运镜，也不接一镜。`TypewriterLine` 不是一条成片，也不要放进一镜。`MaskReveal` 不是一条成片，也不要放进一镜。`MotionPresets` 不是一条成片，也不要放进一镜。`AmbientLoop` 不是一条成片，也不要放进一镜。不要在同一个合成里混用。
 7. 渲染和验收。在仓库根目录运行 `npm run still`，或按 `references/acceptance.md` 截单帧。失败就停，留下 props 和帧。不要换一个模版假装成功。
 
 ## 失败条件
@@ -78,7 +82,10 @@ license: MIT
 - 在 `mask-reveal` 或 `shape-transition` 上再让内容位移或淡入。
 - 把 `MotionPresets` 当成成片模版，或把它和一镜放在同一个合成里。
 - 把 `wind-back`、`trail-settle` 或 `past-return` 叠进默认的 `lock-settle`、打字机或遮罩。
-- 锁黄用在序号、分段、步骤、浮层或预设的竖条上。
+- 把 `AmbientLoop` 当成成片模版，或把它和一镜放在同一个合成里。
+- 把 `phase-drift` 叠进默认的 `lock-settle`、打字机、遮罩或运动预设。
+- 把循环背景的两个不同相位当成停稳帧。
+- 锁黄用在序号、分段、步骤、浮层、预设的竖条或循环背景的短横线上。
 - 画面上出现设备样机、产品名或标志。
 - 画面上出现二维码、联系方式、外站引导、他人标志，或「由模型生成」这类声明。
 - 一条影片用了两种以上的命名风格，或没写设计计划就离开极简。
@@ -151,12 +158,15 @@ license: MIT
 | `TypewriterLine` | 接在 `TypeLockup` 上的进入。逐字显现，或乱码显现。不是成片模版 | `assets/examples/typewriter.json`，乱码是 `assets/examples/typewriter-scramble.json` |
 | `MaskReveal` | 用遮罩或一个圆揭开一块画面和一行字。不是成片模版 | `assets/examples/mask-reveal.json`，图形擦除是 `assets/examples/mask-shape.json` |
 | `MotionPresets` | 预备、跟随或过冲。供别的模版引用。不是成片模版 | `assets/examples/presets.json`，跟随是 `assets/examples/presets-follow.json`，过冲是 `assets/examples/presets-overshoot.json` |
+| `AmbientLoop` | 淡的几何背景循环。供别的模版引用。不是成片模版 | `assets/examples/ambient-loop.json` |
 
 `reveal` 为 `type` 时是 `type-on`，为 `scramble` 时是 `scramble-resolve`。两条演示共用 `TypewriterLine` 这一个组件 id。不传 `reveal` 时，已有标题锁仍走 `lock-settle`。演示合成只证明能跑，不能拿它代替 `title-lock` 或其他成片。不要和一镜放进同一个合成。
 
 `wipe` 为 `mask` 时是 `mask-reveal` 与 `mask-transition`，为 `shape` 时是 `shape-transition`。两条演示共用这一个组件 id。不改 `TypewriterLine`，也不改 `TypeLockup`。演示合成只证明能跑，不能拿它代替其他成片。不要和一镜放进同一个合成。默认不做液态、故障或碎裂。
 
 `preset` 为 `anticipate` 时是 `wind-back`，为 `follow` 时是 `trail-settle`，为 `overshoot` 时是 `past-return`。三条演示共用 `MotionPresets` 这一个组件 id。不改已有组件的默认路径。演示合成只证明三种时序能跑，不能拿它代替其他成片。不要和一镜放进同一个合成。
+
+`AmbientLoop` 只有一种几何循环，运动是 `phase-drift`。不改已有组件的默认路径。演示合成只证明这块背景能循环，不能拿它代替其他成片。不要和一镜放进同一个合成。截帧按周期相位：同一相位必须相同，不同相位必须不同。
 
 ## 命令
 
@@ -189,14 +199,15 @@ npm run demo:mask:shape
 npm run demo:presets
 npm run demo:presets:follow
 npm run demo:presets:overshoot
+npm run demo:ambient
 npm test
 npm run accept
 npx remotion studio
 ```
 
-`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。两条都还要能跑。第 2 周另有竖屏、方法卡、对照、问句、字幕预览，以及 `npm run cut`。`cut` 读取 `assets/examples/oral-timeline.json`，不附带人声。`npm run demo:onelongtake` 渲染一镜。`npm run demo:promo` 渲染功能点依次出场，`npm run demo:promo:release` 渲染发布节拍。`npm run demo:intro` 渲染冷开场，`npm run demo:intro:ident` 渲染短 ident。`npm run demo:ui` 渲染浮层打开，`npm run demo:ui:segment` 渲染分段切换，`npm run demo:ui:steps` 渲染步骤指示。`npm run demo:typewriter` 渲染打字机进入，`npm run demo:typewriter:scramble` 渲染乱码显现。这两条只证明 `TypewriterLine` 能跑，不是一条新的成片路径。`npm run demo:mask` 渲染遮罩显现，`npm run demo:mask:shape` 渲染图形擦除。这两条只证明 `MaskReveal` 能跑，不是一条新的成片路径。`npm run demo:presets` 渲染预备，`npm run demo:presets:follow` 渲染跟随，`npm run demo:presets:overshoot` 渲染过冲。这三条只证明 `MotionPresets` 能跑，不是一条新的成片路径。`npm run still` 把约定帧写到 `docs/gates/frames/`。二维帧仍对哈希，新帧只追加。一镜的帧对像素差，见 `references/acceptance.md`。
+`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。两条都还要能跑。第 2 周另有竖屏、方法卡、对照、问句、字幕预览，以及 `npm run cut`。`cut` 读取 `assets/examples/oral-timeline.json`，不附带人声。`npm run demo:onelongtake` 渲染一镜。`npm run demo:promo` 渲染功能点依次出场，`npm run demo:promo:release` 渲染发布节拍。`npm run demo:intro` 渲染冷开场，`npm run demo:intro:ident` 渲染短 ident。`npm run demo:ui` 渲染浮层打开，`npm run demo:ui:segment` 渲染分段切换，`npm run demo:ui:steps` 渲染步骤指示。`npm run demo:typewriter` 渲染打字机进入，`npm run demo:typewriter:scramble` 渲染乱码显现。这两条只证明 `TypewriterLine` 能跑，不是一条新的成片路径。`npm run demo:mask` 渲染遮罩显现，`npm run demo:mask:shape` 渲染图形擦除。这两条只证明 `MaskReveal` 能跑，不是一条新的成片路径。`npm run demo:presets` 渲染预备，`npm run demo:presets:follow` 渲染跟随，`npm run demo:presets:overshoot` 渲染过冲。这三条只证明 `MotionPresets` 能跑，不是一条新的成片路径。`npm run demo:ambient` 渲染背景循环。这一条只证明 `AmbientLoop` 能跑，不是一条新的成片路径。`npm run still` 把约定帧写到 `docs/gates/frames/`。二维帧仍对哈希，新帧只追加。一镜的帧对像素差，见 `references/acceptance.md`。背景循环按周期相位取帧，不把不同相位写成相同。
 
-检查通过只需要其中一种成片：动效用 `npm run demo`，口播硬切用 `npm run cut`。一镜是另选的 `npm run demo:onelongtake`。宣传节奏是另选的 `npm run demo:promo`。片头是另选的 `npm run demo:intro`。界面走查是另选的 `npm run demo:ui`。打字机行是组件演示 `npm run demo:typewriter`，不是必须交出的另一种成片。遮罩显现是组件演示 `npm run demo:mask`，也不是必须交出的另一种成片。运动预设是组件演示 `npm run demo:presets`，也不是必须交出的另一种成片。都不是代替另外那一种，也不要求同一条交付里把片头、走查、打字机、遮罩或预设和另外一种一起交出。
+检查通过只需要其中一种成片：动效用 `npm run demo`，口播硬切用 `npm run cut`。一镜是另选的 `npm run demo:onelongtake`。宣传节奏是另选的 `npm run demo:promo`。片头是另选的 `npm run demo:intro`。界面走查是另选的 `npm run demo:ui`。打字机行是组件演示 `npm run demo:typewriter`，不是必须交出的另一种成片。遮罩显现是组件演示 `npm run demo:mask`，也不是必须交出的另一种成片。运动预设是组件演示 `npm run demo:presets`，也不是必须交出的另一种成片。背景循环是组件演示 `npm run demo:ambient`，也不是必须交出的另一种成片。都不是代替另外那一种，也不要求同一条交付里把片头、走查、打字机、遮罩、预设或背景循环和另外一种一起交出。
 
 若只复制了本技能目录、旁边没有仓库：
 

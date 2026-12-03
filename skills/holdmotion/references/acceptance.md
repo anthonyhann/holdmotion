@@ -89,8 +89,15 @@ npm run accept
 | `MotionPresets` 过冲 | 0 与 36、36 与 54 | 不同。竖条先越过终点，再回到终点 |
 | `MotionPresets` 过冲 | 54 与 150 | 相同。已经停住 |
 | 预备、跟随、过冲 | 0 与 0，54 与 54，150 与 150 | 不同。三种时序不是同一张画 |
+| `AmbientLoop` | 0 与 30 | 不同。相位 0 和相位 1/3 |
+| `AmbientLoop` | 30 与 60 | 不同。相位 1/3 和相位 2/3 |
+| `AmbientLoop` | 60 与 90 | 不同。相位 2/3 回到相位 0，中间不是同一张画 |
+| `AmbientLoop` | 0 与 60，0 与 150，30 与 150 | 不同。不同相位不是停稳 |
+| `AmbientLoop` | 0 与 90 | 相同。周期接头，相位 0 |
+| `AmbientLoop` | 30 与 120 | 相同。下一周期的相位 1/3 |
+| `AmbientLoop` | 60 与 150 | 相同。下一周期的相位 2/3 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

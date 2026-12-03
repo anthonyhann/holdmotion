@@ -22,7 +22,9 @@
 
 遮罩显现 `MaskReveal` 是另一条组件能力：`wipe` 为 `mask` 时用遮罩揭开，为 `shape` 时用一个圆擦过。它不是一条新的成片模版，也不改打字机。不要把它和一镜放进同一个合成。
 
-运动预设 `MotionPresets` 是另一组组件能力：`preset` 为 `anticipate` 时先回再走，为 `follow` 时随后停住，为 `overshoot` 时越过再回。它供别的模版引用，本身不成片。不引用时，已有组件的默认路径不变。不要把它和一镜放进同一个合成。只做出动效或口播其中一种，仍然算通过。
+运动预设 `MotionPresets` 是另一组组件能力：`preset` 为 `anticipate` 时先回再走，为 `follow` 时随后停住，为 `overshoot` 时越过再回。它供别的模版引用，本身不成片。不引用时，已有组件的默认路径不变。不要把它和一镜放进同一个合成。
+
+背景循环 `AmbientLoop` 是另一块组件能力：短横线按 `phase-drift` 慢慢横移，一个周期之后回到同一张画。它供别的模版引用，本身不成片。不引用时，已有组件的默认路径不变。不要把它和一镜放进同一个合成。只做出动效或口播其中一种，仍然算通过。
 
 本库代码是 **MIT**。**Remotion 本身不是 MIT**，须遵守 [Remotion License](https://www.remotion.dev/docs/license)。个人或合计不超过 3 人的营利组织可以使用 Remotion 的免费许可（含商用出片）；更大的公司需要 Company License。这不是法律意见。
 
@@ -68,8 +70,9 @@
 | `TypewriterLine` | 打字机行。接在 `TypeLockup` 上。`type` 是逐字显现，`scramble` 是乱码显现。不是成片模版 |
 | `MaskReveal` | 遮罩显现。`mask` 是矩形窗揭开，`shape` 是圆从中心擦过。不是成片模版 |
 | `MotionPresets` | 运动预设。`anticipate` 是先回再走，`follow` 是随后停住，`overshoot` 是越过再回。不是成片模版 |
+| `AmbientLoop` | 背景循环。一块淡的几何场，按 `phase-drift` 横移一格后回到开头。不是成片模版 |
 
-能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。打字机行的设计计划在 `docs/taste-TypewriterLine.md`。遮罩显现的设计计划在 `docs/taste-MaskReveal.md`。运动预设的设计计划在 `docs/taste-MotionPresets.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
+能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。打字机行的设计计划在 `docs/taste-TypewriterLine.md`。遮罩显现的设计计划在 `docs/taste-MaskReveal.md`。运动预设的设计计划在 `docs/taste-MotionPresets.md`。背景循环的设计计划在 `docs/taste-AmbientLoop.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -148,7 +151,13 @@ npm run demo:presets:follow
 npm run demo:presets:overshoot
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。`npm run demo:typewriter` 写出 `out/typewriter.mp4`。`npm run demo:typewriter:scramble` 写出 `out/typewriter-scramble.mp4`。`npm run demo:mask` 写出 `out/mask-reveal.mp4`。`npm run demo:mask:shape` 写出 `out/mask-shape.mp4`。`npm run demo:presets` 写出 `out/presets.mp4`。`npm run demo:presets:follow` 写出 `out/presets-follow.mp4`。`npm run demo:presets:overshoot` 写出 `out/presets-overshoot.mp4`。第 1 到第 3 周的命令仍可跑。
+v1.1 的背景循环。这是组件演示，不是一条新的成片：
+
+```bash
+npm run demo:ambient
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。`npm run demo:typewriter` 写出 `out/typewriter.mp4`。`npm run demo:typewriter:scramble` 写出 `out/typewriter-scramble.mp4`。`npm run demo:mask` 写出 `out/mask-reveal.mp4`。`npm run demo:mask:shape` 写出 `out/mask-shape.mp4`。`npm run demo:presets` 写出 `out/presets.mp4`。`npm run demo:presets:follow` 写出 `out/presets-follow.mp4`。`npm run demo:presets:overshoot` 写出 `out/presets-overshoot.mp4`。`npm run demo:ambient` 写出 `out/ambient-loop.mp4`。第 1 到第 3 周的命令仍可跑。
 
 单帧：
 
@@ -185,7 +194,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 ## 本机已经验过的
 
-在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过加入 `MotionPresets` 之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:promo`、`npm run demo:promo:release`、`npm run demo:intro`、`npm run demo:intro:ident`、`npm run demo:ui`、`npm run demo:ui:segment`、`npm run demo:ui:steps`、`npm run demo:typewriter`、`npm run demo:typewriter:scramble`、`npm run demo:mask`、`npm run demo:mask:shape`、`npm run demo:presets`、`npm run demo:presets:follow` 和 `npm run demo:presets:overshoot`。第 1、2 周截帧的哈希没有变化。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine` 和 `MaskReveal` 已追加的哈希也没有改。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。DeepSeek、WorkBuddy、豆包的出片仍是未实测。
+在 Linux 上用 Remotion 4.0.548 自带的 Chrome Headless Shell 158.0.8127.2、`gl=angle` 跑过加入 `AmbientLoop` 之后的 `npm test`、`npm run still` 和 `npm run accept`，以及 `npm run demo:promo`、`npm run demo:promo:release`、`npm run demo:intro`、`npm run demo:intro:ident`、`npm run demo:ui`、`npm run demo:ui:segment`、`npm run demo:ui:steps`、`npm run demo:typewriter`、`npm run demo:typewriter:scramble`、`npm run demo:mask`、`npm run demo:mask:shape`、`npm run demo:presets`、`npm run demo:presets:follow`、`npm run demo:presets:overshoot` 和 `npm run demo:ambient`。第 1、2 周截帧的哈希没有变化。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 已追加的哈希也没有改。`space-onelongtake` 的帧仍用像素差，不用死字节哈希，阈值在 `docs/gates/space-onelongtake.md`，这次没有改。这台机器没有 GPU，只传 `gl=angle` 时 WebGL 建不出来，所以同时打开了 Chrome 的 `--enable-unsafe-swiftshader`，后端仍是 angle。默认色仍是夜门。DeepSeek、WorkBuddy、豆包的出片仍是未实测。
 
 ## 色和字
 
@@ -203,7 +212,7 @@ WorkBuddy 按客户端的上传技能或当时的技能目录放入整个文件�
 
 Holdmotion (持镜) is an open-source Remotion project plus one skill. It is not a replacement for the official Remotion skills, and it is not a product of the Vibe Motion organization.
 
-Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. It also adds `intro-open`, an optional flat opening: a cold open into the existing title lock, or a short ident. The opening is not a chapter bumper. It also adds `ui-feature-walk`, an optional flat interface walk: an overlay opening, a segment switch, or a step indicator. The walk is not a product screen. It also adds `TypewriterLine`, a component on the existing title lock: characters type on, or scramble and then resolve. That component is not a new film template. It also adds `MaskReveal`, a component that uncovers a block and one line through a rectangular mask or one circle. That component is not a new film template, and it does not change the typewriter. It also adds `MotionPresets`, shared timing for a wind-back, a trailing settle, or a pass and return. That component is not a new film template, and existing components keep their default paths. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. One of the two original outputs is still enough.
+Installing the `holdmotion` skill is enough to edit either a Remotion motion video or an oral motion video. Week 3 adds `space-onelongtake`, one continuous camera shot. v1.1 adds `promo-sequence`, a flat promo rhythm with two demos: feature lines, or release beats. It also adds `intro-open`, an optional flat opening: a cold open into the existing title lock, or a short ident. The opening is not a chapter bumper. It also adds `ui-feature-walk`, an optional flat interface walk: an overlay opening, a segment switch, or a step indicator. The walk is not a product screen. It also adds `TypewriterLine`, a component on the existing title lock: characters type on, or scramble and then resolve. That component is not a new film template. It also adds `MaskReveal`, a component that uncovers a block and one line through a rectangular mask or one circle. That component is not a new film template, and it does not change the typewriter. It also adds `MotionPresets`, shared timing for a wind-back, a trailing settle, or a pass and return. That component is not a new film template, and existing components keep their default paths. It also adds `AmbientLoop`, a faint geometric field that drifts one cell and meets its start. That component is not a new film template, and existing components keep their default paths. Frames are sampled by cycle phase. Hard-cut templates stay hard-cut. A voice file is not included, and captions are not locked to speech. The empty timeline is still valid. One of the two original outputs is still enough.
 
 The code in this repo is MIT. Remotion itself is not MIT. See `LICENSE`.
 

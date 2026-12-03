@@ -250,6 +250,20 @@ export const motionPresetsSchema = z
 
 export type MotionPresetsContent = z.infer<typeof motionPresetsSchema>;
 
+export const ambientLoopSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow,
+    line: z.string().min(2).max(8),
+    emphasis: editorialFields.emphasis,
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.line, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the line",
+    path: ["emphasis"],
+  });
+
+export type AmbientLoopContent = z.infer<typeof ambientLoopSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

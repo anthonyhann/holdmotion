@@ -39,8 +39,9 @@
     "demo:presets": "remotion render src/index.ts MotionPresets out/presets.mp4 --gl=angle --props=skills/holdmotion/assets/examples/presets.json",
     "demo:presets:follow": "remotion render src/index.ts MotionPresets out/presets-follow.mp4 --gl=angle --props=skills/holdmotion/assets/examples/presets-follow.json",
     "demo:presets:overshoot": "remotion render src/index.ts MotionPresets out/presets-overshoot.mp4 --gl=angle --props=skills/holdmotion/assets/examples/presets-overshoot.json",
+    "demo:ambient": "remotion render src/index.ts AmbientLoop out/ambient-loop.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ambient-loop.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/motion/ambient.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

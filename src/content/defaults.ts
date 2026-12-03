@@ -13,6 +13,7 @@ import type {
   TypewriterLineContent,
   MaskRevealContent,
   MotionPresetsContent,
+  AmbientLoopContent,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -222,6 +223,12 @@ export const motionPresetsOvershootDefaults = {
   emphasis: "越过",
   preset: "overshoot",
 } satisfies MotionPresetsContent;
+
+export const ambientLoopDefaults = {
+  eyebrow: "DRIFT",
+  line: "淡处让开",
+  emphasis: "让",
+} satisfies AmbientLoopContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

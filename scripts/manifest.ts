@@ -396,6 +396,11 @@ export const jobs: StillJob[] = [
   {id: "RingPercent", frame: 12, name: "RingPercent-f12"},
   {id: "RingPercent", frame: 48, name: "RingPercent-f48"},
   {id: "RingPercent", frame: 150, name: "RingPercent-f150"},
+  {id: "CalendarGrid", frame: 0, name: "CalendarGrid-f0"},
+  {id: "CalendarGrid", frame: 24, name: "CalendarGrid-f24"},
+  {id: "CalendarGrid", frame: 30, name: "CalendarGrid-f30"},
+  {id: "CalendarGrid", frame: 60, name: "CalendarGrid-f60"},
+  {id: "CalendarGrid", frame: 150, name: "CalendarGrid-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -558,6 +563,10 @@ export const relations: [string, string, "same" | "different"][] = [
   ["RingPercent-f0", "RingPercent-f12", "different"],
   ["RingPercent-f12", "RingPercent-f48", "different"],
   ["RingPercent-f48", "RingPercent-f150", "same"],
+  ["CalendarGrid-f0", "CalendarGrid-f24", "different"],
+  ["CalendarGrid-f24", "CalendarGrid-f30", "different"],
+  ["CalendarGrid-f30", "CalendarGrid-f60", "different"],
+  ["CalendarGrid-f60", "CalendarGrid-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

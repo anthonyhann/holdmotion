@@ -19,6 +19,7 @@ import {
   ambientLoopDefaults,
   countUpDefaults,
   ringPercentDefaults,
+  calendarGridDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -47,6 +48,7 @@ import {
   ambientLoopSchema,
   countUpSchema,
   ringPercentSchema,
+  calendarGridSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -79,6 +81,7 @@ import {
   AMBIENT_LOOP_FRAMES,
   COUNT_UP_FRAMES,
   RING_PERCENT_FRAMES,
+  CALENDAR_GRID_FRAMES,
   PLANAR_CAMERA_FRAMES,
   ICON_STAGGER_FRAMES,
   PAGE_SCROLL_FRAMES,
@@ -99,6 +102,7 @@ import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
 import {RingPercentPreview} from "./previews/RingPercentPreview";
+import {CalendarGridPreview} from "./previews/CalendarGridPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
 import {DeviceFramePreview} from "./previews/DeviceFramePreview";
@@ -312,6 +316,14 @@ export const RemotionRoot = () => {
         schema={ringPercentSchema}
         defaultProps={ringPercentDefaults}
         durationInFrames={RING_PERCENT_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="CalendarGrid"
+        component={CalendarGridPreview}
+        schema={calendarGridSchema}
+        defaultProps={calendarGridDefaults}
+        durationInFrames={CALENDAR_GRID_FRAMES}
         {...frame}
       />
       <Composition

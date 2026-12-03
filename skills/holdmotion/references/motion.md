@@ -211,6 +211,12 @@
 - 把 `ring-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。
 - 把环形百分数做成日历格、公式累加，或让一根条跟着百分数长出来。
 - 为了演示去改 `CountUp`、`data-compare` 或 `diagram-explain` 已经停稳的画面。
+- 把 `CalendarGrid` 和 `space-onelongtake` 放进同一个合成。
+- 把 `CalendarGrid` 当成成片模版，或做成硬切卡片。
+- 没有出处仍把日期画上屏，或在句子、出处里再写一个数字。
+- 把 `date-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或环形百分数。
+- 把日历格做成产品日程、公式累加，或让一道环跟着日子转出来。
+- 为了演示去改 `RingPercent`、`CountUp` 或 `IconStagger` 已经停稳的画面。
 
 ## 数字递增
 
@@ -329,3 +335,23 @@
 标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。环不位移，不缩放，不涂锁黄。整数不位移。不调用 `MotionPresets`。这一次填到终点就停，不过冲。
 
 不把 `ring-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 日历格
+
+`CalendarGrid` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop`、`CountUp`、`RingPercent`、`PlanarCamera`、`IconStagger` 或 `DeviceFrame`。不给那些组件加字段。也不改 `data-compare` 和 `diagram-explain` 的画面。演示合成只证明一组有出处的日期能落到二维格子里，然后停住。
+
+节拍沿用已有的 `stagger-beat`。入场帧是 18、48。每格 12 帧。到位帧是 30、60。这一次不横移，也不调用 `IconStagger`。词汇总表未见与日历格对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `date-settle`：一个有出处的日子落到自己的格子里，然后停在那里。落下和停是同一次运动。格子的边从第 0 帧就在，日子的尺度是这次落下的读数，不是另一次点亮。
+
+类型表把日历格单独记账。这里只留一种实现。直角格子，周一为第一列。不是产品日历，也不是公式累加，也不分成两条模版。没被标中的格子不写数字。
+
+实现在 `src/motion/calendar.ts`，节拍仍读 `src/motion/stagger.ts`，画面在 `CalendarGrid`。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧两日都是 0，格子是空的。第 24 帧 2 日是 0.875，3 日是 0。第 30 帧 2 日是 1，3 日是 0。第 60 帧两日都是 1。第 60 帧起到第 180 帧，尺度是 1，后面的帧彼此相同。停稳长于 45 帧。后一日开始之前，前一日已经是 1。
+
+这两日是 `docs/gates` 文首日期去重之后的 2 日和 3 日，月份是 2026 年 12 月。出处从第 0 帧就写在格子下面。月份是同一条出处，不另算一条统计。没有「出处」就不画这些日子。
+
+`CountUp` 是一次计数，放不进格子。`RingPercent` 是一道弧。`IconStagger` 是三枚刻线。三份都不嵌进来。这不是把它们改成日历，也不叫 `count-settle`、`ring-settle` 或 `pop-settle`。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。格子不位移，不涂锁黄。日子不横移，不淡入。不调用 `MotionPresets`。这一次落到 1 就停，不过冲。
+
+不把 `date-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或环形百分数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

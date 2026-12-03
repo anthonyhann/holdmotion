@@ -66,6 +66,9 @@ export const COUNT_UP_FRAMES = 180;
 /** Ring fills by frame 48. The tail through 180 is a hold. */
 export const RING_PERCENT_FRAMES = 180;
 
+/** Calendar marks settle by frame 60 when two days are shown. The tail holds. */
+export const CALENDAR_GRID_FRAMES = 180;
+
 /** Planar camera settles at frame 48. The tail through 180 is a hold. */
 export const PLANAR_CAMERA_FRAMES = 180;
 

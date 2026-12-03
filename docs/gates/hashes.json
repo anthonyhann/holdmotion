@@ -158,5 +158,10 @@
   "RingPercent-f0": "074fc5880ed45806fee1e7beec10e5e8aef2bd87aabdc8ea35e33c800ee48ceb",
   "RingPercent-f12": "42b4cca6bba05f92213ff7f38418679a19e86a38c86afa3281c5038a4da8342b",
   "RingPercent-f48": "cfa45f6aa8994f9cc64f579ea4dd6c33aa5713813617bc699b789485bfbf2f74",
-  "RingPercent-f150": "cfa45f6aa8994f9cc64f579ea4dd6c33aa5713813617bc699b789485bfbf2f74"
+  "RingPercent-f150": "cfa45f6aa8994f9cc64f579ea4dd6c33aa5713813617bc699b789485bfbf2f74",
+  "CalendarGrid-f0": "5a1a95f2457c901c518fa5c78eae2d3218841349e59c54fe5ce16a3199f0506f",
+  "CalendarGrid-f24": "50a6fc9e6eb8ced92390142b112b8fb77549d6241b64ef044d4ae539ff9e067e",
+  "CalendarGrid-f30": "95d358ebd3ebce0bdc00c3ad7c3039611b4a77b432205051354709d107705fdf",
+  "CalendarGrid-f60": "c0272dd3ec7c96b75ea7f65f514a96c303d61fcc6e346b202ddfafcba58bc3fa",
+  "CalendarGrid-f150": "c0272dd3ec7c96b75ea7f65f514a96c303d61fcc6e346b202ddfafcba58bc3fa"
 }

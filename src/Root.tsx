@@ -22,6 +22,7 @@ import {
   iconStaggerDefaults,
   pageScrollDefaults,
   scrollCameraDefaults,
+  deviceFrameDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -48,6 +49,7 @@ import {
   iconStaggerSchema,
   pageScrollSchema,
   scrollCameraSchema,
+  deviceFrameSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -78,6 +80,7 @@ import {
   ICON_STAGGER_FRAMES,
   PAGE_SCROLL_FRAMES,
   SCROLL_CAMERA_FRAMES,
+  DEVICE_FRAME_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -94,6 +97,7 @@ import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
+import {DeviceFramePreview} from "./previews/DeviceFramePreview";
 import {PageScroll} from "./templates/page-scroll/PageScroll";
 import {ScrollCamera} from "./templates/scroll-camera/ScrollCamera";
 import {DataCompare} from "./templates/data-compare/DataCompare";
@@ -328,6 +332,14 @@ export const RemotionRoot = () => {
         schema={scrollCameraSchema}
         defaultProps={scrollCameraDefaults}
         durationInFrames={SCROLL_CAMERA_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="DeviceFrame"
+        component={DeviceFramePreview}
+        schema={deviceFrameSchema}
+        defaultProps={deviceFrameDefaults}
+        durationInFrames={DEVICE_FRAME_FRAMES}
         {...frame}
       />
     </>

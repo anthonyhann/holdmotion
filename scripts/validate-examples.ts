@@ -28,6 +28,7 @@ import {
   iconStaggerDefaults,
   pageScrollDefaults,
   scrollCameraDefaults,
+  deviceFrameDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -53,6 +54,7 @@ import {
   iconStaggerSchema,
   pageScrollSchema,
   scrollCameraSchema,
+  deviceFrameSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -266,6 +268,11 @@ assertEqual(
   readJson(path.join(examples, "scroll-camera.json")),
   scrollCameraDefaults,
   "scroll-camera.json",
+);
+assertEqual(
+  readJson(path.join(examples, "device-frame.json")),
+  deviceFrameDefaults,
+  "device-frame.json",
 );
 assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
@@ -599,6 +606,38 @@ assertFail(
 assertFail(
   scrollCameraSchema.safeParse(readJson(path.join(fixtures, "scrollcam-page.json"))),
   "scrollcam-page",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-phone.json"))),
+  "device-phone",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-laptop.json"))),
+  "device-laptop",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-perspective.json"))),
+  "device-perspective",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-radius.json"))),
+  "device-radius",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-walk.json"))),
+  "device-walk",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-four.json"))),
+  "device-four",
+);
+assertFail(
+  deviceFrameSchema.safeParse(readJson(path.join(fixtures, "device-digit.json"))),
+  "device-digit",
+);
+assertPass(
+  deviceFrameSchema.safeParse(deviceFrameDefaults),
+  "device-frame defaults",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

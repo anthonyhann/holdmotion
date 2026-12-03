@@ -175,3 +175,27 @@
 - 在 `stagger-beat` 或 `venn-overlap-reveal` 之外再加一次 `lock-settle`，或让图淡入、上移。
 - 把维恩画成球体、渐变或高光。
 - 为了这张图抽出 `CountUp`、`PlanarCamera` 或 `IconStagger`。
+- 把 `CountUp` 和 `space-onelongtake` 放进同一个合成。
+- 把 `CountUp` 当成成片模版，或做成硬切卡片。
+- 没有出处仍把整数画上屏，或在句子、标签、出处里再写一个数字。
+- 把 `count-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设或循环背景。
+- 把 `CountUp` 做成环形百分数，或让一根条跟着数字长出来。
+- 为了演示去改 `data-compare` 或 `diagram-explain` 已经停稳的画面。
+
+## 数字递增
+
+`CountUp` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets` 或 `AmbientLoop`。不给那些组件加字段。也不改 `data-compare` 和 `diagram-explain` 的画面。演示合成只证明一个有出处的整数能从起点计到终点，然后停住。
+
+词汇总表未见与计数对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `count-settle`：一个整数从起点计到终点，然后停在终点。计和停是同一次运动。
+
+类型表只留一条实现。这里是整数递增，不是环形百分数，也不分成两条模版。
+
+实现在 `src/motion/count.ts`，画面在 `CountUp`。打开 48 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧是起点 15。第 12 帧是 76。第 48 帧是终点 120。第 48 帧起到第 180 帧，整数是终点，后面的帧彼此相同。停稳长于 45 帧。
+
+这两个端点是 `src/tokens.ts` 的眉题字号和标题字号。出处从第 0 帧就写在画面上。中途的整数是这两个端点之间的计数，不是另一条统计。句子里不再写第二个数字。没有「出处」就不画这个数。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。数字不位移，不缩放，不涂锁黄。位数预留成两端里更长的那一格。
+
+不把 `count-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设或循环背景。不调用时，那些默认路径不变。

@@ -43,8 +43,9 @@
     "demo:diagram": "remotion render src/index.ts diagram-explain out/diagram-explain.mp4 --gl=angle --props=skills/holdmotion/assets/examples/diagram-explain.json",
     "demo:diagram:matrix": "remotion render src/index.ts diagram-explain out/diagram-explain-matrix.mp4 --gl=angle --props=skills/holdmotion/assets/examples/diagram-explain-matrix.json",
     "demo:diagram:venn": "remotion render src/index.ts diagram-explain out/diagram-explain-venn.mp4 --gl=angle --props=skills/holdmotion/assets/examples/diagram-explain-venn.json",
+    "demo:countup": "remotion render src/index.ts CountUp out/count-up.mp4 --gl=angle --props=skills/holdmotion/assets/examples/count-up.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/motion/ambient.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts src/templates/diagram-explain/diagram.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/motion/ambient.test.ts src/motion/count.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts src/templates/diagram-explain/diagram.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

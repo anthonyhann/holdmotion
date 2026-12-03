@@ -17,6 +17,7 @@ import {
   maskRevealDefaults,
   motionPresetsDefaults,
   ambientLoopDefaults,
+  countUpDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -38,6 +39,7 @@ import {
   maskRevealSchema,
   motionPresetsSchema,
   ambientLoopSchema,
+  countUpSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -63,6 +65,7 @@ import {
   MASK_REVEAL_FRAMES,
   MOTION_PRESETS_FRAMES,
   AMBIENT_LOOP_FRAMES,
+  COUNT_UP_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -76,6 +79,7 @@ import {TypewriterLinePreview} from "./previews/TypewriterLinePreview";
 import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
+import {CountUpPreview} from "./previews/CountUpPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
@@ -268,6 +272,14 @@ export const RemotionRoot = () => {
         schema={diagramExplainSchema}
         defaultProps={diagramExplainDefaults}
         durationInFrames={DIAGRAM_EXPLAIN_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="CountUp"
+        component={CountUpPreview}
+        schema={countUpSchema}
+        defaultProps={countUpDefaults}
+        durationInFrames={COUNT_UP_FRAMES}
         {...frame}
       />
     </>

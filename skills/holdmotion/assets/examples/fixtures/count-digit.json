@@ -1,0 +1,10 @@
+{
+  "eyebrow": "COUNT",
+  "title": "字号计到",
+  "emphasis": "计到",
+  "gloss": "计到 120",
+  "label": "字号",
+  "source": "出处：src/tokens.ts 的 type",
+  "from": 15,
+  "to": 120
+}

@@ -1,0 +1,11 @@
+{
+  "eyebrow": "COUNT",
+  "index": "01",
+  "title": "字号计到",
+  "emphasis": "计到",
+  "gloss": "只计本库两档字号",
+  "label": "字号",
+  "source": "出处：src/tokens.ts 的 type",
+  "from": 15,
+  "to": 120
+}

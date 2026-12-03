@@ -68,8 +68,15 @@ npm run accept
 | `ui-feature-walk` 步骤 | 0 与 30、30 与 60、60 与 90 | 不同。指示线在加长 |
 | `ui-feature-walk` 步骤 | 90 与 150 | 相同。已经停住 |
 | 浮层、分段、步骤 | 0 与 0，90 与 90 | 不同。三条走查不是同一张画 |
+| `TypewriterLine` | 0 与 18 | 不同。标题写完，题解还没开始 |
+| `TypewriterLine` | 18 与 48 | 不同。题解开始 |
+| `TypewriterLine` | 48 与 84 | 不同。题解写完 |
+| `TypewriterLine` | 84 与 150 | 相同。已经停住 |
+| `TypewriterLine` 乱码 | 0 与 24、24 与 54、54 与 96 | 不同。占位字形落到正字，然后题解往下 |
+| `TypewriterLine` 乱码 | 96 与 150 | 相同。已经停住 |
+| 打字机与乱码 | 0 与 0，84 与 96，150 与 150 | 不同。两种进入不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open` 和 `ui-feature-walk` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值。一镜的像素差阈值也不改。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk` 和 `TypewriterLine` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面三条已经追加的哈希。一镜的像素差阈值也不改。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

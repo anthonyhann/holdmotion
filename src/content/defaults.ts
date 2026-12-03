@@ -10,6 +10,7 @@ import type {
   IntroOpenProps,
   PromoSequenceProps,
   UiFeatureWalkProps,
+  TypewriterLineContent,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -168,6 +169,22 @@ export const uiFeatureWalkStepsDefaults = {
   walk: "steps",
   points: ["第一步先被点明", "下一步接上前一步", "三步之后停下来读"],
 } satisfies UiFeatureWalkProps;
+
+export const typewriterDefaults = {
+  eyebrow: "TYPE ON",
+  title: "逐字停住",
+  emphasis: "停住",
+  gloss: "写完一行再往下",
+  reveal: "type",
+} satisfies TypewriterLineContent;
+
+export const typewriterScrambleDefaults = {
+  eyebrow: "SCRAMBLE",
+  title: "乱码落定",
+  emphasis: "落定",
+  gloss: "先乱再落到正字",
+  reveal: "scramble",
+} satisfies TypewriterLineContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

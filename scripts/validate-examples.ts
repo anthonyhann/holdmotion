@@ -15,6 +15,8 @@ import {
   uiFeatureWalkDefaults,
   uiFeatureWalkSegmentDefaults,
   uiFeatureWalkStepsDefaults,
+  typewriterDefaults,
+  typewriterScrambleDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -28,6 +30,7 @@ import {
   hookQuestionSchema,
   introOpenSchema,
   uiFeatureWalkSchema,
+  typewriterLineSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -176,6 +179,16 @@ assertEqual(
   uiFeatureWalkStepsDefaults,
   "ui-feature-walk-steps.json",
 );
+assertEqual(
+  readJson(path.join(examples, "typewriter.json")),
+  typewriterDefaults,
+  "typewriter.json",
+);
+assertEqual(
+  readJson(path.join(examples, "typewriter-scramble.json")),
+  typewriterScrambleDefaults,
+  "typewriter-scramble.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -228,6 +241,11 @@ assertPass(
 assertPass(
   uiFeatureWalkSchema.safeParse(uiFeatureWalkStepsDefaults),
   "ui feature walk steps defaults",
+);
+assertPass(typewriterLineSchema.safeParse(typewriterDefaults), "typewriter defaults");
+assertPass(
+  typewriterLineSchema.safeParse(typewriterScrambleDefaults),
+  "typewriter scramble defaults",
 );
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
@@ -305,6 +323,10 @@ assertFail(
 assertFail(
   uiFeatureWalkSchema.safeParse(readJson(path.join(fixtures, "ui-device.json"))),
   "ui-device",
+);
+assertFail(
+  typewriterLineSchema.safeParse(readJson(path.join(fixtures, "typewriter-with-index.json"))),
+  "typewriter-with-index",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

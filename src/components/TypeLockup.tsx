@@ -1,6 +1,8 @@
 import type {TitleLockProps} from "../content/schemas";
+import {TypewriterLine} from "./TypewriterLine";
 import {splitEmphasis} from "../motion/emphasis";
 import {useLockShift} from "../motion/lockShift";
+import {nextLineStart, type TypewriterReveal, type TypewriterUnit} from "../motion/typewriter";
 import {text} from "../text";
 import {tokens} from "../tokens";
 
@@ -13,10 +15,19 @@ export const TypeLockup = ({
   titleSize = tokens.type.hero,
   motion = true,
   shift,
-}: TitleLockProps & {titleSize?: number; motion?: boolean; shift?: number}) => {
+  reveal,
+  unit = "char",
+}: TitleLockProps & {
+  titleSize?: number;
+  motion?: boolean;
+  shift?: number;
+  reveal?: TypewriterReveal;
+  unit?: TypewriterUnit;
+}) => {
   const {x: lockShift} = useLockShift();
-  const x = shift !== undefined ? shift : motion ? lockShift : 0;
+  const x = reveal ? 0 : shift !== undefined ? shift : motion ? lockShift : 0;
   const parts = splitEmphasis(title, emphasis);
+  const glossStart = reveal ? nextLineStart(title, reveal, unit, 0) : 0;
   return (
     <div>
       <div style={{display: "flex", alignItems: "baseline", gap: 28}}>
@@ -50,14 +61,24 @@ export const TypeLockup = ({
           transform: `translateX(${x}px)`,
         }}
       >
-        {parts.map((part, partIndex) => (
-          <span
-            key={`${part.hold}-${partIndex}`}
-            style={part.hold ? {color: tokens.color.hold} : undefined}
-          >
-            {part.text}
-          </span>
-        ))}
+        {reveal ? (
+          <TypewriterLine
+            text={title}
+            emphasis={emphasis}
+            reveal={reveal}
+            unit={unit}
+            startFrame={0}
+          />
+        ) : (
+          parts.map((part, partIndex) => (
+            <span
+              key={`${part.hold}-${partIndex}`}
+              style={part.hold ? {color: tokens.color.hold} : undefined}
+            >
+              {part.text}
+            </span>
+          ))
+        )}
       </h1>
       <p
         style={{
@@ -71,7 +92,16 @@ export const TypeLockup = ({
           maxWidth: tokens.measure,
         }}
       >
-        {gloss}
+        {reveal ? (
+          <TypewriterLine
+            text={gloss}
+            reveal={reveal}
+            unit={unit}
+            startFrame={glossStart}
+          />
+        ) : (
+          gloss
+        )}
       </p>
     </div>
   );

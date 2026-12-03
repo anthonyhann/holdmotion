@@ -189,6 +189,29 @@ export const uiFeatureWalkSchema = z
 
 export type UiFeatureWalkProps = z.infer<typeof uiFeatureWalkSchema>;
 
+export const typewriterRevealSchema = z.enum(["type", "scramble"]);
+
+export type TypewriterRevealName = z.infer<typeof typewriterRevealSchema>;
+
+export const typewriterUnitSchema = z.enum(["char", "word"]);
+
+export const typewriterLineSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow,
+    title: editorialFields.title,
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss,
+    reveal: typewriterRevealSchema,
+    unit: typewriterUnitSchema.optional(),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type TypewriterLineContent = z.infer<typeof typewriterLineSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

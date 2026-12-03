@@ -32,8 +32,10 @@
     "demo:ui": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk.json",
     "demo:ui:segment": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk-segment.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk-segment.json",
     "demo:ui:steps": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk-steps.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk-steps.json",
+    "demo:typewriter": "remotion render src/index.ts TypewriterLine out/typewriter.mp4 --gl=angle --props=skills/holdmotion/assets/examples/typewriter.json",
+    "demo:typewriter:scramble": "remotion render src/index.ts TypewriterLine out/typewriter-scramble.mp4 --gl=angle --props=skills/holdmotion/assets/examples/typewriter-scramble.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

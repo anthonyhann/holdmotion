@@ -26,6 +26,7 @@ import {
   countUpDefaults,
   ringPercentDefaults,
   calendarGridDefaults,
+  formulaStackDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -54,6 +55,7 @@ import {
   countUpSchema,
   ringPercentSchema,
   calendarGridSchema,
+  formulaStackSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -264,6 +266,11 @@ assertEqual(
   "calendar-grid.json",
 );
 assertEqual(
+  readJson(path.join(examples, "formula-stack.json")),
+  formulaStackDefaults,
+  "formula-stack.json",
+);
+assertEqual(
   readJson(path.join(examples, "planar-camera.json")),
   planarCameraDefaults,
   "planar-camera.json",
@@ -452,6 +459,15 @@ if (
 ) {
   throw new Error("calendar days drifted from the gate header dates");
 }
+if (
+  formulaStackDefaults.terms.length !== 2 ||
+  formulaStackDefaults.terms[0]?.value !== tokens.safe.top ||
+  formulaStackDefaults.terms[1]?.value !== tokens.safe.bottom ||
+  formulaStackDefaults.terms[0]?.value + formulaStackDefaults.terms[1]?.value !==
+    tokens.safe.top + tokens.safe.bottom
+) {
+  throw new Error("formula terms drifted from the safe insets");
+}
 
 const fixtures = path.join(examples, "fixtures");
 assertFail(
@@ -611,6 +627,39 @@ assertFail(
   "calendar-four",
 );
 assertPass(calendarGridSchema.safeParse(calendarGridDefaults), "calendar grid defaults");
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-no-source.json"))),
+  "formula-no-source",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-digit.json"))),
+  "formula-digit",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-with-index.json"))),
+  "formula-with-index",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-calendar.json"))),
+  "formula-calendar",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-ring.json"))),
+  "formula-ring",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-count.json"))),
+  "formula-count",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-one.json"))),
+  "formula-one",
+);
+assertFail(
+  formulaStackSchema.safeParse(readJson(path.join(fixtures, "formula-four.json"))),
+  "formula-four",
+);
+assertPass(formulaStackSchema.safeParse(formulaStackDefaults), "formula stack defaults");
 assertFail(
   planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-with-index.json"))),
   "planar-with-index",

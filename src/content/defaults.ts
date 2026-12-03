@@ -17,6 +17,7 @@ import type {
   CountUpContent,
   RingPercentContent,
   CalendarGridContent,
+  FormulaStackContent,
   PlanarCameraContent,
   IconStaggerContent,
   PageScrollProps,
@@ -312,6 +313,19 @@ export const calendarGridDefaults = {
   month: 12,
   days: [2, 3],
 } satisfies CalendarGridContent;
+
+export const formulaStackDefaults = {
+  eyebrow: "SUM",
+  title: "留白累加",
+  emphasis: "累加",
+  gloss: "只加上缘与下缘",
+  source: "出处：src/tokens.ts 的 safe",
+  result: "合计",
+  terms: [
+    {label: "上缘", value: 96},
+    {label: "下缘", value: 144},
+  ],
+} satisfies FormulaStackContent;
 
 export const planarCameraDefaults = {
   eyebrow: "PLANAR",

@@ -451,6 +451,61 @@ export const calendarGridSchema = z
 
 export type CalendarGridContent = z.infer<typeof calendarGridSchema>;
 
+const noFormulaDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const formulaCopy = {
+  message: "formula copy must not carry an unsourced digit",
+} as const;
+
+const formulaTermSchema = z
+  .object({
+    label: z.string().min(1).max(4).refine(noFormulaDigit, formulaCopy),
+    value: z.number().int().min(1).max(9999),
+  })
+  .strict();
+
+/**
+ * One sourced addition. `terms` are the only addends drawn.
+ * The total is their sum, so a separate total field is not this component.
+ * Every other string on screen is forbidden from carrying a second figure.
+ * A ring, a calendar, a count, or a fourth term is not this component.
+ */
+export const formulaStackSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noFormulaDigit, formulaCopy),
+    title: editorialFields.title.refine(noFormulaDigit, formulaCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noFormulaDigit, formulaCopy),
+    source: z.string().min(4).max(40),
+    result: z.string().min(1).max(4).refine(noFormulaDigit, formulaCopy),
+    terms: z.array(formulaTermSchema).min(2).max(3),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.source.includes("出处"), {
+    message: "source must put 出处 on screen",
+    path: ["source"],
+  })
+  .refine((value) => noFormulaDigit(value.source), {
+    message: "source must not carry another number",
+    path: ["source"],
+  })
+  .refine(
+    (value) => {
+      const labels = value.terms.map((term) => term.label);
+      return new Set(labels).size === labels.length && !labels.includes(value.result);
+    },
+    {
+      message: "labels must be unique and must differ from the result",
+      path: ["terms"],
+    },
+  );
+
+export type FormulaStackContent = z.infer<typeof formulaStackSchema>;
+
 const noPlanarDigit = (value: string) => !/[0-9０-９%％]/.test(value);
 
 const planarCopy = {

@@ -17,6 +17,7 @@ import type {
   CountUpContent,
   PlanarCameraContent,
   IconStaggerContent,
+  PageScrollProps,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -302,6 +303,15 @@ export const iconStaggerDefaults = {
   gloss: "只留会停住的三枚",
   items: [{label: "留白"}, {label: "节拍"}, {label: "停住"}],
 } satisfies IconStaggerContent;
+
+export const pageScrollDefaults = {
+  eyebrow: "SCROLL",
+  index: "07",
+  title: "要点滚进",
+  emphasis: "滚进",
+  gloss: "只留要在这一窗里读完的三句",
+  points: ["这一窗先空着", "下一句从窗底进来", "三句停稳再读完"],
+} satisfies PageScrollProps;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

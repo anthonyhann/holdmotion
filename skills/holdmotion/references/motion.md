@@ -191,6 +191,13 @@
 - 把 `pop-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或平面推摇。
 - 把图标做成可辨识标志墙，或再开一种点亮变体。
 - 为了演示去改 `StaggerList`、`CountUp` 或 `PlanarCamera` 已经停稳的画面。
+- 把 `page-scroll` 和 `space-onelongtake` 放进同一个合成。
+- 把 `page-scroll` 塞进硬切时间线，或把它做成口播课。
+- 把 `scroll-settle` 做成相机路径，或用 `useFrame()` 去推一台三维相机。
+- 在 `scroll-settle` 之外再加一次 `lock-settle`，或让句子淡入、横移、逐字显现。
+- 把这一页做成落地页悬停、磁吸按钮，或再开一种滚动方向。
+- 为了这一页抽出 `scroll-camera` 或 `DeviceFrame`。
+- 为了演示去改 `promo-sequence`、`intro-open`、`ui-feature-walk`、`diagram-explain`、`IconStagger` 或 `space-onelongtake` 已经停稳的画面。
 
 ## 数字递增
 
@@ -241,3 +248,19 @@
 标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。图标不涂锁黄，不横移，不上移。不调用 `MotionPresets`。这一次收到 1 就停，不过冲。
 
 不把 `pop-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或平面推摇。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 页面滚动
+
+`page-scroll` 不硬切，也不运镜，也不和一镜放在同一个合成里。它不是口播课。标题从第 0 帧就停在最终位置。窗从第 0 帧就开着。三句待在同一页上。主运动只有 `scroll-settle`。节拍沿用已有的 `stagger-beat` 入场帧，时钟仍读 `src/motion/stagger.ts`，位移在 `src/templates/page-scroll/scroll.ts`。句子不调用 `StaggerList`。那一份是横向锁进。这一页不横移。
+
+词汇总表未见与页面滚动对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `scroll-settle`：一页沿一个方向滚过固定的窗。一句完全进窗才算这一拍到位。滚动和揭示是同一次运动。然后停住。
+
+类型表只留一条实现。这里是往上滚。不另做横向，也不分成两条模版。画幅不推、不摇。没有相机路径。长卷相机不在这一条里。窗是正文栏里的刻线，不是设备框。
+
+入场帧是 18、48、78。每拍 12 帧。到位帧是 30、60、90。每句高 96。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧位移是 0，窗是空的。第 18 帧位移仍是 0。第 24 帧位移是 84，第一句还没有整句进窗。第 30 帧位移是 96，第一句整句在窗里。第 48 帧位移仍是 96。第 60 帧位移是 192，前两句在窗里。第 90 帧位移是 288，三句都在窗里。第 90 帧起到第 180 帧，位移是终值，后面的帧彼此相同。停稳长于 45 帧。下一句开始动之前，上一句已经整句在窗里。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。句子不涂锁黄，不横移，不缩放，不逐字显现。不调用 `MaskReveal`：窗不是再擦开一次。不调用 `MotionPresets`。不调用 `AmbientLoop`。不调用 `PlanarCamera`。
+
+不把 `scroll-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇或图标弹出。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

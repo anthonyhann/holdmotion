@@ -28,6 +28,7 @@ const unit = spawnSync(
     "src/templates/space-onelongtake/keys.test.ts",
     "src/templates/ui-feature-walk/walk.test.ts",
     "src/templates/diagram-explain/diagram.test.ts",
+    "src/templates/page-scroll/scroll.test.ts",
   ],
   {cwd: root, stdio: "inherit"},
 );

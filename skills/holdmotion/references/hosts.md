@@ -2,7 +2,7 @@
 
 默认路径：把 `skills/holdmotion/` 整个目录放到宿主会扫描的技能根目录里。渲染在能跑 Node 和 Remotion CLI 的本机做。装上技能不等于已经出过片。
 
-下面三种宿主，本仓库都还没有做「只装 holdmotion 就出片」的实测。写「未实测」的地方不要改成已经适配。第 2 周的模版没有改变这件事。v1.1 的 `promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 也没有改变这件事。v1.2 的 `diagram-explain`、`CountUp`、`PlanarCamera` 和 `IconStagger` 也没有改变这件事。片头、界面走查和示意图解都不是必须同时交出的另一种成片。打字机行、遮罩显现、运动预设、背景循环、数字递增、平面推摇和图标交错是组件能力，不是另一种必须交出的成片。
+下面三种宿主，本仓库都还没有做「只装 holdmotion 就出片」的实测。写「未实测」的地方不要改成已经适配。第 2 周的模版没有改变这件事。v1.1 的 `promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 也没有改变这件事。v1.2 的 `diagram-explain`、`CountUp`、`PlanarCamera` 和 `IconStagger` 也没有改变这件事。后置的 `page-scroll` 也没有改变这件事。片头、界面走查、示意图解和页面滚动都不是必须同时交出的另一种成片。打字机行、遮罩显现、运动预设、背景循环、数字递增、平面推摇和图标交错是组件能力，不是另一种必须交出的成片。
 
 ## DeepSeek Harness
 

@@ -20,6 +20,7 @@ import {
   countUpDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
+  pageScrollDefaults,
   diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
@@ -44,6 +45,7 @@ import {
   countUpSchema,
   planarCameraSchema,
   iconStaggerSchema,
+  pageScrollSchema,
   diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
@@ -72,6 +74,7 @@ import {
   COUNT_UP_FRAMES,
   PLANAR_CAMERA_FRAMES,
   ICON_STAGGER_FRAMES,
+  PAGE_SCROLL_FRAMES,
   DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
@@ -88,6 +91,7 @@ import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
+import {PageScroll} from "./templates/page-scroll/PageScroll";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
@@ -304,6 +308,14 @@ export const RemotionRoot = () => {
         schema={iconStaggerSchema}
         defaultProps={iconStaggerDefaults}
         durationInFrames={ICON_STAGGER_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="page-scroll"
+        component={PageScroll}
+        schema={pageScrollSchema}
+        defaultProps={pageScrollDefaults}
+        durationInFrames={PAGE_SCROLL_FRAMES}
         {...frame}
       />
     </>

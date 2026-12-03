@@ -26,6 +26,7 @@ import {
   countUpDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
+  pageScrollDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -49,6 +50,7 @@ import {
   countUpSchema,
   planarCameraSchema,
   iconStaggerSchema,
+  pageScrollSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -254,6 +256,11 @@ assertEqual(
   "icon-stagger.json",
 );
 assertEqual(
+  readJson(path.join(examples, "page-scroll.json")),
+  pageScrollDefaults,
+  "page-scroll.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -350,6 +357,7 @@ assertPass(
   iconStaggerSchema.safeParse(iconStaggerDefaults),
   "icon stagger defaults",
 );
+assertPass(pageScrollSchema.safeParse(pageScrollDefaults), "page scroll defaults");
 assertPass(
   diagramExplainSchema.safeParse(diagramExplainDefaults),
   "diagram explain defaults",
@@ -532,6 +540,26 @@ assertFail(
 assertFail(
   iconStaggerSchema.safeParse(readJson(path.join(fixtures, "icons-four.json"))),
   "icons-four",
+);
+assertFail(
+  pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-four.json"))),
+  "page-four",
+);
+assertFail(
+  pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-camera.json"))),
+  "page-camera",
+);
+assertFail(
+  pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-device.json"))),
+  "page-device",
+);
+assertFail(
+  pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-digit.json"))),
+  "page-digit",
+);
+assertFail(
+  pageScrollSchema.safeParse(readJson(path.join(fixtures, "page-hover.json"))),
+  "page-hover",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

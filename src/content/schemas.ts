@@ -418,6 +418,36 @@ export const iconStaggerSchema = z
 
 export type IconStaggerContent = z.infer<typeof iconStaggerSchema>;
 
+const noScrollDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const scrollCopy = {
+  message: "page copy must not carry a digit",
+} as const;
+
+const scrollPoint = z.string().min(1).max(18).refine(noScrollDigit, scrollCopy);
+
+/**
+ * One page scroll. Exactly three points move through one fixed window.
+ * A camera path, a device frame, a hover, or a fourth point is not this template.
+ * The index is metadata. The sentences themselves carry no digits.
+ */
+export const pageScrollSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noScrollDigit, scrollCopy),
+    index: z.string().min(1).max(4),
+    title: editorialFields.title.refine(noScrollDigit, scrollCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noScrollDigit, scrollCopy),
+    points: z.tuple([scrollPoint, scrollPoint, scrollPoint]),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type PageScrollProps = z.infer<typeof pageScrollSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

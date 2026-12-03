@@ -1,0 +1,9 @@
+{
+  "eyebrow": "SEGMENT",
+  "index": "05",
+  "title": "分段切换",
+  "emphasis": "切换",
+  "gloss": "只留这一次要换的三段",
+  "walk": "segment",
+  "points": ["先停在第一段上", "下一拍才换到下一段", "三段之后不再换"]
+}

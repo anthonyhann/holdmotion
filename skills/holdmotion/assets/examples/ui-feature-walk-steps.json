@@ -1,0 +1,9 @@
+{
+  "eyebrow": "STEPS",
+  "index": "05",
+  "title": "步骤指示",
+  "emphasis": "指示",
+  "gloss": "只留要依次点明的三步",
+  "walk": "steps",
+  "points": ["第一步先被点明", "下一步接上前一步", "三步之后停下来读"]
+}

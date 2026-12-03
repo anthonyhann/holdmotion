@@ -60,8 +60,16 @@ npm run accept
 | `intro-open` 短 ident | 0 与 36、36 与 81 | 不同。门先在，标题后锁 |
 | `intro-open` 短 ident | 81 与 150 | 相同。已经停住 |
 | 冷开场与短 ident | 0 与 0，81 与 81 | 不同。短 ident 多一个门，句子也不同 |
+| `ui-feature-walk` | 0 与 30 | 不同。浮层已经打开，第一条锁进层里 |
+| `ui-feature-walk` | 30 与 60、60 与 90 | 不同。后面的句子入场 |
+| `ui-feature-walk` | 90 与 150 | 相同。已经停住 |
+| `ui-feature-walk` 分段 | 0 与 30、30 与 60、60 与 90 | 不同。选中段在换 |
+| `ui-feature-walk` 分段 | 90 与 150 | 相同。已经停住 |
+| `ui-feature-walk` 步骤 | 0 与 30、30 与 60、60 与 90 | 不同。指示线在加长 |
+| `ui-feature-walk` 步骤 | 90 与 150 | 相同。已经停住 |
+| 浮层、分段、步骤 | 0 与 0，90 与 90 | 不同。三条走查不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence` 和 `intro-open` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值。一镜的像素差阈值也不改。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open` 和 `ui-feature-walk` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值。一镜的像素差阈值也不改。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

@@ -5,7 +5,7 @@
 
 ## 1. 选类型
 
-列表交错。一组条目按节拍依次入场，而不是整块同时出现。给 `promo-sequence` 复用，不单独做成一条成片。
+列表交错。一组条目按节拍依次入场，而不是整块同时出现。给 `promo-sequence` 和 `ui-feature-walk` 复用，不单独做成一条成片。`ui-feature-walk` 调用这一份，不另写一份列表。
 
 ## 2. 去识别
 
@@ -33,4 +33,4 @@
 
 ## 7. 入库
 
-通过，进入 `src/components/StaggerList.tsx`。它不是一条可以单独渲染的影片。
+通过，进入 `src/components/StaggerList.tsx`。它不是一条可以单独渲染的影片。`ui-feature-walk` 也调用这一份。那条成片自己的截帧在 `docs/gates/ui-feature-walk.md`，不改这里已经记下的宣传节奏哈希。

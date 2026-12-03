@@ -9,6 +9,7 @@ import type {
   PortraitExplainProps,
   IntroOpenProps,
   PromoSequenceProps,
+  UiFeatureWalkProps,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -137,6 +138,36 @@ export const introOpenIdentDefaults = {
   gloss: "只留这一下的识别",
   open: "ident",
 } satisfies IntroOpenProps;
+
+export const uiFeatureWalkDefaults = {
+  eyebrow: "OVERLAY",
+  index: "05",
+  title: "浮层打开",
+  emphasis: "打开",
+  gloss: "先留出这一层的空位",
+  walk: "overlay",
+  points: ["这一层先留出空位", "句子按拍锁进层里", "三句之后停下来读"],
+} satisfies UiFeatureWalkProps;
+
+export const uiFeatureWalkSegmentDefaults = {
+  eyebrow: "SEGMENT",
+  index: "05",
+  title: "分段切换",
+  emphasis: "切换",
+  gloss: "只留这一次要换的三段",
+  walk: "segment",
+  points: ["先停在第一段上", "下一拍才换到下一段", "三段之后不再换"],
+} satisfies UiFeatureWalkProps;
+
+export const uiFeatureWalkStepsDefaults = {
+  eyebrow: "STEPS",
+  index: "05",
+  title: "步骤指示",
+  emphasis: "指示",
+  gloss: "只留要依次点明的三步",
+  walk: "steps",
+  points: ["第一步先被点明", "下一步接上前一步", "三步之后停下来读"],
+} satisfies UiFeatureWalkProps;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

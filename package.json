@@ -29,8 +29,11 @@
     "demo:promo:release": "remotion render src/index.ts promo-sequence out/promo-sequence-release.mp4 --gl=angle --props=skills/holdmotion/assets/examples/promo-sequence-release.json",
     "demo:intro": "remotion render src/index.ts intro-open out/intro-open.mp4 --gl=angle --props=skills/holdmotion/assets/examples/intro-open.json",
     "demo:intro:ident": "remotion render src/index.ts intro-open out/intro-open-ident.mp4 --gl=angle --props=skills/holdmotion/assets/examples/intro-open-ident.json",
+    "demo:ui": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk.json",
+    "demo:ui:segment": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk-segment.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk-segment.json",
+    "demo:ui:steps": "remotion render src/index.ts ui-feature-walk out/ui-feature-walk-steps.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ui-feature-walk-steps.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/templates/space-onelongtake/keys.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

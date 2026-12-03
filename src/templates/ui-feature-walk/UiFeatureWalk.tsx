@@ -193,10 +193,13 @@ export const UiFeatureWalk = ({
   gloss,
   walk,
   points,
-}: UiFeatureWalkProps) => {
+  bare = false,
+}: UiFeatureWalkProps & {
+  /** Skip SafeFrame when the caller already supplies the screen. */
+  bare?: boolean;
+}) => {
   const frame = useCurrentFrame();
-  return (
-    <SafeFrame>
+  const column = (
       <div style={{height: "100%", display: "flex", flexDirection: "column"}}>
         <TypeLockup
           eyebrow={eyebrow}
@@ -226,6 +229,9 @@ export const UiFeatureWalk = ({
           }}
         />
       </div>
-    </SafeFrame>
   );
+  if (bare) {
+    return column;
+  }
+  return <SafeFrame>{column}</SafeFrame>;
 };

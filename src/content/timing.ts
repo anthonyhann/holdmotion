@@ -74,3 +74,6 @@ export const PAGE_SCROLL_FRAMES = 180;
 
 /** Scroll camera settles by frame 90. The tail through 180 is a hold. */
 export const SCROLL_CAMERA_FRAMES = 180;
+
+/** Device frame holds the overlay walk. The walk settles by frame 90. */
+export const DEVICE_FRAME_FRAMES = 180;

@@ -478,6 +478,36 @@ export const scrollCameraSchema = z
 
 export type ScrollCameraProps = z.infer<typeof scrollCameraSchema>;
 
+const noDeviceDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const deviceCopy = {
+  message: "device copy must not carry a digit",
+} as const;
+
+const devicePoint = z.string().min(1).max(18).refine(noDeviceDigit, deviceCopy);
+
+/**
+ * One device bezel. The screen holds the existing overlay walk, three points.
+ * A phone, a laptop, a radius, a perspective, or a second walk is not this component.
+ * The index is metadata. The sentences themselves carry no digits.
+ */
+export const deviceFrameSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noDeviceDigit, deviceCopy),
+    index: z.string().min(1).max(4),
+    title: editorialFields.title.refine(noDeviceDigit, deviceCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noDeviceDigit, deviceCopy),
+    points: z.tuple([devicePoint, devicePoint, devicePoint]),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type DeviceFrameContent = z.infer<typeof deviceFrameSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

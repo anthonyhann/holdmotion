@@ -67,7 +67,7 @@
 
 入场帧仍是 18、48、78。到位帧仍是 30、60、90。第 90 帧起到第 180 帧，位移是 0，线长是终值。停稳长于 45 帧。没有 `lock-settle`，没有淡入，没有上移。
 
-这一幕不抽 `MaskReveal`、`TypewriterLine`、`MotionPresets`、`AmbientLoop` 或 `DeviceFrame`。浮层不是遮罩擦除。句子不是逐字显现。这里没有预备、跟随或循环背景。设备框后置，这一层不画外框。
+这一幕不抽 `MaskReveal`、`TypewriterLine`、`MotionPresets` 或 `AmbientLoop`。浮层不是遮罩擦除。句子不是逐字显现。这里没有预备、跟随或循环背景。这一层不画外框。要外框时用单独的 `DeviceFrame`，不要改这一条走查。
 
 ## 打字机行
 
@@ -289,3 +289,17 @@
 第一站的标题复用 `TypeLockup`，`motion` 为 false。标题不另做 `lock-settle`，不淡入。句子不涂锁黄，不缩放，不逐字显现。不调用 `PlanarCamera`。不调用 `MaskReveal`。不调用 `MotionPresets`。不调用 `AmbientLoop`。
 
 不把 `travel-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇、图标弹出或页面滚动。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 设备框
+
+`DeviceFrame` 不是成片模版，也不和一镜放在同一个合成里。它不改 `ui-feature-walk` 的合成。演示合成只证明一个直角描边框能把已经站稳的浮层走查放进屏幕里。
+
+框从第 0 帧就在。位移始终是 0。不新起运动词。屏里的主运动仍是已有的 `stagger-beat`。`walk` 固定为 `overlay`。浮层高度仍读 `src/templates/ui-feature-walk/walk.ts` 的 `sheetOpen`，节拍仍读 `src/motion/stagger.ts`。
+
+类型表只留一条实现。这里是直角等宽描边。不另做圆角，也不分成手机、平板或笔记本。没有透视，没有开孔，没有支架。
+
+第 0 帧位移是 0，浮层是空的。第 24 帧位移仍是 0，浮层正在打开。第 30 帧浮层打开，第一条锁进。第 60 帧第二条锁进。第 90 帧三条都停。第 90 帧起到第 180 帧，框的位移仍是 0，走查也不再动，后面的帧彼此相同。停稳长于 45 帧。
+
+标题复用走查里的 `TypeLockup`，`motion` 为 false。不另做 `lock-settle`。不调用 `MotionPresets`。不调用 `AmbientLoop`。不调用 `PlanarCamera`。
+
+不把外框叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇、图标弹出、页面滚动或长卷相机。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

@@ -19,6 +19,7 @@ import type {
   IconStaggerContent,
   PageScrollProps,
   ScrollCameraProps,
+  DeviceFrameContent,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -322,6 +323,15 @@ export const scrollCameraDefaults = {
   gloss: "只留顺着长卷读完的三站",
   stations: ["卷首先把这一站读完", "只往前走到下一站", "卷尾停稳再读完"],
 } satisfies ScrollCameraProps;
+
+export const deviceFrameDefaults = {
+  eyebrow: "OVERLAY",
+  index: "05",
+  title: "浮层打开",
+  emphasis: "打开",
+  gloss: "先留出这一层的空位",
+  points: ["这一层先留出空位", "句子按拍锁进层里", "三句之后停下来读"],
+} satisfies DeviceFrameContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

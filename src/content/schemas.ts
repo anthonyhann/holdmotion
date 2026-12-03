@@ -231,6 +231,25 @@ export const maskRevealSchema = z
 
 export type MaskRevealContent = z.infer<typeof maskRevealSchema>;
 
+export const motionPresetSchema = z.enum(["anticipate", "follow", "overshoot"]);
+
+export type MotionPresetName = z.infer<typeof motionPresetSchema>;
+
+export const motionPresetsSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow,
+    line: z.string().min(2).max(8),
+    emphasis: editorialFields.emphasis,
+    preset: motionPresetSchema,
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.line, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the line",
+    path: ["emphasis"],
+  });
+
+export type MotionPresetsContent = z.infer<typeof motionPresetsSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

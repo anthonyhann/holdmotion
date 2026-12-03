@@ -44,3 +44,6 @@ export const TYPEWRITER_FRAMES = 180;
 
 /** Mask proof. The wipe is open at frame 48. The tail through 180 is a hold. */
 export const MASK_REVEAL_FRAMES = 180;
+
+/** Preset proof. Every preset rests at frame 54. The tail through 180 is a hold. */
+export const MOTION_PRESETS_FRAMES = 180;

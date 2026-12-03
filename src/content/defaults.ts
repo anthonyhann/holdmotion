@@ -12,6 +12,7 @@ import type {
   UiFeatureWalkProps,
   TypewriterLineContent,
   MaskRevealContent,
+  MotionPresetsContent,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -200,6 +201,27 @@ export const maskShapeDefaults = {
   emphasis: "擦过",
   wipe: "shape",
 } satisfies MaskRevealContent;
+
+export const motionPresetsDefaults = {
+  eyebrow: "WIND",
+  line: "先回再走",
+  emphasis: "回",
+  preset: "anticipate",
+} satisfies MotionPresetsContent;
+
+export const motionPresetsFollowDefaults = {
+  eyebrow: "TRAIL",
+  line: "随后停住",
+  emphasis: "随后",
+  preset: "follow",
+} satisfies MotionPresetsContent;
+
+export const motionPresetsOvershootDefaults = {
+  eyebrow: "PAST",
+  line: "越过回位",
+  emphasis: "越过",
+  preset: "overshoot",
+} satisfies MotionPresetsContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

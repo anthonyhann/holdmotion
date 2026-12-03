@@ -81,8 +81,16 @@ npm run accept
 | `MaskReveal` 图形 | 0 与 8、8 与 48 | 不同。圆从中心张开，然后打开 |
 | `MaskReveal` 图形 | 48 与 150 | 相同。已经停住 |
 | 遮罩与图形 | 0 与 0，48 与 48，150 与 150 | 不同。两种擦除不是同一张画 |
+| `MotionPresets` | 0 与 12 | 不同。竖条让到起点左边 |
+| `MotionPresets` | 12 与 54 | 不同。竖条已经停在终点 |
+| `MotionPresets` | 54 与 150 | 相同。已经停住 |
+| `MotionPresets` 跟随 | 0 与 36、36 与 54 | 不同。高竖条先停，矮竖条随后停 |
+| `MotionPresets` 跟随 | 54 与 150 | 相同。已经停住 |
+| `MotionPresets` 过冲 | 0 与 36、36 与 54 | 不同。竖条先越过终点，再回到终点 |
+| `MotionPresets` 过冲 | 54 与 150 | 相同。已经停住 |
+| 预备、跟随、过冲 | 0 与 0，54 与 54，150 与 150 | 不同。三种时序不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine` 和 `MaskReveal` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

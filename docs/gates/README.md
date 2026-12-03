@@ -22,4 +22,4 @@ v1.1 已通过的 id：`StaggerList`、`promo-sequence`、`intro-open`、`ui-fea
 
 v1.2 已通过的 id：`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger`。`CountUp`、`PlanarCamera` 和 `IconStagger` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。v1.1 已追加的哈希也不改。`diagram-explain`、`CountUp` 和 `PlanarCamera` 已追加的哈希也不改。像素差阈值也不改。
 
-后置已通过的 id：`page-scroll`。这是场景模版。单向滚动里逐步揭示一组要点，然后停住。不是口播课，不是一镜，也不是长卷相机。新的二维帧只追加进 `hashes.json`。前面已经记下的哈希不改。像素差阈值也不改。
+后置已通过的 id：`page-scroll`、`scroll-camera`。`page-scroll` 是场景模版。单向滚动里逐步揭示一组要点，然后停住。不是口播课，不是一镜，也不是长卷相机。`scroll-camera` 也是场景模版。相机沿一条长卷只往一个方向走到三站，然后停住。不是固定窗，不是平面推摇，也不是一镜。新的二维帧只追加进 `hashes.json`。前面已经记下的哈希不改。像素差阈值也不改。

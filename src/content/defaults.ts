@@ -18,6 +18,7 @@ import type {
   PlanarCameraContent,
   IconStaggerContent,
   PageScrollProps,
+  ScrollCameraProps,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -312,6 +313,15 @@ export const pageScrollDefaults = {
   gloss: "只留要在这一窗里读完的三句",
   points: ["这一窗先空着", "下一句从窗底进来", "三句停稳再读完"],
 } satisfies PageScrollProps;
+
+export const scrollCameraDefaults = {
+  eyebrow: "REEL",
+  index: "08",
+  title: "沿卷走读",
+  emphasis: "沿卷",
+  gloss: "只留顺着长卷读完的三站",
+  stations: ["卷首先把这一站读完", "只往前走到下一站", "卷尾停稳再读完"],
+} satisfies ScrollCameraProps;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

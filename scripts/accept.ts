@@ -29,6 +29,7 @@ const unit = spawnSync(
     "src/templates/ui-feature-walk/walk.test.ts",
     "src/templates/diagram-explain/diagram.test.ts",
     "src/templates/page-scroll/scroll.test.ts",
+    "src/templates/scroll-camera/camera.test.ts",
   ],
   {cwd: root, stdio: "inherit"},
 );

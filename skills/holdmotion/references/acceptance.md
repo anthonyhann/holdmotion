@@ -121,8 +121,13 @@ npm run accept
 | `page-scroll` | 30 与 60 | 不同。第二句已经进窗 |
 | `page-scroll` | 60 与 90 | 不同。第三句已经进窗 |
 | `page-scroll` | 90 与 150 | 相同。已经停住 |
+| `scroll-camera` | 0 与 24 | 不同。第一站已经从右侧进入，还没有占满画幅 |
+| `scroll-camera` | 24 与 30 | 不同。第一站已经占满画幅，另外两站仍在画外 |
+| `scroll-camera` | 30 与 60 | 不同。第二站已经占满画幅，第一站已经离开 |
+| `scroll-camera` | 60 与 90 | 不同。第三站已经占满画幅 |
+| `scroll-camera` | 90 与 150 | 相同。已经停住 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger` 和 `page-scroll` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`IconStagger` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`page-scroll` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger`、`page-scroll` 和 `scroll-camera` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`IconStagger` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`page-scroll` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`scroll-camera` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

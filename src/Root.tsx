@@ -15,6 +15,7 @@ import {
   uiFeatureWalkDefaults,
   typewriterDefaults,
   maskRevealDefaults,
+  motionPresetsDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -33,6 +34,7 @@ import {
   uiFeatureWalkSchema,
   typewriterLineSchema,
   maskRevealSchema,
+  motionPresetsSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -55,6 +57,7 @@ import {
   UI_FEATURE_WALK_FRAMES,
   TYPEWRITER_FRAMES,
   MASK_REVEAL_FRAMES,
+  MOTION_PRESETS_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -65,6 +68,7 @@ import {CaptionLayerPreview} from "./previews/CaptionLayerPreview";
 import {SafeFramePreview} from "./previews/SafeFramePreview";
 import {TypewriterLinePreview} from "./previews/TypewriterLinePreview";
 import {MaskRevealPreview} from "./previews/MaskRevealPreview";
+import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
@@ -232,6 +236,14 @@ export const RemotionRoot = () => {
         schema={maskRevealSchema}
         defaultProps={maskRevealDefaults}
         durationInFrames={MASK_REVEAL_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="MotionPresets"
+        component={MotionPresetsPreview}
+        schema={motionPresetsSchema}
+        defaultProps={motionPresetsDefaults}
+        durationInFrames={MOTION_PRESETS_FRAMES}
         {...frame}
       />
     </>

@@ -7,7 +7,7 @@
 - `static-camera`：画面不推、不摇。`SafeFrame` 本身没有运动。
 - `hold-read`：字到位之后要停够让人读完。30 帧每秒时，停稳之后至少再留 45 帧。
 - `hard-cut`：`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 在上一幕停稳后切到下一幕。两幕相接的那一帧内容不同，中间没有叠化，也没有空黑场。
-- 预备和过冲只作为这次到位的一部分，不单独做成预设包。
+- 预备和过冲只作为这次到位的一部分。`lock-settle` 不调用 `MotionPresets`。
 
 用法：
 
@@ -101,6 +101,24 @@
 
 这一组件不抽 `MotionPresets`、`AmbientLoop` 或 `DeviceFrame`。这里没有预备、跟随或过冲。循环背景会让停稳帧对不上。外框是刻线，不是设备框。
 
+## 运动预设
+
+`MotionPresets` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal` 或 `StaggerList`。不给那些组件加字段。演示合成只证明三种时序能跑，并且彼此不同。
+
+词汇总表未见与预备、跟随对等的专用词。未读到那张词表的逐条释义。这里新起三个名字，都写在本仓文档里：
+
+- `anticipate`：`wind-back`。先向行程的反方向让一截，再走到终点，然后停。让开和走到是同一次预备。
+- `follow`：`trail-settle`。主件先走到终点并停住。跟随件读主件 18 帧之前的位置，晚到终点再停。高竖条是主件，矮竖条是跟随件。它们是同一次跟随，不是两次主运动。
+- `overshoot`：`past-return`。先越过终点，再回到终点，然后停。越过和回来是同一次过冲。
+
+一镜里的 `anticipate`、`overshoot`、`follow` 仍是相机路径上的函数，不改。这组预设调用同样的位置关系来取样，不改那些函数，也不改一镜的关键帧。`lock-settle` 仍把预备和过冲收在同一次到位里。
+
+实现在 `src/motion/presets.ts`，画面在 `MotionPresets`。三种都在第 54 帧停住。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 54 帧起到第 180 帧，位移是终值，后面的帧彼此相同。停稳长于 45 帧。句子不位移，不淡入。刻度不动。
+
+`anticipate` 和 `overshoot` 没有第二通道。`presetTrail` 在这两种上返回主通道，避免再长出一次位移。
+
+这一组件不抽 `AmbientLoop`。循环背景会让停稳帧对不上。也不进硬切卡片。
+
 禁止：
 
 - 每一行都上移再淡入。
@@ -113,3 +131,7 @@
 - 把 `MaskReveal` 当成成片模版，或做成硬切卡片。
 - 遮罩默认使用液态、故障或碎裂。
 - 在 `mask-reveal` 或 `shape-transition` 上再让内容位移或淡入。
+- 把 `MotionPresets` 和 `space-onelongtake` 放进同一个合成。
+- 把 `MotionPresets` 当成成片模版，或做成硬切卡片。
+- 把 `wind-back`、`trail-settle` 或 `past-return` 叠进默认的 `lock-settle`、打字机或遮罩。
+- 在 `trail-settle` 之外再给跟随件加一次过冲。

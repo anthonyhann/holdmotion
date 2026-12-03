@@ -89,5 +89,17 @@
   "MaskReveal-shape-f0": "7f8c614c9bf0739f4a45ed4a6a388c218289a83fccaf7a3b61acdb9efb387480",
   "MaskReveal-shape-f8": "ab168ae2b1ab92bea30c5d17e81c44c57dcdccbd0ca6a52e4d007f0a632a755b",
   "MaskReveal-shape-f48": "682b14294f8234fd00033078823115c6e7fc31b2441bc6794b38b6d614ea2537",
-  "MaskReveal-shape-f150": "682b14294f8234fd00033078823115c6e7fc31b2441bc6794b38b6d614ea2537"
+  "MaskReveal-shape-f150": "682b14294f8234fd00033078823115c6e7fc31b2441bc6794b38b6d614ea2537",
+  "MotionPresets-f0": "cf14d8bdbdad2145cbee5b2921f53854a7ee5fc71003b8b0ba9f23b277c0c6f2",
+  "MotionPresets-f12": "a7d5be6d8ebc7897922b2c48cf8e950cd1b372a5f045262700ec1d54df3cb558",
+  "MotionPresets-f54": "2887c7acfe5f587ad31a58f11cedec344890bf26b28f3e26ce37bfed368d43dc",
+  "MotionPresets-f150": "2887c7acfe5f587ad31a58f11cedec344890bf26b28f3e26ce37bfed368d43dc",
+  "MotionPresets-follow-f0": "0a390a7df271ccb7eff2c8eda70f7c6429986d63c16f285ff4797c48836e6266",
+  "MotionPresets-follow-f36": "5b21a5400defdbe8feecd44a8ee88b313cc640d15f0a00d63b13f1379bbdac43",
+  "MotionPresets-follow-f54": "1cfd702ae1ef44b0ed94138e08cd8b8675974f5b931697080381f97ab6d73c60",
+  "MotionPresets-follow-f150": "1cfd702ae1ef44b0ed94138e08cd8b8675974f5b931697080381f97ab6d73c60",
+  "MotionPresets-overshoot-f0": "93f1e59a7e0b6ea79b82c6cc143b7708324e350a592cea14035b083d3d6a0091",
+  "MotionPresets-overshoot-f36": "58eb3c2fb86ce66d89b5ec9432e88fdd62571e6d81d68e2ba0b7427699d2fab2",
+  "MotionPresets-overshoot-f54": "48c0a29b9693c81ccd1c0af83b1254510064c37089cf866a88d84be14f7dafb7",
+  "MotionPresets-overshoot-f150": "48c0a29b9693c81ccd1c0af83b1254510064c37089cf866a88d84be14f7dafb7"
 }

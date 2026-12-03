@@ -22,8 +22,9 @@
 | `ui-feature-walk` | 通过 | `docs/gates/ui-feature-walk.md` | `src/templates/ui-feature-walk/UiFeatureWalk.tsx`。命令 `npm run demo:ui`、`npm run demo:ui:segment` 与 `npm run demo:ui:steps`。二维界面层。不进一镜，也不进硬切时间线 |
 | `TypewriterLine` | 通过 | `docs/gates/TypewriterLine.md` | 组件 `src/components/TypewriterLine.tsx`，接在 `TypeLockup` 上。命令 `npm run demo:typewriter` 与 `npm run demo:typewriter:scramble` 只证明两种进入能跑。不是成片模版，不进一镜，也不进硬切时间线 |
 | `MaskReveal` | 通过 | `docs/gates/MaskReveal.md` | 组件 `src/components/MaskReveal.tsx`。命令 `npm run demo:mask` 与 `npm run demo:mask:shape` 只证明两种擦除能跑。不是成片模版，不进一镜，也不进硬切时间线 |
+| `MotionPresets` | 通过 | `docs/gates/MotionPresets.md` | 组件 `src/components/MotionPresets.tsx`。命令 `npm run demo:presets`、`npm run demo:presets:follow` 与 `npm run demo:presets:overshoot` 只证明三种时序能跑。不是成片模版，不进一镜，也不进硬切时间线 |
 
-没有登记在这张表里的 id，不能选。`TypewriterLine` 和 `MaskReveal` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。
+没有登记在这张表里的 id，不能选。`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。要预备、跟随或过冲时，引用 `MotionPresets` 的 `preset`，不要另选一条成片，也不要改已有组件的默认路径。
 
 `oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。
 
@@ -38,3 +39,5 @@
 `TypewriterLine` 的示例是 `assets/examples/typewriter.json` 和 `typewriter-scramble.json`。`reveal` 为 `type` 或 `scramble`。它复用 `TypeLockup`，不另写一套标题锁。不传 `reveal` 时，`lock-settle` 仍是默认。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明组件能跑，不是过关必须交出的成片。
 
 `MaskReveal` 的示例是 `assets/examples/mask-reveal.json` 和 `mask-shape.json`。`wipe` 为 `mask` 或 `shape`。`mask` 用 `mask-reveal` 与 `mask-transition`，`shape` 用 `shape-transition`。它不改 `TypewriterLine`，也不改 `TypeLockup`。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明组件能跑，不是过关必须交出的成片。
+
+`MotionPresets` 的示例是 `assets/examples/presets.json`、`presets-follow.json` 和 `presets-overshoot.json`。`preset` 为 `anticipate`、`follow` 或 `overshoot`。`anticipate` 用 `wind-back`，`follow` 用 `trail-settle`，`overshoot` 用 `past-return`。它不改 `TypeLockup`、`TypewriterLine`、`MaskReveal` 或 `StaggerList`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明三种时序能跑，不是过关必须交出的成片。

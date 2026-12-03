@@ -19,6 +19,9 @@ import {
   typewriterScrambleDefaults,
   maskRevealDefaults,
   maskShapeDefaults,
+  motionPresetsDefaults,
+  motionPresetsFollowDefaults,
+  motionPresetsOvershootDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -34,6 +37,7 @@ import {
   uiFeatureWalkSchema,
   typewriterLineSchema,
   maskRevealSchema,
+  motionPresetsSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -202,6 +206,21 @@ assertEqual(
   maskShapeDefaults,
   "mask-shape.json",
 );
+assertEqual(
+  readJson(path.join(examples, "presets.json")),
+  motionPresetsDefaults,
+  "presets.json",
+);
+assertEqual(
+  readJson(path.join(examples, "presets-follow.json")),
+  motionPresetsFollowDefaults,
+  "presets-follow.json",
+);
+assertEqual(
+  readJson(path.join(examples, "presets-overshoot.json")),
+  motionPresetsOvershootDefaults,
+  "presets-overshoot.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -262,6 +281,18 @@ assertPass(
 );
 assertPass(maskRevealSchema.safeParse(maskRevealDefaults), "mask reveal defaults");
 assertPass(maskRevealSchema.safeParse(maskShapeDefaults), "mask shape defaults");
+assertPass(
+  motionPresetsSchema.safeParse(motionPresetsDefaults),
+  "motion presets defaults",
+);
+assertPass(
+  motionPresetsSchema.safeParse(motionPresetsFollowDefaults),
+  "motion presets follow defaults",
+);
+assertPass(
+  motionPresetsSchema.safeParse(motionPresetsOvershootDefaults),
+  "motion presets overshoot defaults",
+);
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
 if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {
@@ -350,6 +381,14 @@ assertFail(
 assertFail(
   maskRevealSchema.safeParse(readJson(path.join(fixtures, "mask-liquid.json"))),
   "mask-liquid",
+);
+assertFail(
+  motionPresetsSchema.safeParse(readJson(path.join(fixtures, "presets-with-index.json"))),
+  "presets-with-index",
+);
+assertFail(
+  motionPresetsSchema.safeParse(readJson(path.join(fixtures, "presets-bounce.json"))),
+  "presets-bounce",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

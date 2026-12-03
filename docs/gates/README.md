@@ -18,4 +18,4 @@
 
 第 3–5 周的 id：`space-onelongtake`。三维帧用像素差，不进 `hashes.json`。像素差阈值不因后来的模版改动。
 
-v1.1 已通过的 id：`StaggerList`、`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`。`TypewriterLine` 和 `MaskReveal` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。
+v1.1 已通过的 id：`StaggerList`、`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`。`TypewriterLine`、`MaskReveal` 和 `MotionPresets` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。

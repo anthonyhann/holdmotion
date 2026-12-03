@@ -237,6 +237,58 @@ export const jobs: StillJob[] = [
     name: "MaskReveal-shape-f150",
     propsFile: "skills/holdmotion/assets/examples/mask-shape.json",
   },
+  {id: "MotionPresets", frame: 0, name: "MotionPresets-f0"},
+  {id: "MotionPresets", frame: 12, name: "MotionPresets-f12"},
+  {id: "MotionPresets", frame: 54, name: "MotionPresets-f54"},
+  {id: "MotionPresets", frame: 150, name: "MotionPresets-f150"},
+  {
+    id: "MotionPresets",
+    frame: 0,
+    name: "MotionPresets-follow-f0",
+    propsFile: "skills/holdmotion/assets/examples/presets-follow.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 36,
+    name: "MotionPresets-follow-f36",
+    propsFile: "skills/holdmotion/assets/examples/presets-follow.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 54,
+    name: "MotionPresets-follow-f54",
+    propsFile: "skills/holdmotion/assets/examples/presets-follow.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 150,
+    name: "MotionPresets-follow-f150",
+    propsFile: "skills/holdmotion/assets/examples/presets-follow.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 0,
+    name: "MotionPresets-overshoot-f0",
+    propsFile: "skills/holdmotion/assets/examples/presets-overshoot.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 36,
+    name: "MotionPresets-overshoot-f36",
+    propsFile: "skills/holdmotion/assets/examples/presets-overshoot.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 54,
+    name: "MotionPresets-overshoot-f54",
+    propsFile: "skills/holdmotion/assets/examples/presets-overshoot.json",
+  },
+  {
+    id: "MotionPresets",
+    frame: 150,
+    name: "MotionPresets-overshoot-f150",
+    propsFile: "skills/holdmotion/assets/examples/presets-overshoot.json",
+  },
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -324,6 +376,24 @@ export const relations: [string, string, "same" | "different"][] = [
   ["MaskReveal-f0", "MaskReveal-shape-f0", "different"],
   ["MaskReveal-f48", "MaskReveal-shape-f48", "different"],
   ["MaskReveal-f150", "MaskReveal-shape-f150", "different"],
+  ["MotionPresets-f0", "MotionPresets-f12", "different"],
+  ["MotionPresets-f12", "MotionPresets-f54", "different"],
+  ["MotionPresets-f54", "MotionPresets-f150", "same"],
+  ["MotionPresets-follow-f0", "MotionPresets-follow-f36", "different"],
+  ["MotionPresets-follow-f36", "MotionPresets-follow-f54", "different"],
+  ["MotionPresets-follow-f54", "MotionPresets-follow-f150", "same"],
+  ["MotionPresets-overshoot-f0", "MotionPresets-overshoot-f36", "different"],
+  ["MotionPresets-overshoot-f36", "MotionPresets-overshoot-f54", "different"],
+  ["MotionPresets-overshoot-f54", "MotionPresets-overshoot-f150", "same"],
+  ["MotionPresets-f0", "MotionPresets-follow-f0", "different"],
+  ["MotionPresets-f0", "MotionPresets-overshoot-f0", "different"],
+  ["MotionPresets-follow-f0", "MotionPresets-overshoot-f0", "different"],
+  ["MotionPresets-f54", "MotionPresets-follow-f54", "different"],
+  ["MotionPresets-f54", "MotionPresets-overshoot-f54", "different"],
+  ["MotionPresets-follow-f54", "MotionPresets-overshoot-f54", "different"],
+  ["MotionPresets-f150", "MotionPresets-follow-f150", "different"],
+  ["MotionPresets-f150", "MotionPresets-overshoot-f150", "different"],
+  ["MotionPresets-follow-f150", "MotionPresets-overshoot-f150", "different"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

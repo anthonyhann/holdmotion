@@ -12,6 +12,7 @@ import {
   portraitExplainDefaults,
   introOpenDefaults,
   promoSequenceDefaults,
+  uiFeatureWalkDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -27,6 +28,7 @@ import {
   portraitExplainSchema,
   introOpenSchema,
   promoSequenceSchema,
+  uiFeatureWalkSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -46,6 +48,7 @@ import {
   PORTRAIT_WIDTH,
   INTRO_OPEN_FRAMES,
   PROMO_SEQUENCE_FRAMES,
+  UI_FEATURE_WALK_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -65,6 +68,7 @@ import {
 import {PortraitExplain} from "./templates/portrait-explain/PortraitExplain";
 import {IntroOpen} from "./templates/intro-open/IntroOpen";
 import {PromoSequence} from "./templates/promo-sequence/PromoSequence";
+import {UiFeatureWalk} from "./templates/ui-feature-walk/UiFeatureWalk";
 import {SpaceOnelongtake} from "./templates/space-onelongtake/SpaceOnelongtake";
 import {TitleLock} from "./templates/title-lock/TitleLock";
 
@@ -196,6 +200,14 @@ export const RemotionRoot = () => {
         schema={introOpenSchema}
         defaultProps={introOpenDefaults}
         durationInFrames={INTRO_OPEN_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="ui-feature-walk"
+        component={UiFeatureWalk}
+        schema={uiFeatureWalkSchema}
+        defaultProps={uiFeatureWalkDefaults}
+        durationInFrames={UI_FEATURE_WALK_FRAMES}
         {...frame}
       />
     </>

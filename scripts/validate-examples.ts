@@ -12,6 +12,9 @@ import {
   oralTimelineDefaults,
   introOpenDefaults,
   introOpenIdentDefaults,
+  uiFeatureWalkDefaults,
+  uiFeatureWalkSegmentDefaults,
+  uiFeatureWalkStepsDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -24,6 +27,7 @@ import {
   dataCompareSchema,
   hookQuestionSchema,
   introOpenSchema,
+  uiFeatureWalkSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -157,6 +161,21 @@ assertEqual(
   introOpenIdentDefaults,
   "intro-open-ident.json",
 );
+assertEqual(
+  readJson(path.join(examples, "ui-feature-walk.json")),
+  uiFeatureWalkDefaults,
+  "ui-feature-walk.json",
+);
+assertEqual(
+  readJson(path.join(examples, "ui-feature-walk-segment.json")),
+  uiFeatureWalkSegmentDefaults,
+  "ui-feature-walk-segment.json",
+);
+assertEqual(
+  readJson(path.join(examples, "ui-feature-walk-steps.json")),
+  uiFeatureWalkStepsDefaults,
+  "ui-feature-walk-steps.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -197,6 +216,18 @@ assertPass(introOpenSchema.safeParse(introOpenDefaults), "intro open defaults");
 assertPass(
   introOpenSchema.safeParse(introOpenIdentDefaults),
   "intro open ident defaults",
+);
+assertPass(
+  uiFeatureWalkSchema.safeParse(uiFeatureWalkDefaults),
+  "ui feature walk defaults",
+);
+assertPass(
+  uiFeatureWalkSchema.safeParse(uiFeatureWalkSegmentDefaults),
+  "ui feature walk segment defaults",
+);
+assertPass(
+  uiFeatureWalkSchema.safeParse(uiFeatureWalkStepsDefaults),
+  "ui feature walk steps defaults",
 );
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
@@ -266,6 +297,14 @@ assertFail(
 assertFail(
   introOpenSchema.safeParse(readJson(path.join(fixtures, "intro-with-index.json"))),
   "intro-with-index",
+);
+assertFail(
+  uiFeatureWalkSchema.safeParse(readJson(path.join(fixtures, "ui-too-many.json"))),
+  "ui-too-many",
+);
+assertFail(
+  uiFeatureWalkSchema.safeParse(readJson(path.join(fixtures, "ui-device.json"))),
+  "ui-device",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

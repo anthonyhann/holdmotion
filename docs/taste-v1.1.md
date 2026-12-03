@@ -38,4 +38,4 @@
 
 一幕一次 `stagger-beat`，然后停住阅读。第 90 帧起到第 180 帧不再动。不上移，不淡入，不运镜。
 
-片头不写在这一份里。`intro-open` 的计划在 `docs/taste-intro-open.md`。色值仍是这一套，不另加。
+片头不写在这一份里。`intro-open` 的计划在 `docs/taste-intro-open.md`。界面走查也不写在这一份里，计划在 `docs/taste-ui-feature-walk.md`。色值仍是这一套，不另加。

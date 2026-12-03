@@ -35,3 +35,6 @@ export const PROMO_SEQUENCE_FRAMES = 180;
 
 /** Black open until frame 36. The title lock is home by frame 81. The tail holds. */
 export const INTRO_OPEN_FRAMES = 180;
+
+/** Walk beats settle by frame 90. The tail through 180 is a hold. */
+export const UI_FEATURE_WALK_FRAMES = 180;

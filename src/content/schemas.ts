@@ -172,6 +172,23 @@ export const introOpenSchema = z
 
 export type IntroOpenProps = z.infer<typeof introOpenSchema>;
 
+export const uiWalkSchema = z.enum(["overlay", "segment", "steps"]);
+
+export type UiWalk = z.infer<typeof uiWalkSchema>;
+
+export const uiFeatureWalkSchema = z
+  .object({
+    ...indexedEditorial,
+    walk: uiWalkSchema,
+    points: z.array(z.string().min(1).max(18)).min(1).max(3),
+  })
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  });
+
+export type UiFeatureWalkProps = z.infer<typeof uiFeatureWalkSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

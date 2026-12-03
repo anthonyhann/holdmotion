@@ -1,12 +1,12 @@
 ---
 name: holdmotion
-description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效可从 title-lock、method-cards、data-compare、HookQuestionLockup 进入。宣传节奏用 promo-sequence：功能点依次出场，或发布节拍依次推进，不讲某一个品牌的故事。片头开场可另选 intro-open：冷开场到标题锁定，或短 ident，不是章节过门，也不讲某一个品牌的故事。口播可从 landscape-lesson、portrait-explain 或 oral-timeline 进入。要一镜、相机连续且默认不切时，用 space-onelongtake，不要和硬切、宣传节奏或片头放进同一个合成。两种产出满足一种即可。片头不是必须同时交出的第三种。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播可以硬切，字幕可以放进底带；人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo、npm run cut、npm run demo:onelongtake、npm run demo:promo、npm run demo:promo:release、npm run demo:intro、npm run demo:intro:ident 和 npx remotion studio。验收失败就停。
+description: 持镜（holdmotion）是同仓交付的 Remotion 出片技能。用户要剪辑可再改的动效视频，或口播动效视频时使用。先判断题材、观众和主任务，写下含 4 到 6 个命名色的设计计划。一条影片最多一种命名风格，默认极简。再只选已过门禁的模版，排时间线并截帧验收。动效可从 title-lock、method-cards、data-compare、HookQuestionLockup 进入。宣传节奏用 promo-sequence：功能点依次出场，或发布节拍依次推进，不讲某一个品牌的故事。片头开场可另选 intro-open：冷开场到标题锁定，或短 ident，不是章节过门，也不讲某一个品牌的故事。界面功能走查可另选 ui-feature-walk：浮层打开、分段切换或步骤指示，不复刻某个产品的界面，也不讲某一个品牌的故事。口播可从 landscape-lesson、portrait-explain 或 oral-timeline 进入。要一镜、相机连续且默认不切时，用 space-onelongtake，不要和硬切、宣传节奏、片头或界面走查放进同一个合成。两种产出满足一种即可。片头和界面走查都不是必须同时交出的另一种。禁止复刻他人栏头、皮肤和品牌；没有出处的数字不上屏。口播可以硬切，字幕可以放进底带；人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。不能执行命令的宿主只交付时间线和工程。命令是 npm run still、npm run demo、npm run cut、npm run demo:onelongtake、npm run demo:promo、npm run demo:promo:release、npm run demo:intro、npm run demo:intro:ident、npm run demo:ui、npm run demo:ui:segment、npm run demo:ui:steps 和 npx remotion studio。验收失败就停。
 license: MIT
 ---
 
 # 持镜
 
-库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。动效可以从 `title-lock` 进入，也可以选 `method-cards`、`data-compare` 或 `HookQuestionLockup`。口播画面可以从 `landscape-lesson` 或 `portrait-explain` 进入。要把多幕硬切成一条，用 `oral-timeline`。字幕可以放进底带。人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。要一镜、相机连续且默认不切，用 `space-onelongtake`。它不是硬切的替代，也不要和硬切放进同一个合成。要宣传节奏，用 `promo-sequence`。功能点依次出场，或发布节拍依次推进。它不讲某一个品牌的故事，也不要和一镜放进同一个合成。要片头，用 `intro-open`。冷开场到标题锁定，或短 ident。它不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。片头是另选路径。只做出动效或口播其中一种，仍然算通过。
+库的目标是动画、口播和剪辑，不是做完两张卡片就结束。只装这一个技能，在 holdmotion 工程里剪辑出 Remotion 动效视频或者口播动效视频。两种都是合格产出。检查通过只需要其中一种成片。动效可以从 `title-lock` 进入，也可以选 `method-cards`、`data-compare` 或 `HookQuestionLockup`。口播画面可以从 `landscape-lesson` 或 `portrait-explain` 进入。要把多幕硬切成一条，用 `oral-timeline`。字幕可以放进底带。人声文件不是本库附带的，不要把未挂人声说成已经烧录完成。要一镜、相机连续且默认不切，用 `space-onelongtake`。它不是硬切的替代，也不要和硬切放进同一个合成。要宣传节奏，用 `promo-sequence`。功能点依次出场，或发布节拍依次推进。它不讲某一个品牌的故事，也不要和一镜放进同一个合成。要片头，用 `intro-open`。冷开场到标题锁定，或短 ident。它不是 `ChapterBumper` 那种课中过门，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。片头是另选路径。要界面走查，用 `ui-feature-walk`。浮层打开、分段切换，或步骤指示。它不复刻某一个产品的界面，也不讲某一个品牌的故事，也不要和一镜或硬切放进同一个合成。界面走查是另选路径。只做出动效或口播其中一种，仍然算通过。
 
 这个技能不替代官方 Remotion 技能包，也不是 Vibe Motion 组织的产品。官方技能可以另外安装，不是前提。
 
@@ -17,6 +17,7 @@ license: MIT
 - 要做一镜：相机连续，默认不切，一件事走完。用 `space-onelongtake`。
 - 要做宣传节奏：功能点依次出场，或发布节拍依次推进。用 `promo-sequence`。不讲某一个品牌的故事。
 - 要做片头：冷开场到标题锁定，或短 ident。用 `intro-open`。不是课中章节过门。不讲某一个品牌的故事。
+- 要做界面走查：打开、切换，或逐步说明。用 `ui-feature-walk`。不复刻某一个产品的界面。不讲某一个品牌的故事。
 - 已有 holdmotion 仓库，需要改文案、改时间线、截帧验收。
 
 ## 何时不要使用
@@ -27,17 +28,18 @@ license: MIT
 - 把 `space-onelongtake` 塞进 `oral-timeline`，或在硬切合成里加连续运镜。
 - 把 `promo-sequence` 和 `space-onelongtake` 放进同一个合成，或把宣传节奏塞进硬切时间线。
 - 把 `intro-open` 和 `space-onelongtake` 放进同一个合成，把片头塞进硬切时间线，或把它当成 `ChapterBumper` 再切进一课。
-- 用户要复刻某一条宣传成片、发布会包装、片头 ident 或品牌皮肤。`promo-sequence` 只给节奏骨架。`intro-open` 只给冷开场或短 ident 的骨架。
+- 把 `ui-feature-walk` 和 `space-onelongtake` 放进同一个合成，把走查塞进硬切时间线，或把它做成某个产品的界面、标志或三维样机。
+- 用户要复刻某一条宣传成片、发布会包装、片头 ident、界面走查或品牌皮肤。`promo-sequence` 只给节奏骨架。`intro-open` 只给冷开场或短 ident 的骨架。`ui-feature-walk` 只给通用界面层的骨架。
 - `references/templates.md` 里没有的 id。没有门禁记录的模版不能选。
 
 ## 步骤
 
-1. 判断这条片子是动效、口播、一镜，还是宣传节奏。动效选 `title-lock`、`method-cards`、`data-compare` 或 `HookQuestionLockup`。口播或横屏课选 `landscape-lesson`，竖屏讲解选 `portrait-explain`。多幕硬切按 `references/timeline.md` 写成 `oral-timeline`。空时间线仍然合法。不要往 `voice` 里塞一个不存在的音频，然后声称已经出口播成片。一镜只选 `space-onelongtake`，不要再选一个硬切模版放进同一个合成。宣传节奏只选 `promo-sequence`，`rhythm` 用 `features` 或 `release`。不要再选一镜或硬切放进同一个合成。片头只选 `intro-open`，`open` 用 `cold` 或 `ident`。不要把它写成带序号的章节过门，也不要再选一镜或硬切放进同一个合成。没有片头需求时，不要为了过关再加一条片头。
+1. 判断这条片子是动效、口播、一镜，还是宣传节奏。动效选 `title-lock`、`method-cards`、`data-compare` 或 `HookQuestionLockup`。口播或横屏课选 `landscape-lesson`，竖屏讲解选 `portrait-explain`。多幕硬切按 `references/timeline.md` 写成 `oral-timeline`。空时间线仍然合法。不要往 `voice` 里塞一个不存在的音频，然后声称已经出口播成片。一镜只选 `space-onelongtake`，不要再选一个硬切模版放进同一个合成。宣传节奏只选 `promo-sequence`，`rhythm` 用 `features` 或 `release`。不要再选一镜或硬切放进同一个合成。片头只选 `intro-open`，`open` 用 `cold` 或 `ident`。不要把它写成带序号的章节过门，也不要再选一镜或硬切放进同一个合成。没有片头需求时，不要为了过关再加一条片头。界面走查只选 `ui-feature-walk`，`walk` 用 `overlay`、`segment` 或 `steps`。句子复用 `StaggerList`。不要再选一镜或硬切放进同一个合成。没有走查需求时，不要为了过关再加一条界面走查。
 2. 写设计计划，再动颜色和运动。计划里要有题材、观众、主任务，以及 4 到 6 个命名色。一条影片最多选用一种命名风格，词表在 `references/styles.md`。没有点名就走极简取向，色板仍是夜门，不要改成白纸。钩子问句也先走极简，不要因为是钩子就换成极繁。没有计划，不准改 `src/tokens.ts`，也不准加第二种主运动。
 3. 只从 `references/templates.md` 里选状态为「通过」的 id。层级是眉题、序号、中文主标题、一行题解，列表最多三句。字幕如果要出现，用 `CaptionLayer`，放在安全区下缘 144 像素里。
 4. 改文案。用这支片子自己的句子。对照 `references/constitution.md`。标题里的 `emphasis` 必须是标题中的一个词，而且只出现一次，整句不能都变成锁色。
-5. 硬切和动效标题只用一次主运动：`lock-settle`，然后停住阅读。规则见 `references/motion.md`。不要给每一行都做上移淡入。`space-onelongtake` 不用这次锁定位移，改用预示、过冲、跟随和共享速度，先挂在标题和相机上。`promo-sequence` 也不用这次锁定位移。它的主运动是 `stagger-beat`：条目按节拍横向锁进已经留好的位置，然后停住。标题这一幕保持不动。`intro-open` 的主运动是词汇里已有的 `black-open-then-title`：夜场先空着，再把已经有的 `TypeLockup` 锁上。不要另写一套标题锁，也不要再加一次淡入。
-6. 硬切模版在信息停稳之后再切。`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 是硬切。`space-onelongtake` 是一镜，中途不切。`promo-sequence` 是一条合成里的节拍，不切，也不运镜。`intro-open` 是一条合成里的片头，不切，也不运镜，也不接一课。不要在同一个合成里混用。
+5. 硬切和动效标题只用一次主运动：`lock-settle`，然后停住阅读。规则见 `references/motion.md`。不要给每一行都做上移淡入。`space-onelongtake` 不用这次锁定位移，改用预示、过冲、跟随和共享速度，先挂在标题和相机上。`promo-sequence` 也不用这次锁定位移。它的主运动是 `stagger-beat`：条目按节拍横向锁进已经留好的位置，然后停住。标题这一幕保持不动。`intro-open` 的主运动是词汇里已有的 `black-open-then-title`：夜场先空着，再把已经有的 `TypeLockup` 锁上。不要另写一套标题锁，也不要再加一次淡入。`ui-feature-walk` 的主运动仍是 `stagger-beat`。标题不动。浮层、分段和步骤跟同一套节拍，不另做一次位移。
+6. 硬切模版在信息停稳之后再切。`landscape-lesson`、`portrait-explain` 和 `oral-timeline` 是硬切。`space-onelongtake` 是一镜，中途不切。`promo-sequence` 是一条合成里的节拍，不切，也不运镜。`intro-open` 是一条合成里的片头，不切，也不运镜，也不接一课。`ui-feature-walk` 是一条合成里的界面层，不切，也不运镜，也不接一镜。不要在同一个合成里混用。
 7. 渲染和验收。在仓库根目录运行 `npm run still`，或按 `references/acceptance.md` 截单帧。失败就停，留下 props 和帧。不要换一个模版假装成功。
 
 ## 失败条件
@@ -56,6 +58,10 @@ license: MIT
 - 宣传节奏里条目上移淡入，或在 `stagger-beat` 之外再加一次 `lock-settle`。
 - `intro-open` 和一镜或硬切放在同一个合成里，或被写成带章节序号的过门。
 - 片头在 `black-open-then-title` 之外再加一次主运动，或让标题淡入。短 ident 的门如果自己再位移，也算第二次主运动。
+- `ui-feature-walk` 和一镜或硬切放在同一个合成里。
+- 走查在 `stagger-beat` 之外再加一次 `lock-settle`，或让界面层淡入、上移。
+- 锁黄用在序号、分段、步骤或浮层上。
+- 画面上出现设备样机、产品名或标志。
 - 画面上出现二维码、联系方式、外站引导、他人标志，或「由模型生成」这类声明。
 - 一条影片用了两种以上的命名风格，或没写设计计划就离开极简。
 - 使用了纸色暖底配陶土强调。默认色以 `references/tokens.md` 为准。
@@ -100,7 +106,7 @@ license: MIT
 | id | 做什么 | 示例 |
 | --- | --- | --- |
 | `promo-sequence` | 功能点依次出场，或发布节拍依次推进。不讲某一个品牌的故事 | `assets/examples/promo-sequence.json`，发布节拍是 `assets/examples/promo-sequence-release.json` |
-| `StaggerList` | 一组条目按节拍锁进预留位置。序号保持静字 | 被 `promo-sequence` 使用，不单独成片 |
+| `StaggerList` | 一组条目按节拍锁进预留位置。序号保持静字 | 被 `promo-sequence` 和 `ui-feature-walk` 使用，不单独成片 |
 
 `rhythm` 为 `features` 时是功能点依次出场，为 `release` 时是发布节拍。两条都停在三条以内。没有登记门禁的 id 仍然不能选。
 
@@ -111,6 +117,14 @@ license: MIT
 | `intro-open` | 冷开场到标题锁定，或短 ident。不是课中章节过门。标题锁复用 `TypeLockup` | `assets/examples/intro-open.json`，短 ident 是 `assets/examples/intro-open-ident.json` |
 
 `open` 为 `cold` 时是冷开场，为 `ident` 时是短 ident。两条都不带章节序号。没有登记门禁的 id 仍然不能选。片头不是过关必须交出的成片。
+
+## 界面走查
+
+| id | 做什么 | 示例 |
+| --- | --- | --- |
+| `ui-feature-walk` | 浮层打开、分段切换，或步骤指示。不复刻某一个产品的界面。句子复用 `StaggerList` | `assets/examples/ui-feature-walk.json`，分段是 `assets/examples/ui-feature-walk-segment.json`，步骤是 `assets/examples/ui-feature-walk-steps.json` |
+
+`walk` 为 `overlay` 时是浮层打开，为 `segment` 时是分段切换，为 `steps` 时是步骤指示。三条都停在三条以内。序号保持静字。没有登记门禁的 id 仍然不能选。界面走查不是过关必须交出的成片。
 
 ## 命令
 
@@ -133,14 +147,17 @@ npm run demo:promo
 npm run demo:promo:release
 npm run demo:intro
 npm run demo:intro:ident
+npm run demo:ui
+npm run demo:ui:segment
+npm run demo:ui:steps
 npm test
 npm run accept
 npx remotion studio
 ```
 
-`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。两条都还要能跑。第 2 周另有竖屏、方法卡、对照、问句、字幕预览，以及 `npm run cut`。`cut` 读取 `assets/examples/oral-timeline.json`，不附带人声。`npm run demo:onelongtake` 渲染一镜。`npm run demo:promo` 渲染功能点依次出场，`npm run demo:promo:release` 渲染发布节拍。`npm run demo:intro` 渲染冷开场，`npm run demo:intro:ident` 渲染短 ident。`npm run still` 把约定帧写到 `docs/gates/frames/`。二维帧仍对哈希，新帧只追加。一镜的帧对像素差，见 `references/acceptance.md`。
+`npm run demo` 渲染 `title-lock`。`npm run demo:lesson` 渲染没有人声的横屏课。两条都还要能跑。第 2 周另有竖屏、方法卡、对照、问句、字幕预览，以及 `npm run cut`。`cut` 读取 `assets/examples/oral-timeline.json`，不附带人声。`npm run demo:onelongtake` 渲染一镜。`npm run demo:promo` 渲染功能点依次出场，`npm run demo:promo:release` 渲染发布节拍。`npm run demo:intro` 渲染冷开场，`npm run demo:intro:ident` 渲染短 ident。`npm run demo:ui` 渲染浮层打开，`npm run demo:ui:segment` 渲染分段切换，`npm run demo:ui:steps` 渲染步骤指示。`npm run still` 把约定帧写到 `docs/gates/frames/`。二维帧仍对哈希，新帧只追加。一镜的帧对像素差，见 `references/acceptance.md`。
 
-检查通过只需要其中一种成片：动效用 `npm run demo`，口播硬切用 `npm run cut`。一镜是另选的 `npm run demo:onelongtake`。宣传节奏是另选的 `npm run demo:promo`。片头是另选的 `npm run demo:intro`。都不是代替另外那一种，也不要求同一条交付里把片头和另外一种一起交出。
+检查通过只需要其中一种成片：动效用 `npm run demo`，口播硬切用 `npm run cut`。一镜是另选的 `npm run demo:onelongtake`。宣传节奏是另选的 `npm run demo:promo`。片头是另选的 `npm run demo:intro`。界面走查是另选的 `npm run demo:ui`。都不是代替另外那一种，也不要求同一条交付里把片头或走查和另外一种一起交出。
 
 若只复制了本技能目录、旁边没有仓库：
 

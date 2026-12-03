@@ -31,8 +31,9 @@
 | `page-scroll` | 通过 | `docs/gates/page-scroll.md` | `src/templates/page-scroll/PageScroll.tsx`。命令 `npm run demo:scroll`。固定窗里一页单向滚动。不进一镜，也不进硬切时间线。不是口播课，也不是长卷相机 |
 | `scroll-camera` | 通过 | `docs/gates/scroll-camera.md` | `src/templates/scroll-camera/ScrollCamera.tsx`。命令 `npm run demo:scrollcam`。相机沿长卷单向走到三站。不进一镜，也不进硬切时间线。不是口播课，也不是固定窗 |
 | `DeviceFrame` | 通过 | `docs/gates/device-frame.md` | 组件 `src/components/DeviceFrame.tsx`。命令 `npm run demo:device` 只证明一个直角描边框能把已经站稳的浮层走查放进屏幕。不是成片模版，不进一镜，也不进硬切时间线 |
+| `RingPercent` | 通过 | `docs/gates/ring-percent.md` | 组件 `src/components/RingPercent.tsx`。命令 `npm run demo:ring` 只证明一道环能沿弧线填到有出处的百分数。不是成片模版，不进一镜，也不进硬切时间线 |
 
-没有登记在这张表里的 id，不能选。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp`、`PlanarCamera`、`IconStagger` 和 `DeviceFrame` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。要预备、跟随或过冲时，引用 `MotionPresets` 的 `preset`，不要另选一条成片，也不要改已有组件的默认路径。要一块淡的循环背景时，引用 `AmbientLoop`，不要另选一条成片，也不要改已有组件的默认路径。要计一个有出处的整数时，引用 `CountUp`，不要另选一条成片，也不要改已有画面的默认路径。没有出处的数字仍然不上屏。要在二维画幅上摇、俯仰并轻微推进时，引用 `PlanarCamera`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它当成一镜。要让一组通用图标按节拍弹出时，引用 `IconStagger`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成标志墙。要做页面滚动时，选 `page-scroll`。不要把它写成口播课、一镜或长卷相机，也不要在这一条里画设备框。要做长卷相机时，选 `scroll-camera`。不要把它写成固定窗、平面推摇、口播课或一镜，也不要在这一条里画设备框。要把已经站稳的浮层走查放进一个屏幕时，引用 `DeviceFrame`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成三维样机。
+没有登记在这张表里的 id，不能选。`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`CountUp`、`PlanarCamera`、`IconStagger`、`DeviceFrame` 和 `RingPercent` 登记的是组件能力，不是新的场景模版。出片仍选上面已有的成片 id。要逐字或乱码进入时，给已有的 `TypeLockup` 传 `reveal`，不要另选一条成片。要遮罩或图形擦除时，用 `MaskReveal` 的 `wipe`，不要另选一条成片，也不要改打字机。要预备、跟随或过冲时，引用 `MotionPresets` 的 `preset`，不要另选一条成片，也不要改已有组件的默认路径。要一块淡的循环背景时，引用 `AmbientLoop`，不要另选一条成片，也不要改已有组件的默认路径。要计一个有出处的整数时，引用 `CountUp`，不要另选一条成片，也不要改已有画面的默认路径。没有出处的数字仍然不上屏。要在二维画幅上摇、俯仰并轻微推进时，引用 `PlanarCamera`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它当成一镜。要让一组通用图标按节拍弹出时，引用 `IconStagger`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成标志墙。要做页面滚动时，选 `page-scroll`。不要把它写成口播课、一镜或长卷相机，也不要在这一条里画设备框。要做长卷相机时，选 `scroll-camera`。不要把它写成固定窗、平面推摇、口播课或一镜，也不要在这一条里画设备框。要把已经站稳的浮层走查放进一个屏幕时，引用 `DeviceFrame`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成三维样机。要让一道环沿弧线填到有出处的百分数时，引用 `RingPercent`，不要另选一条成片，也不要改已有画面的默认路径，也不要把它做成日历格或公式累加。没有出处的数字仍然不上屏。
 
 `oral-timeline` 的空示例仍然合法。可跑的硬切示例是 `assets/examples/oral-timeline.json`。人声要等用户自己的文件，并且把 clip 的 `props.attachMedia` 设为 true 才挂上。不要把空轨说成已经烧录完成。
 
@@ -65,3 +66,5 @@
 `scroll-camera` 的示例是 `assets/examples/scroll-camera.json`。只有一种长卷，运动是 `travel-settle`。节拍沿用 `stagger-beat` 的入场帧。相机沿长卷往前走，三站依次占满画幅，然后停住。它不调用 `PlanarCamera`，也不调用 `StaggerList`，也不改 `page-scroll` 或 `space-onelongtake`。它不是一镜，也不是口播课，也不是固定窗，也不要和一镜或硬切放进同一个合成。长卷相机是另选路径，不是过关必须交出的成片。不要在这一条里画设备框。
 
 `DeviceFrame` 的示例是 `assets/examples/device-frame.json`。只有一种直角描边。框本身不动，不新起运动词。屏里是已经站稳的浮层走查，运动仍是 `stagger-beat`。它不改 `ui-feature-walk`、`page-scroll` 或 `scroll-camera`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明这个框能把走查放进屏幕，不是过关必须交出的成片。不要做成圆角手持设备或三维样机。
+
+`RingPercent` 的示例是 `assets/examples/ring-percent.json`。只有一种弧，运动是 `ring-settle`。终点是本库底边留白占上下留白的份额，出处写在画面上。环心整数是这次填色的读数。它不改 `CountUp`、`data-compare` 或 `diagram-explain`。不调用时，那些默认路径不变。它不是成片模版，也不要和一镜或硬切放进同一个合成。演示命令只为证明这道环能填完并停住，不是过关必须交出的成片。不要做成日历格或公式累加。

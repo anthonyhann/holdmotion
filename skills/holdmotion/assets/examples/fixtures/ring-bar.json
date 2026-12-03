@@ -1,0 +1,9 @@
+{
+  "eyebrow": "RING",
+  "title": "底边成环",
+  "emphasis": "成环",
+  "gloss": "只计底边在上下留白里的份额",
+  "source": "出处：src/tokens.ts 的 safe",
+  "percent": 60,
+  "bar": true
+}

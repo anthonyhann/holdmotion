@@ -51,8 +51,9 @@
     "demo:device": "remotion render src/index.ts DeviceFrame out/device-frame.mp4 --gl=angle --props=skills/holdmotion/assets/examples/device-frame.json",
     "demo:ring": "remotion render src/index.ts RingPercent out/ring-percent.mp4 --gl=angle --props=skills/holdmotion/assets/examples/ring-percent.json",
     "demo:calendar": "remotion render src/index.ts CalendarGrid out/calendar-grid.mp4 --gl=angle --props=skills/holdmotion/assets/examples/calendar-grid.json",
+    "demo:formula": "remotion render src/index.ts FormulaStack out/formula-stack.mp4 --gl=angle --props=skills/holdmotion/assets/examples/formula-stack.json",
     "validate": "node --experimental-strip-types scripts/validate-examples.ts",
-    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/motion/ambient.test.ts src/motion/count.test.ts src/motion/planar.test.ts src/motion/icons.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts src/templates/diagram-explain/diagram.test.ts src/templates/page-scroll/scroll.test.ts src/templates/scroll-camera/camera.test.ts src/motion/device.test.ts src/motion/ring.test.ts src/motion/calendar.test.ts",
+    "test": "node --experimental-strip-types --test src/motion/blackOpen.test.ts src/motion/continuity.test.ts src/motion/stagger.test.ts src/motion/typewriter.test.ts src/motion/mask.test.ts src/motion/presets.test.ts src/motion/ambient.test.ts src/motion/count.test.ts src/motion/planar.test.ts src/motion/icons.test.ts src/templates/space-onelongtake/keys.test.ts src/templates/ui-feature-walk/walk.test.ts src/templates/diagram-explain/diagram.test.ts src/templates/page-scroll/scroll.test.ts src/templates/scroll-camera/camera.test.ts src/motion/device.test.ts src/motion/ring.test.ts src/motion/calendar.test.ts src/motion/formula.test.ts",
     "accept": "node --experimental-strip-types scripts/accept.ts",
     "typecheck": "tsc --noEmit"
   },

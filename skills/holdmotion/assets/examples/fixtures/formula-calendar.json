@@ -1,0 +1,13 @@
+{
+  "eyebrow": "SUM",
+  "title": "留白累加",
+  "emphasis": "累加",
+  "gloss": "只加上缘与下缘",
+  "source": "出处：src/tokens.ts 的 safe",
+  "result": "合计",
+  "terms": [
+    {"label": "上缘", "value": 96},
+    {"label": "下缘", "value": 144}
+  ],
+  "calendar": true
+}

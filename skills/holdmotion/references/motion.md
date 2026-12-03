@@ -217,6 +217,12 @@
 - 把 `date-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或环形百分数。
 - 把日历格做成产品日程、公式累加，或让一道环跟着日子转出来。
 - 为了演示去改 `RingPercent`、`CountUp` 或 `IconStagger` 已经停稳的画面。
+- 把 `FormulaStack` 和 `space-onelongtake` 放进同一个合成。
+- 把 `FormulaStack` 当成成片模版，或做成硬切卡片。
+- 没有出处仍把合计画上屏，或在句子、行名、出处里再写一个数字。
+- 把 `sum-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、环形百分数或日历格。
+- 把公式累加做成环形百分数、日历格，或一次单独的计数。
+- 为了演示去改 `CountUp`、`RingPercent` 或 `CalendarGrid` 已经停稳的画面。
 
 ## 数字递增
 
@@ -355,3 +361,23 @@
 标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。格子不位移，不涂锁黄。日子不横移，不淡入。不调用 `MotionPresets`。这一次落到 1 就停，不过冲。
 
 不把 `date-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数或环形百分数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 公式累加
+
+`FormulaStack` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop`、`CountUp`、`RingPercent`、`CalendarGrid`、`PlanarCamera`、`IconStagger` 或 `DeviceFrame`。不给那些组件加字段。也不改 `data-compare` 和 `diagram-explain` 的画面。演示合成只证明有出处的各项能逐个显现，合计停在各项之和上。
+
+节拍沿用已有的 `stagger-beat`。入场帧是 18、48。每项 12 帧。到位帧是 30、60。这一次不横移，也不调用 `IconStagger`。词汇总表未见与公式累加对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `sum-settle`：有出处的各项按节拍逐个显现，合计是已经显现的各项之和，然后停在全和上。显现和累加是同一次运动。横线从第 0 帧就在，整数是这次显现的读数，不是另一次计数。
+
+类型表把公式累加单独记账。这里只留一种实现。两项相加。不是环形百分数，也不是日历格，也不分成两条模版。
+
+实现在 `src/motion/formula.ts`，节拍仍读 `src/motion/stagger.ts`，画面在 `FormulaStack`。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧两项都还没写出来，合计空着。第 24 帧上缘是 84，下缘空着，合计是 84。第 30 帧上缘是 96，下缘空着，合计是 96。第 60 帧合计是 240。第 60 帧起到第 180 帧，合计是 240，后面的帧彼此相同。停稳长于 45 帧。后一项开始之前，前一项已经是终值。
+
+这两项是 `src/tokens.ts` 的 `safe.top` 和 `safe.bottom`。出处从第 0 帧就写在加法下面。合计是已经写上的整数之和，不另存一份。中途的整数是走到终值之前的读数，不是另一条统计。没有「出处」就不画这行加法。
+
+`CountUp` 是一次 48 帧的计数，还自带一行出处，窗口对不上，也不嵌进来。`RingPercent` 是一道弧。`CalendarGrid` 是日子的尺度。三份都不嵌进来。这不是把它们改成公式，也不叫 `count-settle`、`ring-settle` 或 `date-settle`。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。行不位移，不涂锁黄。整数不横移，不淡入。不调用 `MotionPresets`。这一次加到全和就停，不过冲。
+
+不把 `sum-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、环形百分数或日历格。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

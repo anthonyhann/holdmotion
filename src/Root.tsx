@@ -20,6 +20,7 @@ import {
   countUpDefaults,
   ringPercentDefaults,
   calendarGridDefaults,
+  formulaStackDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -49,6 +50,7 @@ import {
   countUpSchema,
   ringPercentSchema,
   calendarGridSchema,
+  formulaStackSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -82,6 +84,7 @@ import {
   COUNT_UP_FRAMES,
   RING_PERCENT_FRAMES,
   CALENDAR_GRID_FRAMES,
+  FORMULA_STACK_FRAMES,
   PLANAR_CAMERA_FRAMES,
   ICON_STAGGER_FRAMES,
   PAGE_SCROLL_FRAMES,
@@ -103,6 +106,7 @@ import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
 import {RingPercentPreview} from "./previews/RingPercentPreview";
 import {CalendarGridPreview} from "./previews/CalendarGridPreview";
+import {FormulaStackPreview} from "./previews/FormulaStackPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
 import {DeviceFramePreview} from "./previews/DeviceFramePreview";
@@ -324,6 +328,14 @@ export const RemotionRoot = () => {
         schema={calendarGridSchema}
         defaultProps={calendarGridDefaults}
         durationInFrames={CALENDAR_GRID_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="FormulaStack"
+        component={FormulaStackPreview}
+        schema={formulaStackSchema}
+        defaultProps={formulaStackDefaults}
+        durationInFrames={FORMULA_STACK_FRAMES}
         {...frame}
       />
       <Composition

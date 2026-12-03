@@ -16,6 +16,7 @@ import type {
   AmbientLoopContent,
   CountUpContent,
   RingPercentContent,
+  CalendarGridContent,
   PlanarCameraContent,
   IconStaggerContent,
   PageScrollProps,
@@ -300,6 +301,17 @@ export const ringPercentDefaults = {
   source: "出处：src/tokens.ts 的 safe",
   percent: 60,
 } satisfies RingPercentContent;
+
+export const calendarGridDefaults = {
+  eyebrow: "GRID",
+  title: "日期落格",
+  emphasis: "落格",
+  gloss: "只标文首已经写下的日子",
+  source: "出处：docs/gates 文首日期",
+  year: 2026,
+  month: 12,
+  days: [2, 3],
+} satisfies CalendarGridContent;
 
 export const planarCameraDefaults = {
   eyebrow: "PLANAR",

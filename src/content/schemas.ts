@@ -396,6 +396,61 @@ export const ringPercentSchema = z
 
 export type RingPercentContent = z.infer<typeof ringPercentSchema>;
 
+const noCalendarDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const calendarCopy = {
+  message: "calendar copy must not carry an unsourced digit",
+} as const;
+
+/**
+ * One sourced month grid. `days` are the only dates drawn in the cells.
+ * Every other string on screen is forbidden from carrying a second figure.
+ * A formula, a ring, an event list, or a fourth day is not this component.
+ */
+export const calendarGridSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noCalendarDigit, calendarCopy),
+    title: editorialFields.title.refine(noCalendarDigit, calendarCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noCalendarDigit, calendarCopy),
+    source: z.string().min(4).max(24),
+    year: z.number().int().min(1).max(9999),
+    month: z.number().int().min(1).max(12),
+    days: z.array(z.number().int().min(1).max(31)).min(1).max(3),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.source.includes("出处"), {
+    message: "source must put 出处 on screen",
+    path: ["source"],
+  })
+  .refine((value) => noCalendarDigit(value.source), {
+    message: "source must not carry another number",
+    path: ["source"],
+  })
+  .refine(
+    (value) => {
+      const length = new Date(Date.UTC(value.year, value.month, 0)).getUTCDate();
+      return value.days.every((day, index) => {
+        const previous = index === 0 ? 0 : value.days[index - 1];
+        return (
+          previous !== undefined &&
+          day > previous &&
+          day <= length
+        );
+      });
+    },
+    {
+      message: "days must be strictly increasing and inside the month",
+      path: ["days"],
+    },
+  );
+
+export type CalendarGridContent = z.infer<typeof calendarGridSchema>;
+
 const noPlanarDigit = (value: string) => !/[0-9０-９%％]/.test(value);
 
 const planarCopy = {

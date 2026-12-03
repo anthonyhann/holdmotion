@@ -25,6 +25,7 @@ import {
   ambientLoopDefaults,
   countUpDefaults,
   ringPercentDefaults,
+  calendarGridDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -52,6 +53,7 @@ import {
   ambientLoopSchema,
   countUpSchema,
   ringPercentSchema,
+  calendarGridSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -257,6 +259,11 @@ assertEqual(
   "ring-percent.json",
 );
 assertEqual(
+  readJson(path.join(examples, "calendar-grid.json")),
+  calendarGridDefaults,
+  "calendar-grid.json",
+);
+assertEqual(
   readJson(path.join(examples, "planar-camera.json")),
   planarCameraDefaults,
   "planar-camera.json",
@@ -436,6 +443,15 @@ if (
 ) {
   throw new Error("ring percent drifted from the safe insets");
 }
+if (
+  calendarGridDefaults.year !== 2026 ||
+  calendarGridDefaults.month !== 12 ||
+  calendarGridDefaults.days.length !== 2 ||
+  calendarGridDefaults.days[0] !== 2 ||
+  calendarGridDefaults.days[1] !== 3
+) {
+  throw new Error("calendar days drifted from the gate header dates");
+}
 
 const fixtures = path.join(examples, "fixtures");
 assertFail(
@@ -566,6 +582,35 @@ assertFail(
   ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-bar.json"))),
   "ring-bar",
 );
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-no-source.json"))),
+  "calendar-no-source",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-digit.json"))),
+  "calendar-digit",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-with-index.json"))),
+  "calendar-with-index",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-formula.json"))),
+  "calendar-formula",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-ring.json"))),
+  "calendar-ring",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-events.json"))),
+  "calendar-events",
+);
+assertFail(
+  calendarGridSchema.safeParse(readJson(path.join(fixtures, "calendar-four.json"))),
+  "calendar-four",
+);
+assertPass(calendarGridSchema.safeParse(calendarGridDefaults), "calendar grid defaults");
 assertFail(
   planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-with-index.json"))),
   "planar-with-index",

@@ -17,6 +17,7 @@ import {
   maskRevealDefaults,
   motionPresetsDefaults,
   ambientLoopDefaults,
+  diagramExplainDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -37,6 +38,7 @@ import {
   maskRevealSchema,
   motionPresetsSchema,
   ambientLoopSchema,
+  diagramExplainSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -61,6 +63,7 @@ import {
   MASK_REVEAL_FRAMES,
   MOTION_PRESETS_FRAMES,
   AMBIENT_LOOP_FRAMES,
+  DIAGRAM_EXPLAIN_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -74,6 +77,7 @@ import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
+import {DiagramExplain} from "./templates/diagram-explain/DiagramExplain";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
 import {MethodCards} from "./templates/method-cards/MethodCards";
@@ -256,6 +260,14 @@ export const RemotionRoot = () => {
         schema={ambientLoopSchema}
         defaultProps={ambientLoopDefaults}
         durationInFrames={AMBIENT_LOOP_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="diagram-explain"
+        component={DiagramExplain}
+        schema={diagramExplainSchema}
+        defaultProps={diagramExplainDefaults}
+        durationInFrames={DIAGRAM_EXPLAIN_FRAMES}
         {...frame}
       />
     </>

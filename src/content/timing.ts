@@ -53,3 +53,9 @@ export const MOTION_PRESETS_FRAMES = 180;
  * A later frame at another phase is not a hold.
  */
 export const AMBIENT_LOOP_FRAMES = 180;
+
+/**
+ * Diagram beats. Flow rests at frame 90, the matrix at frame 120, the Venn at frame 48.
+ * The tail through 180 is a hold.
+ */
+export const DIAGRAM_EXPLAIN_FRAMES = 180;

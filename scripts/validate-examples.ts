@@ -23,6 +23,9 @@ import {
   motionPresetsFollowDefaults,
   motionPresetsOvershootDefaults,
   ambientLoopDefaults,
+  diagramExplainDefaults,
+  diagramExplainMatrixDefaults,
+  diagramExplainVennDefaults,
   portraitExplainDefaults,
   promoSequenceDefaults,
   promoSequenceReleaseDefaults,
@@ -40,6 +43,7 @@ import {
   maskRevealSchema,
   motionPresetsSchema,
   ambientLoopSchema,
+  diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
   oralCutSchema,
@@ -228,6 +232,21 @@ assertEqual(
   ambientLoopDefaults,
   "ambient-loop.json",
 );
+assertEqual(
+  readJson(path.join(examples, "diagram-explain.json")),
+  diagramExplainDefaults,
+  "diagram-explain.json",
+);
+assertEqual(
+  readJson(path.join(examples, "diagram-explain-matrix.json")),
+  diagramExplainMatrixDefaults,
+  "diagram-explain-matrix.json",
+);
+assertEqual(
+  readJson(path.join(examples, "diagram-explain-venn.json")),
+  diagramExplainVennDefaults,
+  "diagram-explain-venn.json",
+);
 
 assertPass(titleLockSchema.safeParse(typeLockupDefaults), "type lockup defaults");
 assertPass(titleLockSchema.safeParse(titleLockDefaults), "title lock defaults");
@@ -301,6 +320,18 @@ assertPass(
   "motion presets overshoot defaults",
 );
 assertPass(ambientLoopSchema.safeParse(ambientLoopDefaults), "ambient loop defaults");
+assertPass(
+  diagramExplainSchema.safeParse(diagramExplainDefaults),
+  "diagram explain defaults",
+);
+assertPass(
+  diagramExplainSchema.safeParse(diagramExplainMatrixDefaults),
+  "diagram explain matrix defaults",
+);
+assertPass(
+  diagramExplainSchema.safeParse(diagramExplainVennDefaults),
+  "diagram explain venn defaults",
+);
 assertPass(timelineSchema.safeParse(oralTimelineDefaults), "oral timeline as timeline");
 
 if (cardEnd(oralTimelineDefaults.tracks.cards) !== ORAL_TIMELINE_FRAMES) {
@@ -405,6 +436,18 @@ assertFail(
 assertFail(
   ambientLoopSchema.safeParse(readJson(path.join(fixtures, "ambient-color.json"))),
   "ambient-color",
+);
+assertFail(
+  diagramExplainSchema.safeParse(readJson(path.join(fixtures, "diagram-bars.json"))),
+  "diagram-bars",
+);
+assertFail(
+  diagramExplainSchema.safeParse(readJson(path.join(fixtures, "diagram-four-steps.json"))),
+  "diagram-four-steps",
+);
+assertFail(
+  diagramExplainSchema.safeParse(readJson(path.join(fixtures, "diagram-digit.json"))),
+  "diagram-digit",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

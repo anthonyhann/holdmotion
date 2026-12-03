@@ -15,6 +15,7 @@ import type {
   MotionPresetsContent,
   AmbientLoopContent,
   CountUpContent,
+  RingPercentContent,
   PlanarCameraContent,
   IconStaggerContent,
   PageScrollProps,
@@ -290,6 +291,15 @@ export const countUpDefaults = {
   from: 15,
   to: 120,
 } satisfies CountUpContent;
+
+export const ringPercentDefaults = {
+  eyebrow: "RING",
+  title: "底边成环",
+  emphasis: "成环",
+  gloss: "只计底边在上下留白里的份额",
+  source: "出处：src/tokens.ts 的 safe",
+  percent: 60,
+} satisfies RingPercentContent;
 
 export const planarCameraDefaults = {
   eyebrow: "PLANAR",

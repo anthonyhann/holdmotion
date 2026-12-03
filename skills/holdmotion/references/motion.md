@@ -205,6 +205,12 @@
 - 在 `travel-settle` 之外再加一次 `lock-settle`，或让句子淡入、逐字显现。
 - 为了这一条抽出 `DeviceFrame`，或再开一种行走方向。
 - 为了演示去改 `page-scroll`、`PlanarCamera` 或 `space-onelongtake` 已经停稳的画面。
+- 把 `RingPercent` 和 `space-onelongtake` 放进同一个合成。
+- 把 `RingPercent` 当成成片模版，或做成硬切卡片。
+- 没有出处仍把百分数画上屏，或在句子、出处里再写一个数字。
+- 把 `ring-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。
+- 把环形百分数做成日历格、公式累加，或让一根条跟着百分数长出来。
+- 为了演示去改 `CountUp`、`data-compare` 或 `diagram-explain` 已经停稳的画面。
 
 ## 数字递增
 
@@ -303,3 +309,23 @@
 标题复用走查里的 `TypeLockup`，`motion` 为 false。不另做 `lock-settle`。不调用 `MotionPresets`。不调用 `AmbientLoop`。不调用 `PlanarCamera`。
 
 不把外框叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇、图标弹出、页面滚动或长卷相机。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 环形百分数
+
+`RingPercent` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop`、`CountUp`、`PlanarCamera`、`IconStagger` 或 `DeviceFrame`。不给那些组件加字段。也不改 `data-compare` 和 `diagram-explain` 的画面。演示合成只证明一道环能沿弧线填到一个有出处的百分数，然后停住。
+
+词汇总表未见与环形百分数对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `ring-settle`：一道环沿弧线填到写明的百分数，然后停在那里。填和停是同一次运动。环心的整数是这次填色的读数，不是另一次计数。
+
+类型表把环形百分数单独记账。这里只留一种实现。顺时针一道弧，不是日历格，也不是公式累加，也不分成两条模版。
+
+实现在 `src/motion/ring.ts`，画面在 `RingPercent`。读数复用 `src/motion/count.ts` 的 `countAt`，所以打开的帧数和计数一样，是 48 帧。用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧是 0，底轨在，银弧还没画。第 12 帧是 35，弧是整圆的 35%。第 48 帧是终点 60，弧是整圆的 60%。第 48 帧起到第 180 帧，整数是终点，后面的帧彼此相同。停稳长于 45 帧。
+
+这个终点是 `src/tokens.ts` 里底边留白占上下留白的份额。出处从第 0 帧就写在环下面。中途的整数是 0 和终点之间的读数，不是另一条统计。句子里不再写第二个数字。没有「出处」就不画这个环。
+
+`CountUp` 那一行是标签加出处，放不进环心，所以环心只画读数和百分号。这不是把 `CountUp` 改成环，也不叫 `count-settle`。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。环不位移，不缩放，不涂锁黄。整数不位移。不调用 `MotionPresets`。这一次填到终点就停，不过冲。
+
+不把 `ring-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

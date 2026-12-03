@@ -24,6 +24,7 @@ import {
   motionPresetsOvershootDefaults,
   ambientLoopDefaults,
   countUpDefaults,
+  ringPercentDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -50,6 +51,7 @@ import {
   motionPresetsSchema,
   ambientLoopSchema,
   countUpSchema,
+  ringPercentSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -250,6 +252,11 @@ assertEqual(
   "count-up.json",
 );
 assertEqual(
+  readJson(path.join(examples, "ring-percent.json")),
+  ringPercentDefaults,
+  "ring-percent.json",
+);
+assertEqual(
   readJson(path.join(examples, "planar-camera.json")),
   planarCameraDefaults,
   "planar-camera.json",
@@ -363,6 +370,7 @@ assertPass(
 );
 assertPass(ambientLoopSchema.safeParse(ambientLoopDefaults), "ambient loop defaults");
 assertPass(countUpSchema.safeParse(countUpDefaults), "count up defaults");
+assertPass(ringPercentSchema.safeParse(ringPercentDefaults), "ring percent defaults");
 assertPass(
   planarCameraSchema.safeParse(planarCameraDefaults),
   "planar camera defaults",
@@ -420,6 +428,13 @@ if (
   countUpDefaults.to !== tokens.type.hero
 ) {
   throw new Error("count-up endpoints drifted from the type ramp");
+}
+const insetTotal = tokens.safe.top + tokens.safe.bottom;
+if (
+  (tokens.safe.bottom * 100) % insetTotal !== 0 ||
+  ringPercentDefaults.percent !== (tokens.safe.bottom * 100) / insetTotal
+) {
+  throw new Error("ring percent drifted from the safe insets");
 }
 
 const fixtures = path.join(examples, "fixtures");
@@ -526,6 +541,30 @@ assertFail(
 assertFail(
   countUpSchema.safeParse(readJson(path.join(fixtures, "count-ring.json"))),
   "count-ring",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-no-source.json"))),
+  "ring-no-source",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-digit.json"))),
+  "ring-digit",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-with-index.json"))),
+  "ring-with-index",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-calendar.json"))),
+  "ring-calendar",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-formula.json"))),
+  "ring-formula",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-bar.json"))),
+  "ring-bar",
 );
 assertFail(
   planarCameraSchema.safeParse(readJson(path.join(fixtures, "planar-with-index.json"))),

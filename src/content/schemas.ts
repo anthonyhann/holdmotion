@@ -360,6 +360,42 @@ export const countUpSchema = z
 
 export type CountUpContent = z.infer<typeof countUpSchema>;
 
+const noRingDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const ringCopy = {
+  message: "ring copy must not carry an unsourced digit",
+} as const;
+
+/**
+ * One sourced ring. The arc fills to `percent`.
+ * Every other string on screen is forbidden from carrying a second figure.
+ * A calendar, a formula, a bar, or a second percent is not this component.
+ */
+export const ringPercentSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noRingDigit, ringCopy),
+    title: editorialFields.title.refine(noRingDigit, ringCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noRingDigit, ringCopy),
+    source: z.string().min(4).max(40),
+    percent: z.number().int().min(1).max(100),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.source.includes("出处"), {
+    message: "source must put 出处 on screen",
+    path: ["source"],
+  })
+  .refine((value) => noRingDigit(value.source), {
+    message: "source must not carry another number",
+    path: ["source"],
+  });
+
+export type RingPercentContent = z.infer<typeof ringPercentSchema>;
+
 const noPlanarDigit = (value: string) => !/[0-9０-９%％]/.test(value);
 
 const planarCopy = {

@@ -18,6 +18,7 @@ import {
   motionPresetsDefaults,
   ambientLoopDefaults,
   countUpDefaults,
+  ringPercentDefaults,
   planarCameraDefaults,
   iconStaggerDefaults,
   pageScrollDefaults,
@@ -45,6 +46,7 @@ import {
   motionPresetsSchema,
   ambientLoopSchema,
   countUpSchema,
+  ringPercentSchema,
   planarCameraSchema,
   iconStaggerSchema,
   pageScrollSchema,
@@ -76,6 +78,7 @@ import {
   MOTION_PRESETS_FRAMES,
   AMBIENT_LOOP_FRAMES,
   COUNT_UP_FRAMES,
+  RING_PERCENT_FRAMES,
   PLANAR_CAMERA_FRAMES,
   ICON_STAGGER_FRAMES,
   PAGE_SCROLL_FRAMES,
@@ -95,6 +98,7 @@ import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {MotionPresetsPreview} from "./previews/MotionPresetsPreview";
 import {AmbientLoopPreview} from "./previews/AmbientLoopPreview";
 import {CountUpPreview} from "./previews/CountUpPreview";
+import {RingPercentPreview} from "./previews/RingPercentPreview";
 import {PlanarCameraPreview} from "./previews/PlanarCameraPreview";
 import {IconStaggerPreview} from "./previews/IconStaggerPreview";
 import {DeviceFramePreview} from "./previews/DeviceFramePreview";
@@ -300,6 +304,14 @@ export const RemotionRoot = () => {
         schema={countUpSchema}
         defaultProps={countUpDefaults}
         durationInFrames={COUNT_UP_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="RingPercent"
+        component={RingPercentPreview}
+        schema={ringPercentSchema}
+        defaultProps={ringPercentDefaults}
+        durationInFrames={RING_PERCENT_FRAMES}
         {...frame}
       />
       <Composition

@@ -135,6 +135,20 @@
 
 不把 `phase-drift` 叠进默认的 `lock-settle`、打字机、遮罩或运动预设。不调用时，那些默认路径不变。
 
+## 示意图解
+
+`diagram-explain` 不硬切，也不运镜，也不和一镜放在同一个合成里。标题从第 0 帧就停在最终位置。不画两列对照条。没有出处的数字不上这张图。有出处的字号对照仍是 `data-compare`。
+
+`diagram` 为 `flow` 或 `matrix` 时，主运动只有 `stagger-beat`，时钟仍是 `src/motion/stagger.ts`。`flow` 是三个框。序号从第 0 帧就在，是静字。句子在自己的入场帧才出现，然后沿水平方向锁进框里。连线用下一拍的 `beatMark`，长到框与框之间的距离，然后停。入场帧是 18、48、78。到位帧是 30、60、90。第 90 帧起到第 180 帧，位移是 0，线长是终值。
+
+`matrix` 是一张 2×2。轴从第 0 帧就在，是静字。四格按阅读顺序锁进句子。第四格用同一套节拍的下一拍，因为四格不是第四条清单。`StaggerList` 仍最多三句，这张图不调用它。第四格入场帧 108，到位帧 120。第 120 帧起到第 180 帧，位移是 0。停稳长于 45 帧。
+
+`venn` 的主运动用词汇里已有的 `venn-overlap-reveal`。仓库在这条之前没有这个词。类型表只写了这个名字。没有读到这个词的更长释义，这里不补。两个圆从第 0 帧就在，刻线，不位移。重叠处的可见宽度读 `src/motion/mask.ts` 的 `revealedWidth`。这是同一次揭开，不是在 `MaskReveal` 上再加一次位移，也不改那个组件。第 48 帧揭开。第 48 帧起到第 180 帧，宽度是终值。停稳长于 45 帧。
+
+不上移，不淡入。没有 `lock-settle`。圆不是球体，没有渐变，也没有高光。
+
+这一幕不抽 `CountUp`、`PlanarCamera` 或 `IconStagger`。没有统计数字要计。画面不推不摇。没有一组图标。也不抽 `TypewriterLine`、`MotionPresets` 或 `AmbientLoop`。句子不是逐字显现。这里没有预备、跟随或循环背景。
+
 禁止：
 
 - 每一行都上移再淡入。
@@ -156,3 +170,8 @@
 - 把 `phase-drift` 叠进默认的 `lock-settle`、打字机、遮罩或运动预设。
 - 把循环背景的两个不同相位当成停稳帧，要求它们相同。
 - 给 `AmbientLoop` 再开一条色场循环。
+- 把 `diagram-explain` 和 `space-onelongtake` 放进同一个合成。
+- 把 `diagram-explain` 画成两列对照条，或放上没有出处的统计数字。
+- 在 `stagger-beat` 或 `venn-overlap-reveal` 之外再加一次 `lock-settle`，或让图淡入、上移。
+- 把维恩画成球体、渐变或高光。
+- 为了这张图抽出 `CountUp`、`PlanarCamera` 或 `IconStagger`。

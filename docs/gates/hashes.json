@@ -107,5 +107,20 @@
   "AmbientLoop-f60": "c6bd89832caaa0878c56f1029a4bbe6cebe0e8ab0c3a637a848685cd4b29dfc0",
   "AmbientLoop-f90": "af44358ec6ee25878222b036448a05eb3a2ab18a28c1e14d25230e4c00c4bdd6",
   "AmbientLoop-f120": "21596658de056cd30f1fb0e819ce639f8621f66a56844e1b7ae385b93bddfecf",
-  "AmbientLoop-f150": "c6bd89832caaa0878c56f1029a4bbe6cebe0e8ab0c3a637a848685cd4b29dfc0"
+  "AmbientLoop-f150": "c6bd89832caaa0878c56f1029a4bbe6cebe0e8ab0c3a637a848685cd4b29dfc0",
+  "diagram-explain-f0": "b3dd9d656286fbe56f4f7d69c18959c5acc68f000ee8620f8cc8add853941ff7",
+  "diagram-explain-f30": "8a75a8157fe9f9dead7f31821292db5a8c762eed37d2b7e6094097ac92e031b9",
+  "diagram-explain-f60": "d9e034dfec81c9e7cda6f3576827491a005a661d1ee44f1d6d8ccee5a91923e2",
+  "diagram-explain-f90": "be22e38a8ec691e5046bd8c4026a7eca76e16634c6dca5190e2c170ebe81ef21",
+  "diagram-explain-f150": "be22e38a8ec691e5046bd8c4026a7eca76e16634c6dca5190e2c170ebe81ef21",
+  "diagram-explain-matrix-f0": "9e01c93c7d194ddf83339511656d60dc3f9f76ecd662c284af5daeb5fbe3324a",
+  "diagram-explain-matrix-f30": "460310726824ba4c1d6b3610035f6482452eb4c5d4c9b54ae688294f69b05f91",
+  "diagram-explain-matrix-f60": "5dd8fa830dc018ab1b66b6859da83dfe2b6f3ce2ff3e83463641cecc64a56556",
+  "diagram-explain-matrix-f90": "1f07da2d916f7bc4771599215ef471bb1772c29332d65ad2dc223317c3db4f8a",
+  "diagram-explain-matrix-f120": "1945388127f229ccf38f9dfa369ec0118a665191dbd4ec95541090a075c1aa94",
+  "diagram-explain-matrix-f150": "1945388127f229ccf38f9dfa369ec0118a665191dbd4ec95541090a075c1aa94",
+  "diagram-explain-venn-f0": "91dac970284a1e973e5d69ba89b166c83b9c367adc9d9c81d0f087b36399ed0b",
+  "diagram-explain-venn-f8": "7eeaaa756bcbb1eb221685afd280f6ef2934c1480f437e79ecfab39a152c3f63",
+  "diagram-explain-venn-f48": "e30af2b06dd64c9103c61c3ee1a5a78528e0af7478df442c18337142df9d1be7",
+  "diagram-explain-venn-f150": "e30af2b06dd64c9103c61c3ee1a5a78528e0af7478df442c18337142df9d1be7"
 }

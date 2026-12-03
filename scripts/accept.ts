@@ -24,6 +24,7 @@ const unit = spawnSync(
     "src/motion/ambient.test.ts",
     "src/templates/space-onelongtake/keys.test.ts",
     "src/templates/ui-feature-walk/walk.test.ts",
+    "src/templates/diagram-explain/diagram.test.ts",
   ],
   {cwd: root, stdio: "inherit"},
 );

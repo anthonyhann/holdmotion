@@ -14,6 +14,7 @@ import type {
   MaskRevealContent,
   MotionPresetsContent,
   AmbientLoopContent,
+  DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -223,6 +224,49 @@ export const motionPresetsOvershootDefaults = {
   emphasis: "越过",
   preset: "overshoot",
 } satisfies MotionPresetsContent;
+
+const diagramGroups = {
+  steps: ["先写句子", "再排位置", "停稳再读"],
+  cols: ["上屏", "稿外"],
+  rows: ["有出处", "无出处"],
+  cells: ["写上来源", "先留稿里", "这一格空", "删掉数字"],
+  left: "动效",
+  right: "口播",
+  overlap: "可再改",
+} satisfies Pick<
+  DiagramExplainProps,
+  "steps" | "cols" | "rows" | "cells" | "left" | "right" | "overlap"
+>;
+
+export const diagramExplainDefaults = {
+  eyebrow: "FLOW",
+  index: "06",
+  title: "先后三步",
+  emphasis: "先后",
+  gloss: "只留要按序走完的三步",
+  diagram: "flow",
+  ...diagramGroups,
+} satisfies DiagramExplainProps;
+
+export const diagramExplainMatrixDefaults = {
+  eyebrow: "MATRIX",
+  index: "06",
+  title: "出处四格",
+  emphasis: "四格",
+  gloss: "只留要分清出处的四格",
+  diagram: "matrix",
+  ...diagramGroups,
+} satisfies DiagramExplainProps;
+
+export const diagramExplainVennDefaults = {
+  eyebrow: "VENN",
+  index: "06",
+  title: "重叠一块",
+  emphasis: "重叠",
+  gloss: "只留两边都要守的那一块",
+  diagram: "venn",
+  ...diagramGroups,
+} satisfies DiagramExplainProps;
 
 export const ambientLoopDefaults = {
   eyebrow: "DRIFT",

@@ -96,8 +96,17 @@ npm run accept
 | `AmbientLoop` | 0 与 90 | 相同。周期接头，相位 0 |
 | `AmbientLoop` | 30 与 120 | 相同。下一周期的相位 1/3 |
 | `AmbientLoop` | 60 与 150 | 相同。下一周期的相位 2/3 |
+| `diagram-explain` | 0 与 30 | 不同。第一步已经锁进框 |
+| `diagram-explain` | 30 与 60、60 与 90 | 不同。后面的步骤和连线入场 |
+| `diagram-explain` | 90 与 150 | 相同。已经停住 |
+| `diagram-explain` 矩阵 | 0 与 30、30 与 60、60 与 90、90 与 120 | 不同。四格按阅读顺序锁进 |
+| `diagram-explain` 矩阵 | 120 与 150 | 相同。已经停住 |
+| `diagram-explain` 维恩 | 0 与 8 | 不同。重叠处开始揭开 |
+| `diagram-explain` 维恩 | 8 与 48 | 不同。重叠处已经揭开 |
+| `diagram-explain` 维恩 | 48 与 150 | 相同。已经停住 |
+| 流程、矩阵、维恩 | 0 与 0，150 与 150 | 不同。三张图不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets` 和 `AmbientLoop` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop` 和 `diagram-explain` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

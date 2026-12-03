@@ -264,6 +264,60 @@ export const ambientLoopSchema = z
 
 export type AmbientLoopContent = z.infer<typeof ambientLoopSchema>;
 
+const diagramLabel = z
+  .string()
+  .min(1)
+  .max(8)
+  .refine((value) => !/[0-9０-９]/.test(value), {
+    message: "diagram copy must not carry an unsourced digit",
+  });
+
+export const diagramKindSchema = z.enum(["flow", "matrix", "venn"]);
+
+export type DiagramKind = z.infer<typeof diagramKindSchema>;
+
+/**
+ * One shape for all three diagrams.
+ * Remotion merges input props onto defaultProps, so a key that exists only on
+ * one variant would survive into the others. The picture reads `diagram` and
+ * ignores the groups that variant does not draw.
+ */
+export const diagramExplainSchema = z
+  .object({
+    ...indexedEditorial,
+    diagram: diagramKindSchema,
+    steps: z.tuple([diagramLabel, diagramLabel, diagramLabel]),
+    cols: z.tuple([diagramLabel, diagramLabel]),
+    rows: z.tuple([diagramLabel, diagramLabel]),
+    cells: z.tuple([diagramLabel, diagramLabel, diagramLabel, diagramLabel]),
+    left: diagramLabel,
+    right: diagramLabel,
+    overlap: diagramLabel,
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!emphasisOnce(value.title, value.emphasis)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["emphasis"],
+        message: "emphasis must appear once and must be shorter than the title",
+      });
+    }
+    if (
+      /[0-9０-９]/.test(value.title) ||
+      /[0-9０-９]/.test(value.gloss) ||
+      /[0-9０-９]/.test(value.eyebrow)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["title"],
+        message: "diagram copy must not carry an unsourced digit",
+      });
+    }
+  });
+
+export type DiagramExplainProps = z.infer<typeof diagramExplainSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

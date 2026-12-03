@@ -205,6 +205,12 @@
 - 在 `travel-settle` 之外再加一次 `lock-settle`，或让句子淡入、逐字显现。
 - 为了这一条抽出 `DeviceFrame`，或再开一种行走方向。
 - 为了演示去改 `page-scroll`、`PlanarCamera` 或 `space-onelongtake` 已经停稳的画面。
+- 把 `RingPercent` 和 `space-onelongtake` 放进同一个合成。
+- 把 `RingPercent` 当成成片模版，或做成硬切卡片。
+- 没有出处仍把百分数画上屏，或在句子、标签、出处里再写一个数字。
+- 把 `arc-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。
+- 把环形百分数做成日历格、公式累加，或让一根条跟着百分数长出来。
+- 为了演示去改 `CountUp`、`DeviceFrame` 或已经停稳的画面。
 
 ## 数字递增
 
@@ -214,7 +220,7 @@
 
 - `count-settle`：一个整数从起点计到终点，然后停在终点。计和停是同一次运动。
 
-类型表只留一条实现。这里是整数递增，不是环形百分数，也不分成两条模版。
+类型表只留一条实现。这里是整数递增，不是环形百分数，也不分成两条模版。环形百分数是后面的 `RingPercent`，不在这一条里。
 
 实现在 `src/motion/count.ts`，画面在 `CountUp`。打开 48 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧是起点 15。第 12 帧是 76。第 48 帧是终点 120。第 48 帧起到第 180 帧，整数是终点，后面的帧彼此相同。停稳长于 45 帧。
 
@@ -303,3 +309,21 @@
 标题复用走查里的 `TypeLockup`，`motion` 为 false。不另做 `lock-settle`。不调用 `MotionPresets`。不调用 `AmbientLoop`。不调用 `PlanarCamera`。
 
 不把外框叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景、计数、平面推摇、图标弹出、页面滚动或长卷相机。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。
+
+## 环形百分数
+
+`RingPercent` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypeLockup`、`TypewriterLine`、`MaskReveal`、`StaggerList`、`MotionPresets`、`AmbientLoop`、`CountUp`、`PlanarCamera`、`IconStagger` 或 `DeviceFrame`。不给那些组件加字段。也不改 `promo-sequence`、`intro-open`、`ui-feature-walk`、`diagram-explain`、`data-compare`、`page-scroll`、`scroll-camera` 或 `space-onelongtake` 的画面。演示合成只证明一个有出处的百分数能从空环走到终点，然后停住。`CountUp` 仍是整数计数。这里不把那个整数改成环。
+
+词汇总表未见与环形百分数对等的专用词。未读到那张词表的逐条释义。这里新起一个名字，写在本仓文档里：
+
+- `arc-settle`：一截弧从空环走到有出处的百分数，然后停在那里。弧和环心里的百分数是同一次运动。
+
+类型表只留一条实现。这里是从空环走到一个百分数。不另做一根条，也不分成日历格或公式累加。
+
+实现在 `src/motion/ring.ts`，画面在 `RingPercent`。打开 48 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 0 帧是 0%。第 12 帧是 46%。第 48 帧是终点 80%。第 48 帧起到第 180 帧，百分数是终点，后面的帧彼此相同。停稳长于 45 帧。
+
+这个终点是计数时钟 48 帧占安全区证明 60 帧的份额。出处从第 0 帧就写在画面上。中途的百分数是 0 和 80 之间的同一次弧，不是另一条统计。句子里不再写第二个数字。没有「出处」就不画这个数。
+
+标题复用 `TypeLockup`，`motion` 为 false。标题不位移，不淡入。环不位移，不缩放，不涂锁黄。弧从正上方按顺时针走，线端是平的。轨道从第 0 帧就在。环心的位数预留成终点的那一格。
+
+不把 `arc-settle` 叠进默认的 `lock-settle`、打字机、遮罩、运动预设、循环背景或计数。不调用时，那些默认路径不变。不用 `useFrame()`，也不进 `@react-three`。

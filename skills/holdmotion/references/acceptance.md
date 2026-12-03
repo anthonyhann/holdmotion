@@ -131,8 +131,11 @@ npm run accept
 | `DeviceFrame` | 30 与 60 | 不同。第二条已经锁进 |
 | `DeviceFrame` | 60 与 90 | 不同。第三条已经锁进 |
 | `DeviceFrame` | 90 与 150 | 相同。已经停住 |
+| `RingPercent` | 0 与 12 | 不同。百分数已经离开空环 |
+| `RingPercent` | 12 与 48 | 不同。百分数已经走到终点 |
+| `RingPercent` | 48 与 150 | 相同。已经停住 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger`、`page-scroll`、`scroll-camera` 和 `DeviceFrame` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`IconStagger` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`page-scroll` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`scroll-camera` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`DeviceFrame` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。框本身从第 0 帧起就不再动。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine`、`MaskReveal`、`MotionPresets`、`AmbientLoop`、`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger`、`page-scroll`、`scroll-camera`、`DeviceFrame` 和 `RingPercent` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。`AmbientLoop` 按周期相位取帧。同一相位跨周期必须相同。不同相位必须不同，不能写成停稳。`CountUp` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`PlanarCamera` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。`IconStagger` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`page-scroll` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`scroll-camera` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。`DeviceFrame` 在第 90 帧停住，第 90 帧和第 150 帧必须相同。框本身从第 0 帧起就不再动。`RingPercent` 在第 48 帧停住，第 48 帧和第 150 帧必须相同。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

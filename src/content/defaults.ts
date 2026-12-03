@@ -15,6 +15,7 @@ import type {
   MotionPresetsContent,
   AmbientLoopContent,
   CountUpContent,
+  RingPercentContent,
   PlanarCameraContent,
   IconStaggerContent,
   PageScrollProps,
@@ -290,6 +291,16 @@ export const countUpDefaults = {
   from: 15,
   to: 120,
 } satisfies CountUpContent;
+
+export const ringPercentDefaults = {
+  eyebrow: "RING",
+  title: "环上走到",
+  emphasis: "走到",
+  gloss: "只计时钟占证明的份额",
+  label: "份额",
+  source: "出处：count.ts 与 timing.ts",
+  to: 80,
+} satisfies RingPercentContent;
 
 export const planarCameraDefaults = {
   eyebrow: "PLANAR",

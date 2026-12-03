@@ -36,6 +36,8 @@
 
 数字递增 `CountUp` 是另一条组件能力：一个有出处的整数按 `count-settle` 从起点计到终点，然后停住。它供别的模版引用，本身不成片。不引用时，已有画面的默认路径不变。不要把它和一镜放进同一个合成。没有出处的数字仍然不上屏。环形百分数不在这一条里。
 
+环形百分数 `RingPercent` 是另一条组件能力：一个有出处的百分数按 `arc-settle` 从空环走到终点，然后停住。它供别的模版引用，本身不成片。不引用时，已有画面的默认路径不变。不要把它和一镜放进同一个合成。没有出处的数字仍然不上屏。它不是 `CountUp`，也不是日历格或公式累加。
+
 平面推摇 `PlanarCamera` 是另一条组件能力：一块二维画幅按 `planar-settle` 摇、俯仰并轻微推进，然后停住。它供别的模版引用，本身不成片。不引用时，已有画面的默认路径不变。不要把它和一镜放进同一个合成。它不是三维场景，也不代替 `space-onelongtake`。
 
 图标交错 `IconStagger` 是另一条组件能力：三枚通用图标按 `pop-settle` 依次弹出，然后停住。节拍沿用 `stagger-beat`。它供别的模版引用，本身不成片。不引用时，已有画面的默认路径不变。不要把它和一镜放进同一个合成。它不是标志墙。只做出动效或口播其中一种，仍然算通过。
@@ -102,8 +104,9 @@
 | `page-scroll` | 页面滚动。固定窗里一页单向滚过，三句要点依次进窗，然后停住。不是口播课，也不是长卷相机 |
 | `scroll-camera` | 长卷相机。相机沿一条长卷只往一个方向走到三站，然后停住。不是固定窗，也不是一镜 |
 | `DeviceFrame` | 设备框。直角等宽的平面描边，屏里放已经站稳的浮层走查。不是成片模版 |
+| `RingPercent` | 环形百分数。有出处的百分数从空环走到终点，然后停住。不是成片模版 |
 
-能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。打字机行的设计计划在 `docs/taste-TypewriterLine.md`。遮罩显现的设计计划在 `docs/taste-MaskReveal.md`。运动预设的设计计划在 `docs/taste-MotionPresets.md`。背景循环的设计计划在 `docs/taste-AmbientLoop.md`。示意图解的设计计划在 `docs/taste-diagram-explain.md`。数字递增的设计计划在 `docs/taste-CountUp.md`。平面推摇的设计计划在 `docs/taste-PlanarCamera.md`。图标交错的设计计划在 `docs/taste-IconStagger.md`。页面滚动的设计计划在 `docs/taste-page-scroll.md`。长卷相机的设计计划在 `docs/taste-scroll-camera.md`。设备框的设计计划在 `docs/taste-device-frame.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
+能力面对照在 `docs/capability-map.md`。宣传节奏的设计计划在 `docs/taste-v1.1.md`。片头的设计计划在 `docs/taste-intro-open.md`。界面走查的设计计划在 `docs/taste-ui-feature-walk.md`。打字机行的设计计划在 `docs/taste-TypewriterLine.md`。遮罩显现的设计计划在 `docs/taste-MaskReveal.md`。运动预设的设计计划在 `docs/taste-MotionPresets.md`。背景循环的设计计划在 `docs/taste-AmbientLoop.md`。示意图解的设计计划在 `docs/taste-diagram-explain.md`。数字递增的设计计划在 `docs/taste-CountUp.md`。平面推摇的设计计划在 `docs/taste-PlanarCamera.md`。图标交错的设计计划在 `docs/taste-IconStagger.md`。页面滚动的设计计划在 `docs/taste-page-scroll.md`。长卷相机的设计计划在 `docs/taste-scroll-camera.md`。设备框的设计计划在 `docs/taste-device-frame.md`。环形百分数的设计计划在 `docs/taste-RingPercent.md`。第 3 周的一镜计划仍在 `docs/taste-week3.md`。
 
 ## 环境
 
@@ -232,7 +235,13 @@ npm run demo:scrollcam
 npm run demo:device
 ```
 
-`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。`npm run demo:typewriter` 写出 `out/typewriter.mp4`。`npm run demo:typewriter:scramble` 写出 `out/typewriter-scramble.mp4`。`npm run demo:mask` 写出 `out/mask-reveal.mp4`。`npm run demo:mask:shape` 写出 `out/mask-shape.mp4`。`npm run demo:presets` 写出 `out/presets.mp4`。`npm run demo:presets:follow` 写出 `out/presets-follow.mp4`。`npm run demo:presets:overshoot` 写出 `out/presets-overshoot.mp4`。`npm run demo:ambient` 写出 `out/ambient-loop.mp4`。`npm run demo:diagram` 写出 `out/diagram-explain.mp4`。`npm run demo:diagram:matrix` 写出 `out/diagram-explain-matrix.mp4`。`npm run demo:diagram:venn` 写出 `out/diagram-explain-venn.mp4`。`npm run demo:countup` 写出 `out/count-up.mp4`。`npm run demo:planar` 写出 `out/planar-camera.mp4`。`npm run demo:icons` 写出 `out/icon-stagger.mp4`。`npm run demo:scroll` 写出 `out/page-scroll.mp4`。`npm run demo:scrollcam` 写出 `out/scroll-camera.mp4`。`npm run demo:device` 写出 `out/device-frame.mp4`。第 1 到第 3 周的命令仍可跑。
+后置的环形百分数。这是组件演示，不是一条新的成片：
+
+```bash
+npm run demo:ring
+```
+
+`npm run cut` 按 `skills/holdmotion/assets/examples/oral-timeline.json` 渲染硬切，不附带人声。`npm run demo:onelongtake` 渲染一镜，写出 `out/space-onelongtake.mp4`。`npm run demo:promo` 写出 `out/promo-sequence.mp4`。`npm run demo:promo:release` 写出 `out/promo-sequence-release.mp4`。`npm run demo:intro` 写出 `out/intro-open.mp4`。`npm run demo:intro:ident` 写出 `out/intro-open-ident.mp4`。`npm run demo:ui` 写出 `out/ui-feature-walk.mp4`。`npm run demo:ui:segment` 写出 `out/ui-feature-walk-segment.mp4`。`npm run demo:ui:steps` 写出 `out/ui-feature-walk-steps.mp4`。`npm run demo:typewriter` 写出 `out/typewriter.mp4`。`npm run demo:typewriter:scramble` 写出 `out/typewriter-scramble.mp4`。`npm run demo:mask` 写出 `out/mask-reveal.mp4`。`npm run demo:mask:shape` 写出 `out/mask-shape.mp4`。`npm run demo:presets` 写出 `out/presets.mp4`。`npm run demo:presets:follow` 写出 `out/presets-follow.mp4`。`npm run demo:presets:overshoot` 写出 `out/presets-overshoot.mp4`。`npm run demo:ambient` 写出 `out/ambient-loop.mp4`。`npm run demo:diagram` 写出 `out/diagram-explain.mp4`。`npm run demo:diagram:matrix` 写出 `out/diagram-explain-matrix.mp4`。`npm run demo:diagram:venn` 写出 `out/diagram-explain-venn.mp4`。`npm run demo:countup` 写出 `out/count-up.mp4`。`npm run demo:planar` 写出 `out/planar-camera.mp4`。`npm run demo:icons` 写出 `out/icon-stagger.mp4`。`npm run demo:scroll` 写出 `out/page-scroll.mp4`。`npm run demo:scrollcam` 写出 `out/scroll-camera.mp4`。`npm run demo:device` 写出 `out/device-frame.mp4`。`npm run demo:ring` 写出 `out/ring-percent.mp4`。第 1 到第 3 周的命令仍可跑。
 
 单帧：
 

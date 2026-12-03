@@ -22,4 +22,4 @@ v1.1 已通过的 id：`StaggerList`、`promo-sequence`、`intro-open`、`ui-fea
 
 v1.2 已通过的 id：`diagram-explain`、`CountUp`、`PlanarCamera`、`IconStagger`。`CountUp`、`PlanarCamera` 和 `IconStagger` 是组件能力，不是场景模版。新的二维帧只追加进 `hashes.json`。第 1、2 周已有的哈希不改。v1.1 已追加的哈希也不改。`diagram-explain`、`CountUp` 和 `PlanarCamera` 已追加的哈希也不改。像素差阈值也不改。
 
-后置已通过的 id：`page-scroll`、`scroll-camera`、`DeviceFrame`。`page-scroll` 是场景模版。单向滚动里逐步揭示一组要点，然后停住。不是口播课，不是一镜，也不是长卷相机。`scroll-camera` 也是场景模版。相机沿一条长卷只往一个方向走到三站，然后停住。不是固定窗，不是平面推摇，也不是一镜。`DeviceFrame` 是组件能力，不是场景模版。一个直角等宽的平面描边框，屏里放已经站稳的浮层走查，框本身不动。不是新的走查场景，也不是三维样机。新的二维帧只追加进 `hashes.json`。前面已经记下的哈希不改。像素差阈值也不改。
+后置已通过的 id：`page-scroll`、`scroll-camera`、`DeviceFrame`、`RingPercent`。`page-scroll` 是场景模版。单向滚动里逐步揭示一组要点，然后停住。不是口播课，不是一镜，也不是长卷相机。`scroll-camera` 也是场景模版。相机沿一条长卷只往一个方向走到三站，然后停住。不是固定窗，不是平面推摇，也不是一镜。`DeviceFrame` 是组件能力，不是场景模版。一个直角等宽的平面描边框，屏里放已经站稳的浮层走查，框本身不动。不是新的走查场景，也不是三维样机。`RingPercent` 也是组件能力，不是场景模版。一个有出处的百分数从空环走到终点，然后停住。运动是 `arc-settle`。不是整数计数，不是日历格，也不是公式累加。新的二维帧只追加进 `hashes.json`。前面已经记下的哈希不改。像素差阈值也不改。

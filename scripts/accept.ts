@@ -31,6 +31,7 @@ const unit = spawnSync(
     "src/templates/page-scroll/scroll.test.ts",
     "src/templates/scroll-camera/camera.test.ts",
     "src/motion/device.test.ts",
+    "src/motion/ring.test.ts",
   ],
   {cwd: root, stdio: "inherit"},
 );

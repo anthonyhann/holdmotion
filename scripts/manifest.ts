@@ -392,6 +392,10 @@ export const jobs: StillJob[] = [
   {id: "DeviceFrame", frame: 60, name: "DeviceFrame-f60"},
   {id: "DeviceFrame", frame: 90, name: "DeviceFrame-f90"},
   {id: "DeviceFrame", frame: 150, name: "DeviceFrame-f150"},
+  {id: "RingPercent", frame: 0, name: "RingPercent-f0"},
+  {id: "RingPercent", frame: 12, name: "RingPercent-f12"},
+  {id: "RingPercent", frame: 48, name: "RingPercent-f48"},
+  {id: "RingPercent", frame: 150, name: "RingPercent-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -551,6 +555,9 @@ export const relations: [string, string, "same" | "different"][] = [
   ["DeviceFrame-f30", "DeviceFrame-f60", "different"],
   ["DeviceFrame-f60", "DeviceFrame-f90", "different"],
   ["DeviceFrame-f90", "DeviceFrame-f150", "same"],
+  ["RingPercent-f0", "RingPercent-f12", "different"],
+  ["RingPercent-f12", "RingPercent-f48", "different"],
+  ["RingPercent-f48", "RingPercent-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

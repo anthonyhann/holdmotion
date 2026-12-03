@@ -29,6 +29,7 @@ import {
   pageScrollDefaults,
   scrollCameraDefaults,
   deviceFrameDefaults,
+  ringPercentDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -55,6 +56,7 @@ import {
   pageScrollSchema,
   scrollCameraSchema,
   deviceFrameSchema,
+  ringPercentSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -275,6 +277,11 @@ assertEqual(
   "device-frame.json",
 );
 assertEqual(
+  readJson(path.join(examples, "ring-percent.json")),
+  ringPercentDefaults,
+  "ring-percent.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -420,6 +427,9 @@ if (
   countUpDefaults.to !== tokens.type.hero
 ) {
   throw new Error("count-up endpoints drifted from the type ramp");
+}
+if (ringPercentDefaults.to !== 80) {
+  throw new Error("ring percent drifted from the clock share");
 }
 
 const fixtures = path.join(examples, "fixtures");
@@ -638,6 +648,46 @@ assertFail(
 assertPass(
   deviceFrameSchema.safeParse(deviceFrameDefaults),
   "device-frame defaults",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-no-source.json"))),
+  "ring-no-source",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-digit.json"))),
+  "ring-digit",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-with-index.json"))),
+  "ring-with-index",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-bar.json"))),
+  "ring-bar",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-from.json"))),
+  "ring-from",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-zero.json"))),
+  "ring-zero",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-over.json"))),
+  "ring-over",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-calendar.json"))),
+  "ring-calendar",
+);
+assertFail(
+  ringPercentSchema.safeParse(readJson(path.join(fixtures, "ring-formula.json"))),
+  "ring-formula",
+);
+assertPass(
+  ringPercentSchema.safeParse(ringPercentDefaults),
+  "ring-percent defaults",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

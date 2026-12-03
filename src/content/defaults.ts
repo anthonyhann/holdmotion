@@ -14,6 +14,7 @@ import type {
   MaskRevealContent,
   MotionPresetsContent,
   AmbientLoopContent,
+  CountUpContent,
   DiagramExplainProps,
   SpaceOnelongtakeProps,
   Timeline,
@@ -273,6 +274,17 @@ export const ambientLoopDefaults = {
   line: "淡处让开",
   emphasis: "让",
 } satisfies AmbientLoopContent;
+
+export const countUpDefaults = {
+  eyebrow: "COUNT",
+  title: "字号计到",
+  emphasis: "计到",
+  gloss: "只计本库两档字号",
+  label: "字号",
+  source: "出处：src/tokens.ts 的 type",
+  from: 15,
+  to: 120,
+} satisfies CountUpContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

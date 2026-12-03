@@ -23,6 +23,7 @@ import {
   motionPresetsFollowDefaults,
   motionPresetsOvershootDefaults,
   ambientLoopDefaults,
+  countUpDefaults,
   diagramExplainDefaults,
   diagramExplainMatrixDefaults,
   diagramExplainVennDefaults,
@@ -43,6 +44,7 @@ import {
   maskRevealSchema,
   motionPresetsSchema,
   ambientLoopSchema,
+  countUpSchema,
   diagramExplainSchema,
   landscapeLessonSchema,
   methodCardsSchema,
@@ -233,6 +235,11 @@ assertEqual(
   "ambient-loop.json",
 );
 assertEqual(
+  readJson(path.join(examples, "count-up.json")),
+  countUpDefaults,
+  "count-up.json",
+);
+assertEqual(
   readJson(path.join(examples, "diagram-explain.json")),
   diagramExplainDefaults,
   "diagram-explain.json",
@@ -320,6 +327,7 @@ assertPass(
   "motion presets overshoot defaults",
 );
 assertPass(ambientLoopSchema.safeParse(ambientLoopDefaults), "ambient loop defaults");
+assertPass(countUpSchema.safeParse(countUpDefaults), "count up defaults");
 assertPass(
   diagramExplainSchema.safeParse(diagramExplainDefaults),
   "diagram explain defaults",
@@ -358,6 +366,12 @@ if (
   dataCompareDefaults.rows[2]?.value !== tokens.type.hero
 ) {
   throw new Error("data-compare rows drifted from the type ramp");
+}
+if (
+  countUpDefaults.from !== tokens.type.eyebrow ||
+  countUpDefaults.to !== tokens.type.hero
+) {
+  throw new Error("count-up endpoints drifted from the type ramp");
 }
 
 const fixtures = path.join(examples, "fixtures");
@@ -448,6 +462,22 @@ assertFail(
 assertFail(
   diagramExplainSchema.safeParse(readJson(path.join(fixtures, "diagram-digit.json"))),
   "diagram-digit",
+);
+assertFail(
+  countUpSchema.safeParse(readJson(path.join(fixtures, "count-no-source.json"))),
+  "count-no-source",
+);
+assertFail(
+  countUpSchema.safeParse(readJson(path.join(fixtures, "count-digit.json"))),
+  "count-digit",
+);
+assertFail(
+  countUpSchema.safeParse(readJson(path.join(fixtures, "count-with-index.json"))),
+  "count-with-index",
+);
+assertFail(
+  countUpSchema.safeParse(readJson(path.join(fixtures, "count-ring.json"))),
+  "count-ring",
 );
 assertPass(
   timelineSchema.safeParse(readJson(path.join(fixtures, "oral-long-take.json"))),

@@ -22,6 +22,7 @@ const unit = spawnSync(
     "src/motion/mask.test.ts",
     "src/motion/presets.test.ts",
     "src/motion/ambient.test.ts",
+    "src/motion/count.test.ts",
     "src/templates/space-onelongtake/keys.test.ts",
     "src/templates/ui-feature-walk/walk.test.ts",
     "src/templates/diagram-explain/diagram.test.ts",

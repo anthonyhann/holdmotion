@@ -360,6 +360,10 @@ export const jobs: StillJob[] = [
     name: "diagram-explain-venn-f150",
     propsFile: "skills/holdmotion/assets/examples/diagram-explain-venn.json",
   },
+  {id: "CountUp", frame: 0, name: "CountUp-f0"},
+  {id: "CountUp", frame: 12, name: "CountUp-f12"},
+  {id: "CountUp", frame: 48, name: "CountUp-f48"},
+  {id: "CountUp", frame: 150, name: "CountUp-f150"},
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -493,6 +497,9 @@ export const relations: [string, string, "same" | "different"][] = [
   ["diagram-explain-f150", "diagram-explain-matrix-f150", "different"],
   ["diagram-explain-f150", "diagram-explain-venn-f150", "different"],
   ["diagram-explain-matrix-f150", "diagram-explain-venn-f150", "different"],
+  ["CountUp-f0", "CountUp-f12", "different"],
+  ["CountUp-f12", "CountUp-f48", "different"],
+  ["CountUp-f48", "CountUp-f150", "same"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

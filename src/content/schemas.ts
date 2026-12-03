@@ -318,6 +318,48 @@ export const diagramExplainSchema = z
 
 export type DiagramExplainProps = z.infer<typeof diagramExplainSchema>;
 
+const noCountDigit = (value: string) => !/[0-9０-９%％]/.test(value);
+
+const countCopy = {
+  message: "count copy must not carry an unsourced digit",
+} as const;
+
+/**
+ * One sourced count. The integer is `from` then `to`.
+ * Every other string on screen is forbidden from carrying a second figure.
+ * A ring or a percent mark is not this component.
+ */
+export const countUpSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow.refine(noCountDigit, countCopy),
+    title: editorialFields.title.refine(noCountDigit, countCopy),
+    emphasis: editorialFields.emphasis,
+    gloss: editorialFields.gloss.refine(noCountDigit, countCopy),
+    label: z.string().min(1).max(8).refine(noCountDigit, countCopy),
+    source: z.string().min(4).max(40),
+    from: z.number().int().min(-9999).max(9999),
+    to: z.number().int().min(-9999).max(9999),
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.title, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the title",
+    path: ["emphasis"],
+  })
+  .refine((value) => value.source.includes("出处"), {
+    message: "source must put 出处 on screen",
+    path: ["source"],
+  })
+  .refine((value) => noCountDigit(value.source), {
+    message: "source must not carry another number",
+    path: ["source"],
+  })
+  .refine((value) => value.from !== value.to, {
+    message: "from and to must differ",
+    path: ["to"],
+  });
+
+export type CountUpContent = z.infer<typeof countUpSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",

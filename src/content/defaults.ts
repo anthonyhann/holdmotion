@@ -11,6 +11,7 @@ import type {
   PromoSequenceProps,
   UiFeatureWalkProps,
   TypewriterLineContent,
+  MaskRevealContent,
   SpaceOnelongtakeProps,
   Timeline,
   TitleLockProps,
@@ -185,6 +186,20 @@ export const typewriterScrambleDefaults = {
   gloss: "先乱再落到正字",
   reveal: "scramble",
 } satisfies TypewriterLineContent;
+
+export const maskRevealDefaults = {
+  eyebrow: "MASK",
+  line: "遮罩揭开",
+  emphasis: "揭开",
+  wipe: "mask",
+} satisfies MaskRevealContent;
+
+export const maskShapeDefaults = {
+  eyebrow: "SHAPE",
+  line: "图形擦过",
+  emphasis: "擦过",
+  wipe: "shape",
+} satisfies MaskRevealContent;
 
 export const promoSequenceReleaseDefaults = {
   eyebrow: "RELEASE",

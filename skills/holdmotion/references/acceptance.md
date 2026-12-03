@@ -75,8 +75,14 @@ npm run accept
 | `TypewriterLine` 乱码 | 0 与 24、24 与 54、54 与 96 | 不同。占位字形落到正字，然后题解往下 |
 | `TypewriterLine` 乱码 | 96 与 150 | 相同。已经停住 |
 | 打字机与乱码 | 0 与 0，84 与 96，150 与 150 | 不同。两种进入不是同一张画 |
+| `MaskReveal` | 0 与 8 | 不同。矩形窗揭开左边，一行字还被切开 |
+| `MaskReveal` | 8 与 48 | 不同。窗已经打开 |
+| `MaskReveal` | 48 与 150 | 相同。已经停住 |
+| `MaskReveal` 图形 | 0 与 8、8 与 48 | 不同。圆从中心张开，然后打开 |
+| `MaskReveal` 图形 | 48 与 150 | 相同。已经停住 |
+| 遮罩与图形 | 0 与 0，48 与 48，150 与 150 | 不同。两种擦除不是同一张画 |
 
-`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk` 和 `TypewriterLine` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面三条已经追加的哈希。一镜的像素差阈值也不改。
+`portrait-explain` 的画面是 1080×1920。其余仍是 1920×1080。`promo-sequence`、`intro-open`、`ui-feature-walk`、`TypewriterLine` 和 `MaskReveal` 的帧都是 1920×1080，哈希只追加，不改第 1、2 周已有的值，也不改前面已经追加的哈希。一镜的像素差阈值也不改。
 
 `space-onelongtake` 另截这些帧，都是 1920×1080：
 

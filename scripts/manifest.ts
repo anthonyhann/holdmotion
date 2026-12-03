@@ -209,6 +209,34 @@ export const jobs: StillJob[] = [
     name: "TypewriterLine-scramble-f150",
     propsFile: "skills/holdmotion/assets/examples/typewriter-scramble.json",
   },
+  {id: "MaskReveal", frame: 0, name: "MaskReveal-f0"},
+  {id: "MaskReveal", frame: 8, name: "MaskReveal-f8"},
+  {id: "MaskReveal", frame: 48, name: "MaskReveal-f48"},
+  {id: "MaskReveal", frame: 150, name: "MaskReveal-f150"},
+  {
+    id: "MaskReveal",
+    frame: 0,
+    name: "MaskReveal-shape-f0",
+    propsFile: "skills/holdmotion/assets/examples/mask-shape.json",
+  },
+  {
+    id: "MaskReveal",
+    frame: 8,
+    name: "MaskReveal-shape-f8",
+    propsFile: "skills/holdmotion/assets/examples/mask-shape.json",
+  },
+  {
+    id: "MaskReveal",
+    frame: 48,
+    name: "MaskReveal-shape-f48",
+    propsFile: "skills/holdmotion/assets/examples/mask-shape.json",
+  },
+  {
+    id: "MaskReveal",
+    frame: 150,
+    name: "MaskReveal-shape-f150",
+    propsFile: "skills/holdmotion/assets/examples/mask-shape.json",
+  },
 ];
 
 export const relations: [string, string, "same" | "different"][] = [
@@ -287,6 +315,15 @@ export const relations: [string, string, "same" | "different"][] = [
   ["TypewriterLine-f0", "TypewriterLine-scramble-f0", "different"],
   ["TypewriterLine-f84", "TypewriterLine-scramble-f96", "different"],
   ["TypewriterLine-f150", "TypewriterLine-scramble-f150", "different"],
+  ["MaskReveal-f0", "MaskReveal-f8", "different"],
+  ["MaskReveal-f8", "MaskReveal-f48", "different"],
+  ["MaskReveal-f48", "MaskReveal-f150", "same"],
+  ["MaskReveal-shape-f0", "MaskReveal-shape-f8", "different"],
+  ["MaskReveal-shape-f8", "MaskReveal-shape-f48", "different"],
+  ["MaskReveal-shape-f48", "MaskReveal-shape-f150", "same"],
+  ["MaskReveal-f0", "MaskReveal-shape-f0", "different"],
+  ["MaskReveal-f48", "MaskReveal-shape-f48", "different"],
+  ["MaskReveal-f150", "MaskReveal-shape-f150", "different"],
 ];
 
 /** 3D frames. Compared by pixel difference, not by sha256. */

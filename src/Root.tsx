@@ -14,6 +14,7 @@ import {
   promoSequenceDefaults,
   uiFeatureWalkDefaults,
   typewriterDefaults,
+  maskRevealDefaults,
   spaceOnelongtakeDefaults,
   titleLockDefaults,
   typeLockupDefaults,
@@ -31,6 +32,7 @@ import {
   promoSequenceSchema,
   uiFeatureWalkSchema,
   typewriterLineSchema,
+  maskRevealSchema,
   spaceOnelongtakeSchema,
   titleLockSchema,
   type ChapterBumperProps,
@@ -52,6 +54,7 @@ import {
   PROMO_SEQUENCE_FRAMES,
   UI_FEATURE_WALK_FRAMES,
   TYPEWRITER_FRAMES,
+  MASK_REVEAL_FRAMES,
   SAFE_FRAME_FRAMES,
   SPACE_ONELONGTAKE_FRAMES,
   TITLE_LOCK_FRAMES,
@@ -61,6 +64,7 @@ import {
 import {CaptionLayerPreview} from "./previews/CaptionLayerPreview";
 import {SafeFramePreview} from "./previews/SafeFramePreview";
 import {TypewriterLinePreview} from "./previews/TypewriterLinePreview";
+import {MaskRevealPreview} from "./previews/MaskRevealPreview";
 import {DataCompare} from "./templates/data-compare/DataCompare";
 import {HookQuestion} from "./templates/hook-question/HookQuestion";
 import {LandscapeLesson} from "./templates/landscape-lesson/LandscapeLesson";
@@ -220,6 +224,14 @@ export const RemotionRoot = () => {
         schema={typewriterLineSchema}
         defaultProps={typewriterDefaults}
         durationInFrames={TYPEWRITER_FRAMES}
+        {...frame}
+      />
+      <Composition
+        id="MaskReveal"
+        component={MaskRevealPreview}
+        schema={maskRevealSchema}
+        defaultProps={maskRevealDefaults}
+        durationInFrames={MASK_REVEAL_FRAMES}
         {...frame}
       />
     </>

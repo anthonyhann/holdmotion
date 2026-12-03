@@ -86,6 +86,21 @@
 
 这一组件不抽 `MaskReveal`、`MotionPresets` 或 `AmbientLoop`。字不是遮罩擦除。这里没有预备、跟随或过冲。循环背景会让停稳帧对不上。
 
+## 遮罩显现
+
+`MaskReveal` 不是成片模版，也不和一镜放在同一个合成里。它不接 `TypewriterLine`，也不改 `TypeLockup`。不传新的字段给标题锁。演示合成只证明两种擦除能跑。
+
+字段是 `wipe`。两种变体共用这一个组件 id。已有的三个词直接用：
+
+- `mask`：`mask-reveal` 与 `mask-transition`。内容停在最终位置。矩形窗从左缘打开。`mask-reveal` 是看见的宽度，`mask-transition` 是这扇窗的前缘。两个词是同一次擦除，前缘和宽度是同一个数，不是两次运动，也不是换幕。
+- `shape`：`shape-transition`。一个圆从这块画面的中心张开，半径走到能盖住四角，然后停。不是液态，不是故障，不是碎裂。
+
+实现在 `src/motion/mask.ts`，画面在 `MaskReveal`。打开 48 帧，用 `interpolate()`，两端 `clamp`，缓动是 `Easing.out(Easing.cubic)`。第 48 帧打开。第 48 帧起到第 180 帧，遮罩不再动，后面的帧彼此相同。停稳长于 45 帧。内容不位移，不淡入，不缩放。
+
+眉题从第 0 帧就在，不进遮罩。遮罩里是一块自撰的刻线画面，和一行字。锁黄只在这一行里的那个词上。画面本身没有锁黄，没有数字，也不是某个产品的界面。
+
+这一组件不抽 `MotionPresets`、`AmbientLoop` 或 `DeviceFrame`。这里没有预备、跟随或过冲。循环背景会让停稳帧对不上。外框是刻线，不是设备框。
+
 禁止：
 
 - 每一行都上移再淡入。
@@ -94,3 +109,7 @@
 - 闪白、无意义的空黑场、随机抖动。需要变化时用确定的弹簧，不用随机噪声。乱码显现用固定字表，不用随机噪声。
 - 默认的 `lock-settle` 上再叠 `type-on` 或 `scramble-resolve`。
 - 把 `TypewriterLine` 和 `space-onelongtake` 放进同一个合成。
+- 把 `MaskReveal` 和 `space-onelongtake` 放进同一个合成。
+- 把 `MaskReveal` 当成成片模版，或做成硬切卡片。
+- 遮罩默认使用液态、故障或碎裂。
+- 在 `mask-reveal` 或 `shape-transition` 上再让内容位移或淡入。

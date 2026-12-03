@@ -212,6 +212,25 @@ export const typewriterLineSchema = z
 
 export type TypewriterLineContent = z.infer<typeof typewriterLineSchema>;
 
+export const maskWipeSchema = z.enum(["mask", "shape"]);
+
+export type MaskWipeName = z.infer<typeof maskWipeSchema>;
+
+export const maskRevealSchema = z
+  .object({
+    eyebrow: editorialFields.eyebrow,
+    line: z.string().min(2).max(8),
+    emphasis: editorialFields.emphasis,
+    wipe: maskWipeSchema,
+  })
+  .strict()
+  .refine((value) => emphasisOnce(value.line, value.emphasis), {
+    message: "emphasis must appear once and must be shorter than the line",
+    path: ["emphasis"],
+  });
+
+export type MaskRevealContent = z.infer<typeof maskRevealSchema>;
+
 export const cardTemplateIdSchema = z.enum([
   "title-lock",
   "landscape-lesson",
